@@ -399,10 +399,10 @@
                         img: `${IMG}/dualsense-white.webp`, imgs: { 'Midnight Black': `${IMG}/dualsense-midnight-black.webp` },
                         keywords: 'pad gamepad joystick' }],
                 ] },
-                // Added 2026-11-28 at ₦22,000 (Daniel). 2013 → UK-used only by default; no colour row.
+                // Daniel, 2026-11-28: ₦22,000 new, ₦12,000 UK-used. Sold new despite the 2013 date; no colour row.
                 { title: 'PS4 controllers', year: 2013, models: [
                     ['DualShock 4 Wireless Controller', '', null, 'For PS4', { conn: null, tile: ['DualShock', '4', 'For PS4'],
-                        prices: { 'UK-used': { '': 22000 } },
+                        conditions: ['New', 'UK-used'], prices: { New: { '': 22000 }, 'UK-used': { '': 12000 } },
                         keywords: 'ds4 dualshock dualshock4 ps4 controller pad gamepad joystick' }],
                 ] },
             ],
