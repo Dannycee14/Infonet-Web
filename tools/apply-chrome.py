@@ -309,6 +309,10 @@ SERVICES = [
     ('tech-support', 'headset', 'Tech support',
      'Someone who picks up, understands the problem, and tells you what it costs before starting.',
      ['Remote assistance', 'On-site support in Port Harcourt', 'Setup for homes and offices', 'Same-working-day response']),
+    ('software', 'sprite:code', 'Software &amp; web development',
+     'Websites, online shops and the tools that run a business behind them. Built by the same team that built this site.',
+     ['Business websites and online stores', 'Web apps, dashboards and admin panels',
+      'Inventory, booking and WhatsApp ordering tools', 'Embedded and IoT firmware (Arduino, ESP32)']),
 ]
 
 def svc_icon(icon: str) -> str:
@@ -337,6 +341,7 @@ SERVICE_LINKS = {
     'network-setup':   (_WA + 'Hello%20Infonet%2C%20I%27d%20like%20help%20setting%20up%20a%20network.', 'Ask on WhatsApp'),
     'maintenance':     ('/repair?device=Laptop&amp;fault=Upgrade%20(RAM%20%2F%20SSD)', 'Book a service or upgrade'),
     'tech-support':    (_WA + 'Hello%20Infonet%2C%20I%20need%20tech%20support.', 'Ask on WhatsApp'),
+    'software':        (_WA + 'Hello%20Infonet%2C%20I%27d%20like%20a%20website%20or%20software%20built.', 'Discuss a project'),
 }
 
 
@@ -366,7 +371,7 @@ svc_cards = '\n'.join(svc_card(*s) for s in SERVICES)
 SERVICE_SCHEMA = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    'name': 'Phone, computer and inverter repair and IT services — Infonet Computers LTD',
+    'name': 'Phone, computer and inverter repair, IT services and software development — Infonet Computers LTD',
     'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'item': {
             '@type': 'Service',
@@ -396,8 +401,8 @@ services_html = f"""<!DOCTYPE html>
 <html lang="en">
 {head(
     'Phone, Computer &amp; Inverter Repair in Port Harcourt | Infonet Computers',
-    'Phone, laptop, desktop, inverter and UPS repair, plus data recovery, virus removal, upgrades '
-    'and network setup in Port Harcourt — shops in Garrison and at Choba Junction. Free '
+    'Phone, laptop, desktop, inverter and UPS repair, plus data recovery, virus removal, upgrades, '
+    'network setup, and software and web development in Port Harcourt — shops in Garrison and at Choba Junction. Free '
     'diagnostics, 30-day warranty, same-day service on most faults.',
     '/services',
     schema=(SERVICES_PAGE_SCHEMA, SERVICE_SCHEMA,
@@ -427,7 +432,7 @@ services_html = f"""<!DOCTYPE html>
                 <p class="mt-3 text-lg text-slate-600">If it plugs in and misbehaves, start here. If you are not sure which one you need, message us and describe it in your own words.</p>
             </div>
 
-            <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
 {svc_cards}
             </div>
 
