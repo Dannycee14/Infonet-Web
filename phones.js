@@ -400,8 +400,9 @@
                         keywords: 'pad gamepad joystick' }],
                 ] },
                 // Daniel, 2026-11-28: ₦22,000 new, ₦12,000 UK-used. Sold new despite the 2013 date; no colour row.
+                // Photo: Sony's Steel Black front view (Daniel, 2026-11-30).
                 { title: 'PS4 controllers', year: 2013, models: [
-                    ['DualShock 4 Wireless Controller', '', null, 'For PS4', { conn: null, tile: ['DualShock', '4', 'For PS4'],
+                    ['DualShock 4 Wireless Controller', '', null, 'For PS4', { conn: null, img: `${IMG}/dualshock4.webp`,
                         conditions: ['New', 'UK-used'], prices: { New: { '': 22000 }, 'UK-used': { '': 12000 } },
                         keywords: 'ds4 dualshock dualshock4 ps4 controller pad gamepad joystick' }],
                 ] },
