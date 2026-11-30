@@ -174,6 +174,28 @@
             ],
         },
         {
+            // Added 2026-11-30 (Daniel: "from Z Fold 6 upwards"). Screens are inner · cover.
+            // 2026 split the Fold in two: the Fold8 Ultra carries on the Fold7's 8" shape,
+            // the plain Fold8 is a new, wider 4:3 book. No TriFold or Flip — not asked for.
+            key: 'galaxy-z', brand: 'Samsung', sub: 'Galaxy Z Fold', prefix: 'Samsung ', tab: 'Samsung',
+            gens: [
+                { title: 'Galaxy Z Fold8 series', year: 2026, models: [
+                    ['Galaxy Z Fold8 Ultra', '256/512/1T', null, '8" inner · 6.5" cover screen · 200MP camera',
+                        { fold: true, tile: ['Galaxy Z', 'Fold8', 'Ultra'], keywords: 'fold 8 foldable' }],
+                    ['Galaxy Z Fold8', '256/512/1T', null, 'Wider 4:3 design · 7.6" inner · 5.5" cover screen',
+                        { fold: true, tile: ['Galaxy Z', 'Fold8'], keywords: 'fold 8 foldable' }],
+                ] },
+                { title: 'Galaxy Z Fold7', year: 2025, models: [
+                    ['Galaxy Z Fold7', '256/512/1T', null, '8" inner · 6.5" cover screen · 200MP camera',
+                        { fold: true, tile: ['Galaxy Z', 'Fold7'], keywords: 'fold 7 foldable' }],
+                ] },
+                { title: 'Galaxy Z Fold6', year: 2024, models: [
+                    ['Galaxy Z Fold6', '256/512/1T', null, '7.6" inner · 6.3" cover screen',
+                        { fold: true, tile: ['Galaxy Z', 'Fold6'], keywords: 'fold 6 foldable' }],
+                ] },
+            ],
+        },
+        {
             key: 'galaxy-a', brand: 'Samsung', sub: 'Galaxy A', prefix: 'Samsung ', tab: 'Samsung',
             gens: [
                 { title: 'Galaxy A07 – A57', year: 2025, models: [
@@ -719,7 +741,7 @@
     // no-JS / crawler fallback.
     const TABS = [
         { key: 'iphone', label: 'iPhone', lines: ['iphone'] },
-        { key: 'samsung', label: 'Samsung', lines: ['galaxy-s', 'galaxy-a'] },
+        { key: 'samsung', label: 'Samsung', lines: ['galaxy-s', 'galaxy-z', 'galaxy-a'] },
         { key: 'pixel', label: 'Google Pixel', short: 'Pixel', lines: ['pixel'] },
         { key: 'redmi', label: 'Redmi', lines: ['redmi'] },
         { key: 'tablets', label: 'Tablets', lines: ['ipad', 'galaxy-tab', 'redmi-pad'] },
