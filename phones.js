@@ -223,6 +223,7 @@
             ],
         },
         {
+            // Pixel 7 and up only (Daniel, 2026-11-30: removed the Pixel 6 series).
             key: 'pixel', brand: 'Google', sub: 'Pixel', prefix: 'Google ', tab: 'Pixel',
             gens: [
                 { title: 'Pixel 11 series', year: 2026, models: [
@@ -251,11 +252,6 @@
                     ['Pixel 7', '128/256', '6.3'],
                     ['Pixel 7 Pro', '128/256/512', '6.7'],
                     ['Pixel 7a', '128', '6.1', null, { year: 2023 }],
-                ] },
-                { title: 'Pixel 6 series', year: 2021, models: [
-                    ['Pixel 6', '128/256', '6.4'],
-                    ['Pixel 6 Pro', '128/256/512', '6.7'],
-                    ['Pixel 6a', '128', '6.1', null, { year: 2022 }],
                 ] },
             ],
         },
