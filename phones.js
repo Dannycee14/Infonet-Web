@@ -52,7 +52,7 @@
 
    Conditions
      Models from 2022 and earlier default to UK-used only — sealed stock of
-     those has dried up. Override per model with `conditions`.
+     those has dried up. Override per model, or per line, with `conditions`.
    ========================================================================== */
 (() => {
     'use strict';
@@ -175,9 +175,10 @@
         },
         {
             // Added 2026-11-30 (Daniel: "from Z Fold 6 upwards"). Screens are inner · cover.
+            // Brand new only (Daniel, 2026-11-30) — no UK-used Folds.
             // 2026 split the Fold in two: the Fold8 Ultra carries on the Fold7's 8" shape,
             // the plain Fold8 is a new, wider 4:3 book. No TriFold or Flip — not asked for.
-            key: 'galaxy-z', brand: 'Samsung', sub: 'Galaxy Z Fold', prefix: 'Samsung ', tab: 'Samsung',
+            key: 'galaxy-z', brand: 'Samsung', sub: 'Galaxy Z Fold', prefix: 'Samsung ', tab: 'Samsung', conditions: ['New'],
             gens: [
                 { title: 'Galaxy Z Fold8 series', year: 2026, models: [
                     ['Galaxy Z Fold8 Ultra', '256/512/1T', null, '8" inner · 6.5" cover screen · 200MP camera',
@@ -256,7 +257,8 @@
             ],
         },
         {
-            key: 'redmi', brand: 'Xiaomi', sub: 'Redmi', prefix: '', tab: 'Redmi',
+            // Brand new only, phones and pads (Daniel, 2026-11-30).
+            key: 'redmi', brand: 'Xiaomi', sub: 'Redmi', prefix: '', tab: 'Redmi', conditions: ['New'],
             gens: [
                 { title: 'Redmi Note 17 series', year: 2026, models: [
                     ['Redmi Note 17', '128/256', null, '7,700mAh battery'],
@@ -362,7 +364,8 @@
             ],
         },
         {
-            key: 'redmi-pad', kind: 'tablet', brand: 'Xiaomi', sub: 'Redmi Pad', prefix: '', conn: WIFI,
+            // Brand new only (Daniel, 2026-11-30).
+            key: 'redmi-pad', kind: 'tablet', brand: 'Xiaomi', sub: 'Redmi Pad', prefix: '', conditions: ['New'], conn: WIFI,
             gens: [
                 { title: 'Redmi Pad 2 series', year: 2025, models: [
                     ['Redmi Pad 2 Pro', '128/256', '12.1', '12,000mAh battery', { conn: CELL }],
@@ -482,7 +485,7 @@
             gen.records = gen.models.map(([short, storage, screen, note, o = {}]) => {
                 const kind = line.kind || 'phone';
                 const year = o.year || gen.year;
-                const conditions = o.conditions || (year < USED_ONLY_BEFORE ? ['UK-used'] : ['New', 'UK-used']);
+                const conditions = o.conditions || line.conditions || (year < USED_ONLY_BEFORE ? ['UK-used'] : ['New', 'UK-used']);
                 const conn = 'conn' in o ? o.conn : (line.conn || null);
                 const name = line.prefix + short;
                 const bits = [String(year)];
