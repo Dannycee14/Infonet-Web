@@ -237,6 +237,336 @@
       "warranty": "30 days",
       "shops": "Garrison or Choba Junction",
       "updated": "2026-11-05"
+    },
+    {
+      "slug": "asus-rog-strix-g16-g615jpr",
+      "section": "laptops",
+      "name": "ASUS ROG Strix G16",
+      "brand": "ASUS",
+      "condition": "Brand new",
+      "status": "in_stock",
+      "summary": "A 16-inch flagship gaming laptop: Core i9-14900HX and an RTX 5070 on a 165Hz screen, brand new with a 1-year warranty.",
+      "subcategory": "Gaming Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/asus-rog-strix-g16-g615jpr-1",
+          "ext": "webp",
+          "alt": "Illustration of the ASUS ROG Strix G16 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "16GB",
+          "price": 4080000
+        }
+      ],
+      "highlights": [
+        "Intel Core i9-14900HX",
+        "NVIDIA GeForce RTX 5070, 8GB",
+        "1TB PCIe Gen 4 SSD",
+        "16-inch 165Hz screen",
+        "Windows 11 Home"
+      ],
+      "specs": [
+        [
+          "Model",
+          "ASUS ROG Strix G16 G615JPR-RV141W"
+        ],
+        [
+          "Part number",
+          "90NR0L92-M00BF0"
+        ],
+        [
+          "Condition",
+          "Brand new"
+        ],
+        [
+          "Processor",
+          "Intel Core i9-14900HX"
+        ],
+        [
+          "Graphics",
+          "NVIDIA GeForce RTX 5070, 8GB"
+        ],
+        [
+          "Memory",
+          "16GB RAM"
+        ],
+        [
+          "Storage",
+          "1TB PCIe Gen 4 SSD"
+        ],
+        [
+          "Screen",
+          "16-inch, 165Hz"
+        ],
+        [
+          "Operating system",
+          "Windows 11 Home"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "1 year"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "1 year",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-03"
+    },
+    {
+      "slug": "asus-rog-zephyrus-g14-gu405ar",
+      "section": "laptops",
+      "name": "ASUS ROG Zephyrus G14",
+      "brand": "ASUS",
+      "condition": "Brand new",
+      "status": "in_stock",
+      "summary": "An ultra-thin 14-inch gaming laptop with a Core Ultra 9 386H, 32GB RAM and an RTX 5070 Ti, brand new with a 1-year warranty.",
+      "subcategory": "Gaming Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/asus-rog-zephyrus-g14-gu405ar-1",
+          "ext": "webp",
+          "alt": "Illustration of the ASUS ROG Zephyrus G14 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "32GB",
+          "price": 5680000
+        }
+      ],
+      "highlights": [
+        "Intel Core Ultra 9 386H",
+        "NVIDIA GeForce RTX 5070 Ti, 12GB",
+        "1TB PCIe Gen 4 SSD",
+        "14-inch 120Hz screen",
+        "Ultra-thin",
+        "Windows 11 Home"
+      ],
+      "specs": [
+        [
+          "Model",
+          "ASUS ROG Zephyrus G14 GU405AR-SY123W"
+        ],
+        [
+          "Part number",
+          "90NR0P94-M006A0"
+        ],
+        [
+          "Condition",
+          "Brand new"
+        ],
+        [
+          "Processor",
+          "Intel Core Ultra 9 386H"
+        ],
+        [
+          "Graphics",
+          "NVIDIA GeForce RTX 5070 Ti, 12GB"
+        ],
+        [
+          "Memory",
+          "32GB RAM"
+        ],
+        [
+          "Storage",
+          "1TB PCIe Gen 4 SSD"
+        ],
+        [
+          "Screen",
+          "14-inch, 120Hz"
+        ],
+        [
+          "Build",
+          "Ultra-thin"
+        ],
+        [
+          "Operating system",
+          "Windows 11 Home"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "1 year"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "1 year",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-03"
+    },
+    {
+      "slug": "asus-tuf-gaming-f16-fx608jhi",
+      "section": "laptops",
+      "name": "ASUS TUF Gaming F16",
+      "brand": "ASUS",
+      "condition": "Brand new",
+      "status": "in_stock",
+      "summary": "A 16-inch gaming laptop with a Core i7-14650HX and an RTX 5050, brand new with a 1-year warranty.",
+      "subcategory": "Gaming Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/asus-tuf-gaming-f16-fx608jhi-1",
+          "ext": "webp",
+          "alt": "Illustration of the ASUS TUF Gaming F16 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "16GB",
+          "price": 3000000
+        }
+      ],
+      "highlights": [
+        "Intel Core i7-14650HX",
+        "NVIDIA GeForce RTX 5050, 8GB",
+        "512GB SSD",
+        "16-inch FHD screen",
+        "Windows 11 Home"
+      ],
+      "specs": [
+        [
+          "Model",
+          "ASUS TUF Gaming F16 FX608JHI-TU272W"
+        ],
+        [
+          "Part number",
+          "90NR0NA1-M00E90"
+        ],
+        [
+          "Condition",
+          "Brand new"
+        ],
+        [
+          "Processor",
+          "Intel Core i7-14650HX"
+        ],
+        [
+          "Graphics",
+          "NVIDIA GeForce RTX 5050, 8GB"
+        ],
+        [
+          "Memory",
+          "16GB RAM"
+        ],
+        [
+          "Storage",
+          "512GB SSD"
+        ],
+        [
+          "Screen",
+          "16-inch FHD"
+        ],
+        [
+          "Operating system",
+          "Windows 11 Home"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "1 year"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "1 year",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-03"
+    },
+    {
+      "slug": "asus-tuf-gaming-a16-fa608pm",
+      "section": "laptops",
+      "name": "ASUS TUF Gaming A16",
+      "brand": "ASUS",
+      "condition": "Brand new",
+      "status": "in_stock",
+      "summary": "A 16-inch gaming laptop with a Ryzen 9 8940HX, an RTX 5060 and DDR5 memory, brand new with a 1-year warranty.",
+      "subcategory": "Gaming Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/asus-tuf-gaming-a16-fa608pm-1",
+          "ext": "webp",
+          "alt": "Illustration of the ASUS TUF Gaming A16 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "16GB",
+          "price": 3180000
+        }
+      ],
+      "highlights": [
+        "AMD Ryzen 9 8940HX",
+        "NVIDIA GeForce RTX 5060, 8GB",
+        "16GB DDR5 RAM",
+        "512GB SSD",
+        "16-inch screen",
+        "Windows 11 Home"
+      ],
+      "specs": [
+        [
+          "Model",
+          "ASUS TUF Gaming A16 FA608PM-RV040W"
+        ],
+        [
+          "Part number",
+          "90NR0MC1-M00910"
+        ],
+        [
+          "Condition",
+          "Brand new"
+        ],
+        [
+          "Processor",
+          "AMD Ryzen 9 8940HX"
+        ],
+        [
+          "Graphics",
+          "NVIDIA GeForce RTX 5060, 8GB"
+        ],
+        [
+          "Memory",
+          "16GB DDR5 RAM"
+        ],
+        [
+          "Storage",
+          "512GB SSD"
+        ],
+        [
+          "Screen",
+          "16-inch"
+        ],
+        [
+          "Operating system",
+          "Windows 11 Home"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "1 year"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "1 year",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-03"
     }
   ]
 }
