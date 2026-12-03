@@ -2061,7 +2061,7 @@ duo_body = f"""    <!-- ========================================================
                 <div class="lg:col-span-7 min-w-0">
                     <p class="text-sm font-semibold uppercase tracking-[.14em] text-brand-600">New · Apple's first foldable</p>
                     <h1 class="mt-2 text-[2.25rem] sm:text-5xl font-bold tracking-tight text-slate-900">iPhone Duo</h1>
-                    <p class="mt-3 text-base sm:text-lg text-slate-600 max-w-xl">A phone when it's folded, a 7.6-inch screen when it's open. At our Choba Junction shop, brand new or <span class="whitespace-nowrap">UK-used</span>.</p>
+                    <p class="mt-3 text-base sm:text-lg text-slate-600 max-w-xl">A phone when it's folded, a 7.6-inch screen when it's open. At our Choba Junction shop, brand new and sealed.</p>
                     <div class="mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-white">
                         <video data-inview-play muted loop playsinline preload="metadata" poster="/assets/video/iphone-duo-poster.webp"
                                width="800" height="660" class="w-full object-cover" aria-label="An iPhone Duo being unfolded, used open, then closed">
@@ -2133,9 +2133,9 @@ DUO_SCRIPT = """    <script src="/phones.js" defer></script>
 
 (ROOT / 'phones').mkdir(exist_ok=True)
 (ROOT / 'phones' / 'iphone-duo.html').write_text(public_page(
-    'iPhone Duo — New and UK-used, Port Harcourt | Infonet Computers',
+    'iPhone Duo — Brand new, Port Harcourt | Infonet Computers',
     "Buy Apple's foldable iPhone Duo at Infonet Computers, Choba Junction, Port Harcourt: 256GB, 512GB or 1TB, "
-    'brand new or UK-used. 7.6-inch inner screen, two 48MP cameras, titanium frame. Get today\'s price on WhatsApp.',
+    'brand new and sealed. 7.6-inch inner screen, two 48MP cameras, titanium frame. Get today\'s price on WhatsApp.',
     '/phones/iphone-duo', 'phones', duo_body,
     schema=(webpage('/phones/iphone-duo', 'iPhone Duo', CHOBA),
             breadcrumbs([('Home', '/'), ('Phones', '/products?category=phones'), ('iPhone Duo', None)])),
