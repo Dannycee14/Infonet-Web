@@ -198,7 +198,8 @@
             ],
         },
         {
-            key: 'galaxy-a', brand: 'Samsung', sub: 'Galaxy A', prefix: 'Samsung ', tab: 'Samsung',
+            // Brand new only (Daniel, 2026-12-03).
+            key: 'galaxy-a', brand: 'Samsung', sub: 'Galaxy A', prefix: 'Samsung ', tab: 'Samsung', conditions: ['New'],
             gens: [
                 { title: 'Galaxy A07 – A57', year: 2025, models: [
                     ['Galaxy A07', '64/128', null, '4G & 5G versions'],
