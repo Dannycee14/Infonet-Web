@@ -198,7 +198,8 @@
             ],
         },
         {
-            key: 'galaxy-a', brand: 'Samsung', sub: 'Galaxy A', prefix: 'Samsung ', tab: 'Samsung',
+            // Brand new only (Daniel, 2026-12-03).
+            key: 'galaxy-a', brand: 'Samsung', sub: 'Galaxy A', prefix: 'Samsung ', tab: 'Samsung', conditions: ['New'],
             gens: [
                 { title: 'Galaxy A07 – A57', year: 2025, models: [
                     ['Galaxy A07', '64/128', null, '4G & 5G versions'],
@@ -226,34 +227,32 @@
         },
         {
             // Pixel 7 and up only (Daniel, 2026-11-30: removed the Pixel 6 series).
+            // No a-series (Daniel, 2026-12-03: removed the 7a, 8a, 9a and 10a).
+            // Pixel 10 and 11 series are brand new only (Daniel, 2026-12-03).
             key: 'pixel', brand: 'Google', sub: 'Pixel', prefix: 'Google ', tab: 'Pixel',
             gens: [
                 { title: 'Pixel 11 series', year: 2026, models: [
-                    ['Pixel 11', '256/512', '6.3'],
-                    ['Pixel 11 Pro', '256/512/1T', '6.3'],
-                    ['Pixel 11 Pro XL', '256/512/1T', '6.8'],
+                    ['Pixel 11', '256/512', '6.3', null, { conditions: ['New'] }],
+                    ['Pixel 11 Pro', '256/512/1T', '6.3', null, { conditions: ['New'] }],
+                    ['Pixel 11 Pro XL', '256/512/1T', '6.8', null, { conditions: ['New'] }],
                 ] },
                 { title: 'Pixel 10 series', year: 2025, models: [
-                    ['Pixel 10', '128/256', '6.3'],
-                    ['Pixel 10 Pro', '128/256/512/1T', '6.3'],
-                    ['Pixel 10 Pro XL', '256/512/1T', '6.8'],
-                    ['Pixel 10a', '128/256', '6.3', null, { year: 2026 }],
+                    ['Pixel 10', '128/256', '6.3', null, { conditions: ['New'] }],
+                    ['Pixel 10 Pro', '128/256/512/1T', '6.3', null, { conditions: ['New'] }],
+                    ['Pixel 10 Pro XL', '256/512/1T', '6.8', null, { conditions: ['New'] }],
                 ] },
                 { title: 'Pixel 9 series', year: 2024, models: [
                     ['Pixel 9', '128/256', '6.3'],
                     ['Pixel 9 Pro', '128/256/512/1T', '6.3'],
                     ['Pixel 9 Pro XL', '128/256/512/1T', '6.8'],
-                    ['Pixel 9a', '128/256', '6.3', null, { year: 2025 }],
                 ] },
                 { title: 'Pixel 8 series', year: 2023, models: [
                     ['Pixel 8', '128/256', '6.2'],
                     ['Pixel 8 Pro', '128/256/512/1T', '6.7'],
-                    ['Pixel 8a', '128/256', '6.1', null, { year: 2024 }],
                 ] },
                 { title: 'Pixel 7 series', year: 2022, models: [
                     ['Pixel 7', '128/256', '6.3'],
                     ['Pixel 7 Pro', '128/256/512', '6.7'],
-                    ['Pixel 7a', '128', '6.1', null, { year: 2023 }],
                 ] },
             ],
         },
