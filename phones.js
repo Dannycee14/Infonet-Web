@@ -227,17 +227,18 @@
         {
             // Pixel 7 and up only (Daniel, 2026-11-30: removed the Pixel 6 series).
             // No a-series (Daniel, 2026-12-03: removed the 7a, 8a, 9a and 10a).
+            // Pixel 10 and 11 series are brand new only (Daniel, 2026-12-03).
             key: 'pixel', brand: 'Google', sub: 'Pixel', prefix: 'Google ', tab: 'Pixel',
             gens: [
                 { title: 'Pixel 11 series', year: 2026, models: [
-                    ['Pixel 11', '256/512', '6.3'],
-                    ['Pixel 11 Pro', '256/512/1T', '6.3'],
-                    ['Pixel 11 Pro XL', '256/512/1T', '6.8'],
+                    ['Pixel 11', '256/512', '6.3', null, { conditions: ['New'] }],
+                    ['Pixel 11 Pro', '256/512/1T', '6.3', null, { conditions: ['New'] }],
+                    ['Pixel 11 Pro XL', '256/512/1T', '6.8', null, { conditions: ['New'] }],
                 ] },
                 { title: 'Pixel 10 series', year: 2025, models: [
-                    ['Pixel 10', '128/256', '6.3'],
-                    ['Pixel 10 Pro', '128/256/512/1T', '6.3'],
-                    ['Pixel 10 Pro XL', '256/512/1T', '6.8'],
+                    ['Pixel 10', '128/256', '6.3', null, { conditions: ['New'] }],
+                    ['Pixel 10 Pro', '128/256/512/1T', '6.3', null, { conditions: ['New'] }],
+                    ['Pixel 10 Pro XL', '256/512/1T', '6.8', null, { conditions: ['New'] }],
                 ] },
                 { title: 'Pixel 9 series', year: 2024, models: [
                     ['Pixel 9', '128/256', '6.3'],
