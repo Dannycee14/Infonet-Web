@@ -8,7 +8,7 @@ const $ = (id) => document.getElementById(id);
 /* ------------------------------------------- old links to the homepage About section */
 // About moved to its own page (Dec 2026). The #about anchor never reaches the server, so old
 // bookmarks and shared links to infonet.ng/#about are forwarded here.
-if (location.pathname === '/' && location.hash === '#about') location.replace('/about_us');
+if (location.pathname === '/' && location.hash === '#about') location.replace('/about-us');
 
 /* ---------------------------------------------------------------- navigation */
 const menuButton = $('mobile-menu-button');

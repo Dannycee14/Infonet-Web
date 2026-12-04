@@ -41,12 +41,12 @@
     },
     {
       "source": "/about",
-      "destination": "/about_us",
+      "destination": "/about-us",
       "permanent": true
     },
     {
-      "source": "/about-us",
-      "destination": "/about_us",
+      "source": "/about_us",
+      "destination": "/about-us",
       "permanent": true
     }
   ],
