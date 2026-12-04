@@ -198,7 +198,7 @@
             ],
         },
         {
-            // Brand new only (Daniel, 2026-12-03).
+            // Brand new only (Daniel, 2026-12-03). A05, A05s and A15 removed (Daniel, 2026-12-04).
             key: 'galaxy-a', brand: 'Samsung', sub: 'Galaxy A', prefix: 'Samsung ', tab: 'Samsung', conditions: ['New'],
             gens: [
                 { title: 'Galaxy A07 – A57', year: 2025, models: [
@@ -215,10 +215,7 @@
                     ['Galaxy A36', '128/256', null, '5G', { year: 2025 }],
                     ['Galaxy A56', '128/256', null, '5G', { year: 2025 }],
                 ] },
-                { title: 'Galaxy A05 – A55', year: 2023, models: [
-                    ['Galaxy A05', '64/128', null, '4G'],
-                    ['Galaxy A05s', '64/128', null, '4G'],
-                    ['Galaxy A15', '128/256', null, '4G & 5G versions'],
+                { title: 'Galaxy A25 – A55', year: 2023, models: [
                     ['Galaxy A25', '128/256', null, '5G'],
                     ['Galaxy A35', '128/256', null, '5G', { year: 2024 }],
                     ['Galaxy A55', '128/256', null, '5G', { year: 2024 }],
@@ -296,7 +293,8 @@
         // From 2022 up, the year of the iPad 10th gen — Daniel's cut-off. Every iPad and
         // Galaxy Tab here was sold in a cellular version; Redmi Pads vary by model.
         {
-            key: 'ipad', kind: 'tablet', brand: 'Apple', sub: 'iPad', prefix: '', conn: CELL,
+            // Brand new only, except the iPad 10th gen: new and UK-used (Daniel, 2026-12-04).
+            key: 'ipad', kind: 'tablet', brand: 'Apple', sub: 'iPad', prefix: '', conditions: ['New'], conn: CELL,
             gens: [
                 { title: 'iPad Pro', year: 2025, models: [
                     ['iPad Pro 13-inch (M5)', '256/512/1T/2T', '13', 'OLED'],
@@ -317,7 +315,7 @@
                 ] },
                 { title: 'iPad', year: 2025, models: [
                     ['iPad (A16)', '128/256/512', '11'],
-                    ['iPad 10th gen', '64/256', '10.9', null, { year: 2022 }],
+                    ['iPad 10th gen', '64/256', '10.9', null, { year: 2022, conditions: ['New', 'UK-used'] }],
                 ] },
                 { title: 'iPad mini', year: 2026, models: [
                     ['iPad mini (A20 Pro)', '128/256/512', '8.5', 'OLED'],
@@ -326,7 +324,8 @@
             ],
         },
         {
-            key: 'galaxy-tab', kind: 'tablet', brand: 'Samsung', sub: 'Galaxy Tab', prefix: 'Samsung ', conn: CELL,
+            // Brand new only (Daniel, 2026-12-04).
+            key: 'galaxy-tab', kind: 'tablet', brand: 'Samsung', sub: 'Galaxy Tab', prefix: 'Samsung ', conditions: ['New'], conn: CELL,
             gens: [
                 { title: 'Galaxy Tab S12 series', year: 2026, models: [
                     ['Galaxy Tab S12 Ultra', '256/512/1T', '14.6', 'Works with S\u00a0Pen'],
