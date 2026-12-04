@@ -576,3 +576,31 @@ document.querySelectorAll('[data-variants]').forEach((box) => {
         if (e.key === 'Escape') { e.preventDefault(); close(); }
     });
 })();
+
+/* ------------------------------------------------------- long documents ([data-doc], /privacy) */
+// Print, Expand all / Collapse all, and opening a section's "Learn more" when the contents list
+// or a link jumps to it. Every section summary is readable with the details shut, so none of
+// this is needed to read the page.
+(() => {
+    const doc = document.querySelector('[data-doc]');
+    if (!doc) return;
+    const details = [...doc.querySelectorAll('details[data-doc-detail]')];
+    const setAll = (open) => details.forEach((d) => { d.open = open; });
+    doc.querySelector('[data-doc-expand]')?.addEventListener('click', () => setAll(true));
+    doc.querySelector('[data-doc-collapse]')?.addEventListener('click', () => setAll(false));
+    doc.querySelector('[data-doc-print]')?.addEventListener('click', () => window.print());
+    let before = null;
+    addEventListener('beforeprint', () => { before = details.map((d) => d.open); setAll(true); });
+    addEventListener('afterprint', () => { if (before) details.forEach((d, i) => { d.open = before[i]; }); before = null; });
+    const openHash = () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        if (!id || id === 'top') return;
+        const target = document.getElementById(id);
+        const d = target?.querySelector('details[data-doc-detail]');
+        if (d) d.open = true;
+        // The mobile contents list closes itself once a section is picked.
+        doc.querySelectorAll('nav details[open]').forEach((n) => { n.open = false; });
+    };
+    addEventListener('hashchange', openHash);
+    openHash();
+})();

@@ -498,3 +498,14 @@
 .has-card-link :is(a[href], button, label, input, select, textarea, summary, video, [data-carousel]):not(.card-link) { z-index: 2; }
 .card-link:focus-visible { outline: none; }
 .has-card-link:has(.card-link:focus-visible) { outline: 2px solid #1c5be4; outline-offset: 3px; }
+
+/* ------------------------------------------------------------ long documents (/privacy, Dec 2026) */
+/* The receipt's print block above hides everything by visibility. A [data-doc] page prints only
+   its own main column instead: chrome gone, every section open (script.js opens them on beforeprint). */
+@media print {
+    body:has(#doc) > :not(#doc) { display: none !important; }
+    body:has(#doc) #doc, body:has(#doc) #doc * { visibility: visible; }
+    body:has(#doc) .doc-noprint { display: none !important; }
+    body:has(#doc) #doc details > summary { display: none; }
+    body:has(#doc) #doc section { break-inside: avoid-page; }
+}
