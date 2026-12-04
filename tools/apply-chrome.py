@@ -493,7 +493,6 @@ services_html = f"""<!DOCTYPE html>
         </div>
     </section>
 
-{CTA}
 {FOOTER}
 {FLOATING}
 {SCRIPTS}</body>
@@ -719,12 +718,12 @@ else:
 #     find itself and be replaced by the current version. This is what keeps products.html
 #     in step with the other four pages now that the one-shot migration above is skipped —
 #     without it, a footer or address change lands on every page except this one.
+#     No CTA band on /products (Daniel, 2026-12-04: "remove the need a machine today section").
 for _label, _pattern, _block in (
     ('sprite',       r'    <!-- =+ icon sprite.*?</svg>\n',            SPRITE),
     ('announcement', r'    <!-- =+ announcement -->.*?\n    </div>\n', ANNOUNCE),
     ('navigation',   r'    <!-- =+ navigation -->.*?</nav>\n',         nav('products')),
     ('hero',         r'    <!-- =+ hero -->.*?\n    </section>\n',     PRODUCTS_HERO),
-    ('CTA band',     r'    <!-- =+ CTA band -->.*?\n    </section>\n', CTA),
     ('footer',       r'    <!-- =+ footer -->.*?</footer>\n',          FOOTER),
 ):
     prod = sub1(_pattern, _block, prod, f'{_label} refresh')
@@ -1638,7 +1637,7 @@ repair_body = page_head(
     'Repair Quote — Phones, Laptops, Inverters | Infonet Computers, Port Harcourt',
     'Get a repair quote on WhatsApp for your phone, laptop, desktop, inverter or UPS. Free diagnosis, '
     'you approve the price first, 30-day warranty. Choba Junction and Garrison, Port Harcourt.',
-    '/repair', 'services', repair_body,
+    '/repair', 'services', repair_body, cta='',   # no "Need a machine today" band (Daniel, 2026-12-04)
     schema=(webpage('/repair', 'Repair quote', BUSINESS),
             breadcrumbs([('Home', '/'), ('Repairs', '/services'), ('Repair quote', None)])),
     extra_scripts='    <script src="/forms.js" defer></script>\n'), encoding='utf-8')
@@ -1760,7 +1759,7 @@ swap_body = page_head(
     'Swap Your Phone, Tablet, Laptop or PlayStation | Infonet Computers, Port Harcourt',
     'Trade in your old phone, tablet, laptop, desktop or PlayStation and swap up at Infonet Computers — Choba Junction '
     'or Garrison, Port Harcourt. Send the details on WhatsApp and get an offer.',
-    '/swap', 'phones', swap_body,
+    '/swap', 'phones', swap_body, cta='',   # no "Need a machine today" band (Daniel, 2026-12-04)
     schema=(webpage('/swap', 'Swap / trade-in', BUSINESS),
             breadcrumbs([('Home', '/'), ('Swap / trade-in', None)])),
     extra_scripts='    <script src="/phones.js" defer></script>\n    <script src="/forms.js" defer></script>\n'),
@@ -2136,7 +2135,7 @@ DUO_SCRIPT = """    <script src="/phones.js" defer></script>
     'iPhone Duo — Brand new, Port Harcourt | Infonet Computers',
     "Buy Apple's foldable iPhone Duo at Infonet Computers, Choba Junction, Port Harcourt: 256GB, 512GB or 1TB, "
     'brand new and sealed. 7.6-inch inner screen, two 48MP cameras, titanium frame. Get today\'s price on WhatsApp.',
-    '/phones/iphone-duo', 'phones', duo_body,
+    '/phones/iphone-duo', 'phones', duo_body, cta='',   # no "Need a machine today" band (Daniel, 2026-12-04)
     schema=(webpage('/phones/iphone-duo', 'iPhone Duo', CHOBA),
             breadcrumbs([('Home', '/'), ('Phones', '/products?category=phones'), ('iPhone Duo', None)])),
     extra_scripts=DUO_SCRIPT), encoding='utf-8')
@@ -2592,7 +2591,7 @@ ABOUT_BODY = """    <!-- =======================================================
     'About Us — Since 2004 in Port Harcourt | Infonet Computers',
     'Infonet Computers LTD has sold and repaired laptops, phones and more in Port Harcourt since 2004: '
     'a 30-day warranty on every repair, free diagnostics, and shops in Garrison and at Choba Junction.',
-    '/about-us', 'about', ABOUT_BODY,
+    '/about-us', 'about', ABOUT_BODY, cta='',   # no "Need a machine today" band (Daniel, 2026-12-04)
     schema=({**webpage('/about-us', 'About us', BUSINESS), '@type': 'AboutPage'},
             breadcrumbs([('Home', '/'), ('About us', None)]))),
     encoding='utf-8')

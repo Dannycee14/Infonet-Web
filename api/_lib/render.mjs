@@ -37,7 +37,6 @@ export function chromeFrom(home) {
         sprite: grab(home, /(    <!-- =+ icon sprite[\s\S]*?<\/svg>\n)/, 'icon sprite'),
         announce: grab(home, /(    <!-- =+ announcement -->[\s\S]*?\n    <\/div>\n)/, 'announcement'),
         footer: grab(home, /(    <!-- =+ footer -->[\s\S]*?<\/footer>\n)/, 'footer'),
-        cta: grab(home, /(    <!-- =+ CTA band -->[\s\S]*?\n    <\/section>\n)/, 'CTA band'),
         css: stamp('/assets/site.css'),
         js: stamp('/script.js'),
     };
@@ -344,7 +343,6 @@ ${chrome.sprite}
 ${chrome.announce}
 ${nav(p.section)}
 ${body}
-${chrome.cta}
 ${chrome.footer}
 ${FLOATING}
     <script src="/script.js${v(chrome.js)}" defer></script>
