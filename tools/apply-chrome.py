@@ -493,7 +493,6 @@ services_html = f"""<!DOCTYPE html>
         </div>
     </section>
 
-{CTA}
 {FOOTER}
 {FLOATING}
 {SCRIPTS}</body>
