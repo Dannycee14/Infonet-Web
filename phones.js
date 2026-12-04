@@ -198,7 +198,7 @@
             ],
         },
         {
-            // Brand new only (Daniel, 2026-12-03).
+            // Brand new only (Daniel, 2026-12-03). A05 and A05s removed (Daniel, 2026-12-04).
             key: 'galaxy-a', brand: 'Samsung', sub: 'Galaxy A', prefix: 'Samsung ', tab: 'Samsung', conditions: ['New'],
             gens: [
                 { title: 'Galaxy A07 – A57', year: 2025, models: [
@@ -215,9 +215,7 @@
                     ['Galaxy A36', '128/256', null, '5G', { year: 2025 }],
                     ['Galaxy A56', '128/256', null, '5G', { year: 2025 }],
                 ] },
-                { title: 'Galaxy A05 – A55', year: 2023, models: [
-                    ['Galaxy A05', '64/128', null, '4G'],
-                    ['Galaxy A05s', '64/128', null, '4G'],
+                { title: 'Galaxy A15 – A55', year: 2023, models: [
                     ['Galaxy A15', '128/256', null, '4G & 5G versions'],
                     ['Galaxy A25', '128/256', null, '5G'],
                     ['Galaxy A35', '128/256', null, '5G', { year: 2024 }],
