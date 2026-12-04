@@ -46,7 +46,7 @@ export function chromeFrom(home) {
 function nav(active) {
     const items = [['home', 'Home', '/'], ['laptops', 'Laptops', '/products?category=laptops'],
         ['phones', 'Phones', '/products?category=phones'], ['products', 'Products', '/products'],
-        ['services', 'Repairs', '/services'], ['about', 'About', '/#about'], ['contact', 'Contact', '/#contact']];
+        ['services', 'Repairs', '/services'], ['about', 'About', '/about-us'], ['contact', 'Contact', '/#contact']];
     const cls = (k, mobile) => mobile
         ? 'block rounded-lg px-3 py-2.5 text-base font-medium ' + (k === active ? 'text-brand-600 bg-brand-50' : 'text-slate-800 hover:bg-slate-50')
         : 'px-3.5 py-2 text-sm transition ' + (k === active ? 'font-semibold text-brand-600' : 'font-medium text-slate-700 hover:text-brand-600');
