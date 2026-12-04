@@ -293,7 +293,8 @@
         // From 2022 up, the year of the iPad 10th gen — Daniel's cut-off. Every iPad and
         // Galaxy Tab here was sold in a cellular version; Redmi Pads vary by model.
         {
-            key: 'ipad', kind: 'tablet', brand: 'Apple', sub: 'iPad', prefix: '', conn: CELL,
+            // Brand new only, except the iPad 10th gen: new and UK-used (Daniel, 2026-12-04).
+            key: 'ipad', kind: 'tablet', brand: 'Apple', sub: 'iPad', prefix: '', conditions: ['New'], conn: CELL,
             gens: [
                 { title: 'iPad Pro', year: 2025, models: [
                     ['iPad Pro 13-inch (M5)', '256/512/1T/2T', '13', 'OLED'],
@@ -314,7 +315,7 @@
                 ] },
                 { title: 'iPad', year: 2025, models: [
                     ['iPad (A16)', '128/256/512', '11'],
-                    ['iPad 10th gen', '64/256', '10.9', null, { year: 2022 }],
+                    ['iPad 10th gen', '64/256', '10.9', null, { year: 2022, conditions: ['New', 'UK-used'] }],
                 ] },
                 { title: 'iPad mini', year: 2026, models: [
                     ['iPad mini (A20 Pro)', '128/256/512', '8.5', 'OLED'],
