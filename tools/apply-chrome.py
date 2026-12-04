@@ -1429,15 +1429,16 @@ print('✅ checkout.html written')
 # has not confirmed — the confirmed facts are in claude/infonet-shops-and-services.md.
 
 def public_page(title: str, desc: str, path: str, active: str, body: str, *,
-                schema=(), extra_scripts: str = '', cta: str = None) -> str:
+                schema=(), extra_scripts: str = '', cta: str = None, header: str = None) -> str:
+    # header replaces the announcement bar and the site nav (the privacy pages have their own).
+    top = f'{ANNOUNCE}\n{nav(active)}' if header is None else header
     return f"""<!DOCTYPE html>
 <html lang="en">
 {head(title, desc, path, schema=schema)}
 <body class="font-sans bg-white text-slate-700 antialiased">
 
 {SPRITE}
-{ANNOUNCE}
-{nav(active)}
+{top}
 {body}
 {CTA if cta is None else cta}
 {FOOTER}
@@ -2596,3 +2597,542 @@ ABOUT_BODY = """    <!-- =======================================================
             breadcrumbs([('Home', '/'), ('About us', None)]))),
     encoding='utf-8')
 print('✅ about-us.html written')
+
+
+# ═════════════════════════════════════════════════════ company pages (footer "Company" column)
+# Asked for 2026-12-04, modelled on Microsoft's footer: Careers, About, Company news, Privacy,
+# Investors, Sustainability. About is /about-us (above). Every line below is either something
+# Daniel has confirmed (see claude/infonet-shops-and-services.md) or a description of what the
+# site's own code does (privacy). Nothing here may promise a policy, a figure or a practice he
+# hasn't confirmed: no hiring dates, no revenue, no recycling claims.
+
+def company_header(eyebrow: str, title: str, intro: str, note: str = '') -> str:
+    note_html = f'\n                <p class="mt-4 text-sm text-slate-500">{note}</p>' if note else ''
+    return f"""    <!-- ============================================================ page header -->
+    <section class="bg-slate-50 border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+            <p class="text-sm font-semibold uppercase tracking-[.14em] text-brand-600">{eyebrow}</p>
+            <h1 class="mt-2 text-3xl lg:text-5xl font-bold tracking-tight text-slate-900 text-balance">{title}</h1>
+            <p class="mt-5 text-lg text-slate-600">{intro}</p>{note_html}
+        </div>
+    </section>
+"""
+
+
+def company_section(heading: str, html: str, *, anchor: str = '') -> str:
+    aid = f' id="{anchor}"' if anchor else ''
+    return f"""            <section{aid} class="py-8 border-t border-slate-200 first:border-0 first:pt-0">
+                <h2 class="text-xl lg:text-2xl font-semibold tracking-tight text-slate-900">{heading}</h2>
+                <div class="mt-4 space-y-4 text-slate-700 leading-relaxed">
+{html}
+                </div>
+            </section>"""
+
+
+def company_body(header: str, sections: list) -> str:
+    return header + """
+    <div class="bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+""" + '\n'.join(sections) + """
+        </div>
+    </div>
+"""
+
+
+def p(text: str) -> str:
+    return f'                    <p>{text}</p>'
+
+
+def bullets(items) -> str:
+    li = '\n'.join(f'                        <li class="flex items-start gap-2.5"><svg class="w-5 h-5 mt-0.5 text-emerald-500 shrink-0"><use href="#i-check"/></svg><span>{t}</span></li>'
+                   for t in items)
+    return f'                    <ul class="space-y-3">\n{li}\n                    </ul>'
+
+
+def btn(href: str, label: str, primary: bool = True, external: bool = False) -> str:
+    ext = ' target="_blank" rel="noopener"' if external else ''
+    cls = ('bg-brand-600 text-white hover:bg-brand-700' if primary
+           else 'border border-slate-300 text-slate-900 hover:border-brand-600 hover:text-brand-600')
+    return (f'<a href="{href}"{ext} class="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition {cls}">'
+            f'{label} <svg class="w-4 h-4"><use href="#i-arrow-right"/></svg></a>')
+
+
+A = 'class="font-medium text-brand-600 hover:text-brand-700 underline underline-offset-2"'
+
+COMPANY_PAGES = []
+
+# ─────────────────────────────────────────────────────────────── /careers
+COMPANY_PAGES.append(('careers', 'Careers at Infonet — Port Harcourt | Infonet Computers',
+    'Work at Infonet Computers, a Port Harcourt phone and computer shop since 2004. See the kind of work we do '
+    'and send your CV to be considered for future roles.',
+    'Careers', company_body(company_header(
+        'Careers', 'Work on the bench that has served Port Harcourt since 2004',
+        'Infonet is a family-run business with two shops, in Garrison and at Choba Junction. We sell and repair '
+        'laptops, phones, tablets, PlayStations, inverters and UPS units, and most of the work is hands-on.'), [
+    company_section('Open roles', p('There are no roles posted here at the moment. When we hire, the roles go up on this page.')),
+    company_section('The work we do', bullets([
+        'Phone repair: screens, batteries, charging ports and water damage, at our Choba Junction shop',
+        'Laptop and desktop repair, including board-level work',
+        'Inverter and UPS repair, at both shops',
+        'Sales and customer care at the counter and on WhatsApp',
+        'Software and web development, including this website',
+    ])),
+    company_section('Send us your CV', p(
+        f'If you would like to be considered when a role opens, email your CV to '
+        f'<a href="mailto:info@infonet.ng?subject=CV%20%E2%80%94%20" {A}>info@infonet.ng</a>. Put the kind of work '
+        f'you are after in the subject line, and tell us which shop is closer to you.')),
+    ])))
+
+# ─────────────────────────────────────────────────────────────── /news
+NEWS = [  # (month, title, text, link, link label) — newest first. Only things that happened.
+    ('December 2026', 'New ASUS gaming laptops',
+     'Four brand-new ASUS gaming laptops are in: the ROG Strix G16, ROG Zephyrus G14, TUF Gaming F16 and '
+     'TUF Gaming A16, each with a 1-year warranty.',
+     '/products?category=laptops&amp;sub=Gaming%20Laptops', 'See the gaming laptops'),
+    ('November 2026', 'Grand Theft Auto VI on PS5',
+     'The GTA VI disc for PlayStation 5 is in stock at Choba Junction. Pick it up, or we deliver.',
+     '/games/gta-vi', 'See GTA VI'),
+    ('November 2026', 'PlayStation consoles, and PS4 to PS5 trade-ins',
+     'We now sell PS5 and PS4 consoles, controllers and games, and you can trade in your PS4 against a PS5.',
+     '/products?category=consoles', 'See the consoles'),
+    ('November 2026', 'Repair quotes and swaps on WhatsApp',
+     'Pick your device and the fault, or the device you want to swap, and send it to us on WhatsApp. '
+     'Swaps work at both shops, for every device.',
+     '/repair', 'Get a repair quote'),
+    ('2004', 'Infonet opens on Aguma Street',
+     'Infonet Computers starts as a repair bench on Aguma Street in Garrison, Port Harcourt.',
+     '/about-us', 'Our story'),
+]
+
+
+def news_list() -> str:
+    items = '\n'.join(f"""                <li class="py-8 border-t border-slate-200 first:border-0 first:pt-0">
+                    <p class="text-sm font-semibold text-brand-600 tabular">{month}</p>
+                    <h2 class="mt-1 text-xl lg:text-2xl font-semibold tracking-tight text-slate-900">{title}</h2>
+                    <p class="mt-3 text-slate-700 leading-relaxed">{text}</p>
+                    <a href="{href}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700">{label} <svg class="w-4 h-4"><use href="#i-arrow-right"/></svg></a>
+                </li>""" for month, title, text, href, label in NEWS)
+    return f"""    <div class="bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <ul>
+{items}
+            </ul>
+        </div>
+    </div>
+"""
+
+
+COMPANY_PAGES.append(('news', 'Company News | Infonet Computers, Port Harcourt',
+    "What's new at Infonet Computers: new stock, new services and shop news from Garrison and Choba Junction, Port Harcourt.",
+    'Company news', company_header('Company news', "What's new at Infonet",
+        'New stock, new services and news from our two shops.') + news_list()))
+
+# ─────────────────────────────────────────────────────────────── /privacy
+# Describes what the code does: analytics.js + api/hit.mjs (counter), script.js (cart in
+# localStorage), checkout.html + api/order.mjs (order email via Resend), forms.js (WhatsApp only).
+# If any of those change, change this page and add a line to PRIVACY_CHANGES. Not legal advice;
+# Daniel to have it reviewed.
+# Layout after Microsoft's privacy statement (Daniel, 2026-12-04): centred title, last-updated line
+# and "What's new?", Print / Expand all / Collapse all, a sticky contents list on the left, and each
+# section as a heading + always-visible summary + "Learn more" that opens the detail, with
+# "Back to top". The behaviour lives in script.js ([data-doc]); the print rules in styles.css.
+PRIVACY_UPDATED = '4 December 2026'
+PRIVACY_CHANGES = [('4 December 2026', 'First version of this statement, with the Privacy dashboard, Privacy report and Privacy settings.')]
+
+PRIVACY_SECTIONS = [  # (anchor, heading, summary, detail html)
+    ('collect', 'Personal data we collect',
+     'We collect the details you give us when you order, and anonymous counts of how the site is used. '
+     'We do not ask for an account, and we do not record your name or IP address when you browse.',
+     '\n'.join([
+        p('<strong class="font-semibold text-slate-900">When you browse.</strong> Two things count visits:'),
+        bullets([
+            'Vercel Web Analytics and Speed Insights, from our web host, which count page views and measure how fast '
+            'pages load, without cookies.',
+            'Our own counter. It keeps a random ID in your browser and records the page you are on, whether you are '
+            'on a phone, tablet or computer, the website that sent you here, and when you tap a WhatsApp button. '
+            'It does not record your name or your IP address.',
+        ]),
+        p(f'You can switch either of these off for your browser in <a href="/privacy/settings" {A}>Privacy settings</a>.'),
+        p('<strong class="font-semibold text-slate-900">Your cart.</strong> It is saved in your own browser, not on our server. '
+          'Nothing in it reaches us until you place an order.'),
+        p('<strong class="font-semibold text-slate-900">When you order.</strong> At checkout we ask for your name, phone number, '
+          'and your delivery area and address if you want it delivered. An email address and a note are optional.'),
+        p('<strong class="font-semibold text-slate-900">Repair quotes and swaps.</strong> These forms do not send anything to '
+          'our server. They write a WhatsApp message for you, and you choose whether to send it.'),
+     ])),
+    ('use', 'How we use personal data',
+     'We use your order details to prepare, deliver and follow up on your order, and visit counts to see which '
+     'pages people use. Nothing else.',
+     '\n'.join([
+        bullets([
+            'When you press "Send order on WhatsApp", your order and contact details go to us in a WhatsApp message that you send.',
+            'If you gave an email address, we email you a copy of the order and keep one in our own inbox as the record of it.',
+            'Visit counts show us which pages and products people look at, and where WhatsApp chats start, so we can improve the site.',
+        ]),
+     ])),
+    ('share', 'Reasons we share personal data',
+     'We share data only with the services that run the site and carry your messages. We do not sell your information.',
+     '\n'.join([
+        bullets(['Vercel, which hosts infonet.ng and provides the page-view counts and page-speed measurements',
+                 'Upstash, which stores our visit counter',
+                 'Resend, which sends order emails',
+                 'WhatsApp, when you choose to message us. Those chats are also covered by '
+                 f'<a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener" {A}>WhatsApp\'s privacy policy</a>.']),
+     ])),
+    ('control', 'How to access and control your personal data',
+     'You can ask us what we hold about you, and ask us to correct or delete it. You can also clear what the site '
+     'keeps in your browser yourself.',
+     '\n'.join([
+        p('Under the Nigeria Data Protection Act 2023 you can ask us what information we hold about you, and ask us to '
+          f'correct or delete it. Email <a href="mailto:info@infonet.ng" {A}>info@infonet.ng</a>. If you are not happy with '
+          'our answer, you can complain to the Nigeria Data Protection Commission.'),
+        p(f'To see or clear what this site keeps in your browser, go to the <a href="/privacy/dashboard" {A}>Privacy dashboard</a>. '
+          'Clearing this site\'s data in your browser settings does the same.'),
+     ])),
+    ('cookies', 'Cookies and similar technologies',
+     'The public site does not use cookies to track you. It keeps two small items in your browser\'s storage: your cart, '
+     'and the random visitor ID.',
+     '\n'.join([
+        bullets([
+            '<span class="font-medium text-slate-900">Cart</span>: the items you added, so they are still there when you come back.',
+            '<span class="font-medium text-slate-900">Visitor ID</span>: a random string, so the counter can tell a returning '
+            'visitor from a new one. It is not linked to your name.',
+        ]),
+        p('The staff sign-in at /admin uses its own cookie to keep staff signed in. It is not used on the rest of the site.'),
+     ])),
+    ('storage', 'Storage and retention of personal data',
+     'Daily visit figures are deleted after 400 days. Order emails stay in our inbox as the record of your order.',
+     '\n'.join([
+        bullets([
+            'Daily visit figures are deleted after 400 days. Running totals, which identify no one, are kept.',
+            'Order emails are kept in our inbox as the record of the order.',
+            'Our service providers may store this information on servers outside Nigeria.',
+        ]),
+     ])),
+    ('changes', 'Changes to this privacy statement',
+     'When what the site records changes, we update this statement and the date at the top, and list the change here.',
+     '\n'.join([
+        '                    <ul class="divide-y divide-slate-200 rounded-xl border border-slate-200">\n' + '\n'.join(
+            f'                        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 px-4 py-3"><span class="shrink-0 font-medium text-slate-900 tabular">{d}</span><span>{t}</span></li>'
+            for d, t in PRIVACY_CHANGES) + '\n                    </ul>',
+     ])),
+    ('contact', 'How to contact us',
+     'Infonet Computers LTD, 6 Aguma St, Garrison, Port Harcourt 500101, Rivers State. Email info@infonet.ng or call 0905 646 7027.',
+     '\n'.join([
+        p('Our second shop is at Shop 59, Everyday Supermarket Plaza, Choba Junction, Port Harcourt. Both shops have the same '
+          f'phone numbers: 0905 646 7027 and 0803 667 5119. For anything in this statement, email '
+          f'<a href="mailto:info@infonet.ng?subject=Privacy" {A}>info@infonet.ng</a>.'),
+     ])),
+]
+
+
+def privacy_body() -> str:
+    toc = '\n'.join(f'                        <li><a href="#{a}" data-toc class="block border-l-2 border-transparent -ml-px pl-4 py-1.5 text-[15px] text-brand-600 hover:text-brand-700 hover:border-brand-600">{h}</a></li>'
+                    for a, h, _, _ in PRIVACY_SECTIONS)
+    secs = '\n'.join(f"""                <section id="{a}" class="scroll-mt-28 py-8 border-t border-slate-200 first:border-0 first:pt-0">
+                    <h2 class="text-2xl font-semibold tracking-tight text-slate-900">{h}</h2>
+                    <p class="mt-3 text-slate-700 leading-relaxed">{summary}</p>
+                    <details class="group mt-4" data-doc-detail>
+                        <summary class="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 [&::-webkit-details-marker]:hidden">
+                            <span class="group-open:hidden">Learn more</span><span class="hidden group-open:inline">Show less</span>
+                            <svg class="w-4 h-4 rotate-90 group-open:-rotate-90 transition-transform"><use href="#i-arrow-right"/></svg>
+                        </summary>
+                        <div class="mt-4 space-y-4 text-slate-700 leading-relaxed">
+{detail}
+                        </div>
+                    </details>
+                    <p class="mt-5 doc-noprint"><a href="#top" class="text-sm text-slate-500 hover:text-brand-600">Back to top</a></p>
+                </section>""" for a, h, summary, detail in PRIVACY_SECTIONS)
+    ctl = 'inline-flex items-center gap-1.5 text-[15px] font-medium text-brand-600 hover:text-brand-700'
+    return f"""    <!-- ===================================================== privacy statement -->
+    <main id="doc" data-doc class="bg-white">
+        <div id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 lg:pt-20 text-center">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-slate-900">Infonet Privacy Statement</h1>
+            <p class="mt-6 text-lg text-slate-700">Last updated: {PRIVACY_UPDATED}</p>
+            <p class="mt-1 doc-noprint"><a href="#changes" class="text-lg text-brand-600 underline underline-offset-2 hover:text-brand-700">What's new?</a></p>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 lg:mt-14 flex flex-wrap justify-end gap-x-6 gap-y-2 doc-noprint">
+            <button type="button" data-doc-print class="{ctl}"><svg class="w-5 h-5"><use href="#i-printer"/></svg> Print</button>
+            <button type="button" data-doc-expand class="{ctl}">Expand all</button>
+            <button type="button" data-doc-collapse class="{ctl}">Collapse all</button>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 lg:pb-24 lg:grid lg:grid-cols-[18rem_1fr] lg:gap-16">
+            <nav aria-label="Privacy statement contents" class="doc-noprint mb-10 lg:mb-0">
+                <div class="lg:sticky lg:top-28">
+                    <details class="group rounded-xl border border-slate-200 p-4 lg:hidden">
+                        <summary class="cursor-pointer list-none font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">On this page</summary>
+                        <ul class="mt-3 border-l border-slate-200">
+{toc}
+                        </ul>
+                    </details>
+                    <div class="hidden lg:block">
+                        <p class="text-xl font-semibold text-slate-900">Infonet Privacy Statement</p>
+                        <ul class="mt-5 border-l border-slate-200">
+{toc}
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="min-w-0">
+                <div class="space-y-4 text-lg text-slate-700 leading-relaxed pb-8">
+                    <p>Your privacy matters to us. This statement explains what personal data infonet.ng records, why, who it is shared with, and how to ask us to see, correct or delete it.</p>
+                    <p>It covers this website and orders placed through it. Infonet Computers LTD sells and repairs laptops, phones, tablets, PlayStations, inverters and UPS units in Port Harcourt, at our shops in Garrison and at Choba Junction.</p>
+                </div>
+{secs}
+            </div>
+        </div>
+    </main>
+"""
+
+
+
+# ─────────────────────────────────────────────────────────────── /investors
+COMPANY_PAGES.append(('investors', 'Investors | Infonet Computers, Port Harcourt',
+    'Infonet Computers LTD is a privately owned, family-run company in Port Harcourt, founded in 2004. '
+    'Partnership and investment enquiries go to the Managing Director.',
+    'Investors', company_body(company_header(
+        'Investors', 'Infonet is privately owned',
+        'Infonet Computers LTD is a family-run private company, founded in Port Harcourt in 2004. Its shares are '
+        'not publicly traded, and it does not publish financial results.'), [
+    company_section('At a glance', bullets([
+        'Founded in 2004 on Aguma Street, Garrison, Port Harcourt',
+        'Two shops: Garrison (laptops, and laptop, inverter and UPS repair) and Choba Junction (everything)',
+        'Sells laptops, phones, tablets, PlayStation consoles, desktops and accessories, brand new and UK-used',
+        'Repairs computers, phones, inverters and UPS units, with a 30-day warranty on every repair',
+        'Led by Engr. Desmond Obialor, CEO, and Daniel Obialor, Managing Director',
+    ])),
+    company_section('Partnerships and investment', '\n'.join([
+        p('For partnership, supply or investment enquiries, contact Daniel Obialor, Managing Director.'),
+        f'                    <div class="flex flex-wrap gap-3 pt-2">{btn("mailto:daniel@infonet.ng?subject=Investment%20enquiry", "Email daniel@infonet.ng")} {btn("/about-us", "About Infonet", primary=False)}</div>',
+    ])),
+    ])))
+
+# ─────────────────────────────────────────────────────────────── /sustainability
+COMPANY_PAGES.append(('sustainability', 'Sustainability — Repair, Reuse, Swap | Infonet Computers',
+    'At Infonet Computers in Port Harcourt we keep devices working longer: repairs with a 30-day warranty, '
+    'tested UK-used devices, trade-ins at both shops, and inverter and UPS repair.',
+    'Sustainability', company_body(company_header(
+        'Sustainability', 'Keep it working longer',
+        'The greenest device is the one you already own. Most of what we do is about making machines last.'), [
+    company_section('Repair before you replace', '\n'.join([
+        p('Diagnosis is free, you approve the price before we start, and every repair comes with a 30-day warranty, '
+          'so fixing a machine is a real alternative to buying a new one. Most repairs are done the same day.'),
+        f'                    <div class="pt-2">{btn("/repair", "Get a repair quote")}</div>',
+    ])),
+    company_section('A second life for good devices', '\n'.join([
+        p('Alongside brand-new stock we sell UK-used laptops, phones and PlayStations, and at Choba Junction you can test '
+          'a phone at the counter before you pay.'),
+        f'                    <div class="pt-2">{btn("/products", "Browse products", primary=False)}</div>',
+    ])),
+    company_section('Swap, don\'t bin', '\n'.join([
+        p('Trade in your old phone, tablet, laptop, desktop or PlayStation against a better one, at either shop.'),
+        f'                    <div class="pt-2">{btn("/swap", "Swap your device", primary=False)}</div>',
+    ])),
+    company_section('Power that lasts', p(
+        'We repair inverters and UPS units at both shops, so a fault does not have to mean a new unit.')),
+    ])))
+
+for slug, title, desc, crumb, body in COMPANY_PAGES:
+    (ROOT / f'{slug}.html').write_text(public_page(
+        title, desc, f'/{slug}', '', body, cta='',
+        schema=(webpage(f'/{slug}', crumb, BUSINESS), breadcrumbs([('Home', '/'), (crumb, None)]))),
+        encoding='utf-8')
+    print(f'✅ {slug}.html written')
+
+
+# ═════════════════════════════════════════════════════ privacy section (/privacy, /privacy/*)
+# Header after Microsoft's privacy pages (Daniel, 2026-12-04): logo | Privacy, then the section's
+# own links in place of the site nav. Microsoft's Consumer Health Data policy and language picker
+# have no Infonet equivalent and are left out. The dashboard and settings act on this browser's own
+# storage only (script.js [data-privacy-*]); keys: infonet.cart.v1, infonet.vid,
+# infonet.privacy.counter, infonet.privacy.vercel ('off' = don't send; read by analytics.js and
+# speed-insights.js).
+PRIVACY_LINKS = [('dashboard', 'Privacy dashboard', '/privacy/dashboard'),
+                 ('report', 'Privacy report', '/privacy/report'),
+                 ('settings', 'Privacy settings', '/privacy/settings'),
+                 ('statement', 'Privacy Statement', '/privacy')]
+
+
+def privacy_header(active: str) -> str:
+    def link(key, label, href):
+        on = key == active
+        cls = ('font-semibold text-slate-900 border-slate-900' if on
+               else 'text-slate-700 border-transparent hover:text-brand-600 hover:border-brand-600')
+        cur = ' aria-current="page"' if on else ''
+        return f'<a href="{href}"{cur} class="shrink-0 border-b-2 py-1 text-[15px] transition {cls}">{label}</a>'
+    links = '\n                    '.join(link(*l) for l in PRIVACY_LINKS)
+    return f"""    <!-- ================================================== privacy navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center gap-x-10 gap-y-1 py-3 lg:h-20 lg:py-0">
+            <div class="flex items-center gap-4 shrink-0">
+                <a href="/" class="flex items-center gap-3" aria-label="Infonet Computers home">
+                    <img src="/assets/img/infonet-mark-96.webp" alt="" class="h-9 w-9" width="96" height="96" decoding="async">
+                    <span class="leading-tight">
+                        <span class="block text-lg font-extrabold tracking-[.02em] text-slate-900">INFONET</span>
+                        <span class="block text-[11px] uppercase tracking-[.14em] text-slate-500">Computers LTD</span>
+                    </span>
+                </a>
+                <span class="h-8 w-px bg-slate-300" aria-hidden="true"></span>
+                <a href="/privacy" class="text-2xl font-semibold tracking-tight text-slate-900">Privacy</a>
+            </div>
+            <nav aria-label="Privacy" class="-mx-4 px-4 lg:mx-0 lg:px-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <div class="flex items-center gap-7 whitespace-nowrap py-1">
+                    {links}
+                </div>
+            </nav>
+        </div>
+    </header>
+"""
+
+
+def privacy_page_header(title: str, intro: str) -> str:
+    return f"""        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 lg:pt-20 text-center">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-slate-900">{title}</h1>
+            <p class="mt-6 max-w-2xl mx-auto text-lg text-slate-600">{intro}</p>
+        </div>
+"""
+
+
+PCARD = 'rounded-2xl border border-slate-200 bg-white p-6 shadow-card'
+BTN_GHOST = ('inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-sm '
+             'font-semibold text-slate-900 hover:border-brand-600 hover:text-brand-600 transition disabled:opacity-40 disabled:pointer-events-none')
+
+
+def pd_card(icon: str, title: str, inner: str) -> str:
+    return f"""            <section class="{PCARD}">
+                <div class="flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><svg class="w-5 h-5"><use href="#i-{icon}"/></svg></span>
+                <h2 class="text-lg font-semibold text-slate-900">{title}</h2></div>
+{inner}
+            </section>"""
+
+
+# ─────────────────────────────────────────────────────────────── /privacy/dashboard
+dashboard_body = f"""    <main class="bg-white" data-privacy-dashboard>
+{privacy_page_header('Privacy dashboard', 'See what infonet.ng keeps in this browser, and clear it. Nothing on this page is sent to us.')}
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid gap-6 md:grid-cols-2">
+{pd_card('cart', 'Your cart', f'''                <p class="mt-4 text-slate-600">Saved in this browser only. It reaches us when you place an order.</p>
+                <p class="mt-4 text-3xl font-bold text-slate-900 tabular" data-pd-cart-count>…</p>
+                <ul class="mt-3 space-y-1.5 text-sm text-slate-700" data-pd-cart-list></ul>
+                <button type="button" class="mt-6 {BTN_GHOST}" data-pd-clear-cart><svg class="w-4 h-4"><use href="#i-trash"/></svg> Clear cart</button>''')}
+{pd_card('shield', 'Visitor ID', f'''                <p class="mt-4 text-slate-600">A random string our visit counter uses to tell a returning visitor from a new one. It is not linked to your name.</p>
+                <p class="mt-4 font-mono text-base text-slate-900 break-all" data-pd-vid>…</p>
+                <button type="button" class="mt-6 {BTN_GHOST}" data-pd-clear-vid><svg class="w-4 h-4"><use href="#i-trash"/></svg> Delete visitor ID</button>''')}
+{pd_card('bolt', 'Visit counting', f'''                <ul class="mt-4 space-y-2 text-slate-700">
+                    <li class="flex justify-between gap-4"><span>Our visit counter</span><span class="font-semibold" data-pd-state="infonet.privacy.counter">…</span></li>
+                    <li class="flex justify-between gap-4"><span>Vercel Web Analytics &amp; Speed Insights</span><span class="font-semibold" data-pd-state="infonet.privacy.vercel">…</span></li>
+                </ul>
+                <a href="/privacy/settings" class="mt-6 {BTN_GHOST}">Change in Privacy settings <svg class="w-4 h-4"><use href="#i-arrow-right"/></svg></a>''')}
+{pd_card('mail', 'Orders you have placed', f'''                <p class="mt-4 text-slate-600">If you ordered and gave an email address, we keep a copy of that order email as the record of it. To see it, correct it or have it deleted, email us from the address you used.</p>
+                <a href="mailto:info@infonet.ng?subject=Privacy%20request" class="mt-6 {BTN_GHOST}">Email info@infonet.ng <svg class="w-4 h-4"><use href="#i-arrow-right"/></svg></a>''')}
+            <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-slate-50 border border-slate-200 p-6">
+                <p class="text-slate-700"><span class="font-semibold text-slate-900">Clear everything.</span> Removes your cart and visitor ID, and resets your privacy settings, in this browser.</p>
+                <button type="button" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700 transition" data-pd-clear-all>Clear all site data</button>
+            </div>
+            <p class="md:col-span-2 text-sm text-slate-500" role="status" aria-live="polite" data-pd-status></p>
+        </div>
+    </main>
+"""
+
+# ─────────────────────────────────────────────────────────────── /privacy/report
+_ASK = '<a href="mailto:info@infonet.ng?subject=Privacy%20request" {A}>Ask us</a>'
+REPORT_ROWS = [  # (information, where it is kept, who can see it, how long, how to remove it)
+    ('Your cart', 'Your browser', 'Only you, until you order', 'Until you clear it', '<a href="/privacy/dashboard" {A}>Privacy dashboard</a>'),
+    ('Visitor ID', 'Your browser', 'Our visit counter, as a random string', 'Until you clear it', '<a href="/privacy/dashboard" {A}>Privacy dashboard</a>'),
+    ('Pages viewed, device type, referring site, WhatsApp taps', 'Upstash (our visit counter)', 'Infonet staff, as totals in our admin',
+     'Daily figures 400 days; totals, which identify no one, are kept', '<a href="/privacy/settings" {A}>Turn off the counter</a>'),
+    ('Page views and page-load speed', 'Vercel', 'Infonet staff, as totals', 'As set by Vercel', '<a href="/privacy/settings" {A}>Turn off Vercel measurement</a>'),
+    ('Name, phone, delivery address and order', 'Our WhatsApp chat, when you send it', 'Infonet staff', 'As long as the chat is kept', _ASK),
+    ('Email address and order copy (optional)', 'Our email inbox, sent through Resend', 'Infonet staff', 'Kept as the record of the order', _ASK),
+    ('Repair quote and swap details', 'Our WhatsApp chat, when you send it', 'Infonet staff', 'As long as the chat is kept', _ASK),
+]
+
+
+def report_table() -> str:
+    head_ = ''.join(f'<th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{h}</th>'
+                    for h in ('Information', 'Where it is kept', 'Who can see it', 'How long', 'How to remove it'))
+    rows = '\n'.join('                        <tr class="align-top">' + ''.join(
+        f'<td class="px-4 py-4 {"font-medium text-slate-900" if i == 0 else "text-slate-700"}">{c.format(A=A)}</td>'
+        for i, c in enumerate(r)) + '</tr>' for r in REPORT_ROWS)
+    return f"""            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="min-w-[52rem] w-full text-sm">
+                    <thead class="bg-slate-50"><tr>{head_}</tr></thead>
+                    <tbody class="divide-y divide-slate-200">
+{rows}
+                    </tbody>
+                </table>
+            </div>"""
+
+
+def stat(n: str, text: str) -> str:
+    return f'<div class="{PCARD}"><p class="text-3xl font-bold text-slate-900 tabular">{n}</p><p class="mt-1 text-slate-600">{text}</p></div>'
+
+
+report_body = f"""    <main class="bg-white">
+{privacy_page_header('Privacy report', 'Everything infonet.ng handles, in one table: where it is kept, who can see it, how long it stays, and how to remove it.')}
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <div class="grid gap-6 md:grid-cols-3 mb-10">
+                {stat('0', 'accounts. You never sign up to buy from us.')}
+                {stat('0', 'tracking cookies on the public site.')}
+                {stat('0', 'names or IP addresses kept by our visit counter.')}
+            </div>
+{report_table()}
+            <p class="mt-8 text-sm text-slate-500">This report describes the site as of {PRIVACY_UPDATED}. The full detail is in the <a href="/privacy" {A}>Privacy Statement</a>.</p>
+        </div>
+    </main>
+"""
+
+
+# ─────────────────────────────────────────────────────────────── /privacy/settings
+def toggle(key: str, title: str, text: str) -> str:
+    return f"""            <div class="{PCARD} flex items-start justify-between gap-6">
+                <div>
+                    <h2 class="text-lg font-semibold text-slate-900" id="t-{key}">{title}</h2>
+                    <p class="mt-2 text-slate-600">{text}</p>
+                </div>
+                <button type="button" role="switch" aria-checked="true" aria-labelledby="t-{key}" data-ps-toggle="infonet.privacy.{key}"
+                        class="group relative mt-1 inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-slate-300 transition aria-checked:bg-brand-600">
+                    <span class="inline-block h-5 w-5 translate-x-1 rounded-full bg-white shadow transition group-aria-checked:translate-x-6"></span>
+                </button>
+            </div>"""
+
+
+settings_body = f"""    <main class="bg-white" data-privacy-settings>
+{privacy_page_header('Privacy settings', 'Choose what this browser sends us. Settings are saved in this browser, so set them on each device you use.')}
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-6">
+{toggle('counter', 'Our visit counter', 'Counts page views, the device type, the site that sent you and WhatsApp taps, using a random visitor ID. Turning it off also deletes the visitor ID.')}
+{toggle('vercel', 'Vercel Web Analytics and Speed Insights', 'Counts page views and measures how fast pages load, without cookies.')}
+            <p class="text-sm text-slate-500 min-h-[1.25rem]" role="status" aria-live="polite" data-ps-status></p>
+            <p class="text-slate-600">Your cart and your orders are not affected. To clear your cart, use the <a href="/privacy/dashboard" {A}>Privacy dashboard</a>.</p>
+        </div>
+    </main>
+"""
+
+
+def privacy_schema(path, name):
+    return (webpage(path, name, BUSINESS), breadcrumbs([('Home', '/'), ('Privacy', '/privacy'), (name, None)]))
+
+
+(ROOT / 'privacy').mkdir(exist_ok=True)
+for path, active, title, desc, body, schema in [
+    ('/privacy', 'statement', 'Infonet Privacy Statement | Infonet Computers',
+     'How Infonet Computers handles your information on infonet.ng: what the site records, what happens '
+     'to your order details, who we share them with, and your rights.', privacy_body(),
+     (webpage('/privacy', 'Privacy Statement', BUSINESS), breadcrumbs([('Home', '/'), ('Privacy', None)]))),
+    ('/privacy/dashboard', 'dashboard', 'Privacy Dashboard | Infonet Computers',
+     'See and clear what infonet.ng keeps in your browser: your cart, the visitor ID and your privacy settings.',
+     dashboard_body, privacy_schema('/privacy/dashboard', 'Privacy dashboard')),
+    ('/privacy/report', 'report', 'Privacy Report | Infonet Computers',
+     'Everything infonet.ng handles: where it is kept, who can see it, how long it stays and how to remove it.',
+     report_body, privacy_schema('/privacy/report', 'Privacy report')),
+    ('/privacy/settings', 'settings', 'Privacy Settings | Infonet Computers',
+     'Turn infonet.ng visit counting and Vercel page measurement on or off for your browser.',
+     settings_body, privacy_schema('/privacy/settings', 'Privacy settings')),
+]:
+    # /privacy is privacy/index.html: a privacy.html beside a privacy/ folder is ambiguous for clean URLs.
+    out = ROOT / ('privacy/index.html' if path == '/privacy' else path.strip('/') + '.html')
+    out.write_text(public_page(title, desc, path, '', body, cta='', header=privacy_header(active), schema=schema),
+                   encoding='utf-8')
+    print(f'✅ {out.relative_to(ROOT)} written')
