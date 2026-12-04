@@ -1,7 +1,9 @@
 // Vercel Web Analytics for the static site: page views, plus every WhatsApp hand-off.
 import { inject, track } from '@vercel/analytics';
 
-inject({ debug: false, mode: 'production' });
+// Privacy settings (infonet.ng/privacy/settings) are kept in this browser. 'off' stops sending.
+const optedOut = (key) => { try { return localStorage.getItem(key) === 'off'; } catch { return false; } };
+inject({ debug: false, mode: 'production', beforeSend: (e) => (optedOut('infonet.privacy.vercel') ? null : e) });
 
 // ---------------------------------------------------------------- WhatsApp clicks
 // Every chat the site starts goes through here, labelled by where it came from:
@@ -56,7 +58,7 @@ document.addEventListener('click', (e) => {
 // 30 s while the tab is visible (1 Redis command each) ("on the site now"), and each WhatsApp hand-off.
 // The visitor id is random and stays in this browser; no names or IP addresses are kept.
 (() => {
-    if (navigator.webdriver || location.pathname.startsWith('/admin')) return;
+    if (navigator.webdriver || location.pathname.startsWith('/admin') || optedOut('infonet.privacy.counter')) return;
     let v = '';
     try {
         v = localStorage.getItem('infonet.vid') || '';

@@ -9,5 +9,7 @@ injectSpeedInsights({
   // Enable debug mode in development
   debug: false,
   // Optional: Configure sample rate (1 = 100% of events)
-  sampleRate: 1
+  sampleRate: 1,
+  // Privacy settings (infonet.ng/privacy/settings): 'off' stops Vercel's measurements in this browser.
+  beforeSend: (data) => { try { return localStorage.getItem('infonet.privacy.vercel') === 'off' ? null : data; } catch { return data; } },
 });

@@ -604,3 +604,69 @@ document.querySelectorAll('[data-variants]').forEach((box) => {
     addEventListener('hashchange', openHash);
     openHash();
 })();
+
+/* ------------------------------------------- privacy dashboard and settings (/privacy/*) */
+// Both act on this browser's own storage only; nothing here talks to the server.
+(() => {
+    const ls = {
+        get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+        set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+        del: (k) => { try { localStorage.removeItem(k); } catch {} },
+    };
+    const CART = 'infonet.cart.v1', VID = 'infonet.vid';
+    const SETTINGS = ['infonet.privacy.counter', 'infonet.privacy.vercel'];
+    const on = (k) => ls.get(k) !== 'off';
+
+    const dash = document.querySelector('[data-privacy-dashboard]');
+    if (dash) {
+        const q = (s) => dash.querySelector(s);
+        const status = (t) => { const el = q('[data-pd-status]'); if (el) el.textContent = t; };
+        const render = () => {
+            let items = [];
+            try { items = JSON.parse(ls.get(CART) || '[]'); if (!Array.isArray(items)) items = []; } catch { items = []; }
+            const n = items.reduce((t, i) => t + (Number(i.qty) || 1), 0);
+            q('[data-pd-cart-count]').textContent = n ? `${n} item${n === 1 ? '' : 's'}` : 'Empty';
+            q('[data-pd-cart-list]').replaceChildren(...items.slice(0, 8).map((i) => {
+                const li = document.createElement('li');
+                li.textContent = `${i.name || 'Item'}${Number(i.qty) > 1 ? ` × ${i.qty}` : ''}`;
+                return li;
+            }));
+            q('[data-pd-clear-cart]').disabled = !items.length;
+            const vid = ls.get(VID);
+            q('[data-pd-vid]').textContent = vid || 'None stored';
+            q('[data-pd-clear-vid]').disabled = !vid;
+            dash.querySelectorAll('[data-pd-state]').forEach((el) => {
+                const v = on(el.dataset.pdState);
+                el.textContent = v ? 'On' : 'Off';
+                el.className = `font-semibold ${v ? 'text-emerald-600' : 'text-slate-500'}`;
+            });
+        };
+        q('[data-pd-clear-cart]').addEventListener('click', () => { ls.del(CART); render(); status('Your cart was cleared.'); });
+        q('[data-pd-clear-vid]').addEventListener('click', () => {
+            ls.del(VID); render();
+            status('Your visitor ID was deleted. If the visit counter is on, a new one is made on your next page view.');
+        });
+        q('[data-pd-clear-all]').addEventListener('click', () => {
+            [CART, VID, ...SETTINGS].forEach(ls.del); render(); status('All site data in this browser was cleared.');
+        });
+        render();
+    }
+
+    const set = document.querySelector('[data-privacy-settings]');
+    if (set) {
+        const status = (t) => { const el = set.querySelector('[data-ps-status]'); if (el) el.textContent = t; };
+        set.querySelectorAll('[data-ps-toggle]').forEach((btn) => {
+            const key = btn.dataset.psToggle;
+            const name = btn.closest('div').querySelector('h2').textContent;
+            const paint = () => btn.setAttribute('aria-checked', String(on(key)));
+            btn.addEventListener('click', () => {
+                const next = !on(key);
+                if (next) ls.del(key); else ls.set(key, 'off');
+                if (key === 'infonet.privacy.counter' && !next) ls.del(VID);
+                paint();
+                status(`Saved. ${name} is ${next ? 'on' : 'off'} in this browser.`);
+            });
+            paint();
+        });
+    }
+})();
