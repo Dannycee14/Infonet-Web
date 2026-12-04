@@ -323,7 +323,8 @@
             ],
         },
         {
-            key: 'galaxy-tab', kind: 'tablet', brand: 'Samsung', sub: 'Galaxy Tab', prefix: 'Samsung ', conn: CELL,
+            // Brand new only (Daniel, 2026-12-04).
+            key: 'galaxy-tab', kind: 'tablet', brand: 'Samsung', sub: 'Galaxy Tab', prefix: 'Samsung ', conditions: ['New'], conn: CELL,
             gens: [
                 { title: 'Galaxy Tab S12 series', year: 2026, models: [
                     ['Galaxy Tab S12 Ultra', '256/512/1T', '14.6', 'Works with S\u00a0Pen'],
