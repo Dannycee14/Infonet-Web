@@ -38,6 +38,16 @@
       "source": "/produt_page",
       "destination": "/products",
       "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about_us",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about_us",
+      "permanent": true
     }
   ],
   "headers": [

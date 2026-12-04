@@ -152,7 +152,7 @@ def nav(active: str) -> str:
         ('phones', 'Phones', '/products?category=phones'),
         ('products', 'Products', '/products'),
         ('services', 'Repairs', '/services'),
-        ('about', 'About', '/#about'),
+        ('about', 'About', '/about_us'),
         ('contact', 'Contact', '/#contact'),
     ]
     def cls(key, mobile=False):
@@ -2396,3 +2396,121 @@ print('✅ games/gta-vi.html written')
 # ═════════════════════════════════════════════════════ product pages (/laptops/<slug>)
 # Moved to Node, Nov 2026: data/stock.json → api/_lib/render.mjs, run by `npm run build`
 # (tools/stock.mjs) and by the admin on save. Nothing to do here.
+
+
+# ═════════════════════════════════════════════════════════════════ /about_us
+# Moved off the homepage at Daniel's request (2026-12-04): "the About Us section should be moved to
+# its own page (infonet.ng/about_us)". Same copy and layout as the old homepage #about section,
+# with the heading promoted to the page's h1. /about and /about-us redirect here (vercel.json),
+# and the old /#about anchor is caught by script.js.
+
+ABOUT_BODY = """    <!-- ============================================================ about us -->
+    <section id="about" class="py-14 lg:py-20 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-[.14em] text-brand-600">About us</p>
+                    <h1 class="mt-2 text-3xl lg:text-5xl font-bold tracking-tight text-slate-900">Twenty-two years on the same street</h1>
+                    <p class="mt-5 text-lg text-slate-600">
+                        Founded in 2004, Infonet Computers LTD grew from a small repair bench into a
+                        full-service technology provider. Our technicians carry over 20 years of combined
+                        experience — and the shop is still where it has always been.
+                    </p>
+
+                    <h3 class="mt-8 text-lg font-semibold text-slate-900">Our mission</h3>
+                    <p class="mt-2 text-slate-600">
+                        Reliable, affordable, professional computer service — and customers who come back
+                        because they want to, not because they are stuck.
+                    </p>
+
+                    <h3 class="mt-8 text-lg font-semibold text-slate-900">Why people choose us</h3>
+                    <ul class="mt-4 grid sm:grid-cols-2 gap-x-6 gap-y-3">
+                        <li class="flex items-start gap-2.5 text-slate-700">
+                            <svg class="w-5 h-5 mt-0.5 text-emerald-500 shrink-0"><use href="#i-check"/></svg>
+                            Same-day service for most repairs
+                        </li>
+                        <li class="flex items-start gap-2.5 text-slate-700">
+                            <svg class="w-5 h-5 mt-0.5 text-emerald-500 shrink-0"><use href="#i-check"/></svg>
+                            30-day warranty on all repairs
+                        </li>
+                        <li class="flex items-start gap-2.5 text-slate-700">
+                            <svg class="w-5 h-5 mt-0.5 text-emerald-500 shrink-0"><use href="#i-check"/></svg>
+                            Free diagnostics and estimates
+                        </li>
+                        <li class="flex items-start gap-2.5 text-slate-700">
+                            <svg class="w-5 h-5 mt-0.5 text-emerald-500 shrink-0"><use href="#i-check"/></svg>
+                            Certified, experienced technicians
+                        </li>
+                    </ul>
+
+                    <div class="mt-9 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="rounded-xl bg-white border border-slate-200 p-4 text-center">
+                            <div class="text-2xl font-bold text-brand-600 tabular">22+</div>
+                            <div class="mt-1 text-xs text-slate-500">Years trading</div>
+                        </div>
+                        <div class="rounded-xl bg-white border border-slate-200 p-4 text-center">
+                            <div class="text-2xl font-bold text-brand-600 tabular">5,000+</div>
+                            <div class="mt-1 text-xs text-slate-500">Happy customers</div>
+                        </div>
+                        <div class="rounded-xl bg-white border border-slate-200 p-4 text-center">
+                            <div class="text-2xl font-bold text-brand-600 tabular">30-day</div>
+                            <div class="mt-1 text-xs text-slate-500">Repair warranty</div>
+                        </div>
+                        <div class="rounded-xl bg-white border border-slate-200 p-4 text-center">
+                            <div class="text-2xl font-bold text-brand-600">6 days</div>
+                            <div class="mt-1 text-xs text-slate-500">Open Mon–Sat</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in delay-2">
+                    <div class="relative overflow-hidden rounded-2xl hero-mesh text-white p-8 sm:p-10 shadow-lift">
+                        <canvas class="mesh-canvas" data-mesh="card" aria-hidden="true"></canvas>
+                        <div class="relative">
+                        <img src="/assets/img/infonet-mark-128.webp" alt="Infonet Computers LTD" class="h-14 w-14" width="128" height="128" loading="lazy" decoding="async">
+                        <p class="mt-6 text-xl font-semibold leading-snug">Infonet Computers LTD</p>
+                        <p class="mt-1 text-brand-100/80">Where technology meets reliability.</p>
+
+                        <dl class="mt-8 space-y-5 text-sm">
+                            <div class="flex items-start gap-3.5">
+                                <dt class="mt-0.5 text-brand-300"><svg class="w-5 h-5"><use href="#i-pin"/></svg><span class="sr-only">Address</span></dt>
+                                <dd class="text-brand-50">
+                                    <span class="block">6 Aguma St, Garrison<br>Port Harcourt 500101, Rivers State</span>
+                                    <span class="block mt-3">Shop 59, Everyday Supermarket Plaza<br>Choba Junction, Port Harcourt</span>
+                                </dd>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <dt class="mt-0.5 text-brand-300"><svg class="w-5 h-5"><use href="#i-clock"/></svg><span class="sr-only">Opening hours</span></dt>
+                                <dd class="text-brand-50">Mon–Wed &amp; Fri 9:00–18:00<br>Thu 10:00–18:00<br>Sat 10:00–17:00 · Sun closed</dd>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <dt class="mt-0.5 text-brand-300"><svg class="w-5 h-5"><use href="#i-phone"/></svg><span class="sr-only">Phone</span></dt>
+                                <dd class="text-brand-50 tabular">
+                                    <a href="tel:+2349056467027" class="hover:text-white">(+234) 905 646 7027</a><br>
+                                    <a href="tel:+2348036675119" class="hover:text-white">(+234) 803 667 5119</a>
+                                </dd>
+                            </div>
+                        </dl>
+
+                        <a href="https://share.google/cOpfwMZcM60pnfCzO" target="_blank" rel="noopener"
+                           class="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-900 hover:bg-brand-50 transition">
+                            Get directions <svg class="w-4 h-4"><use href="#i-arrow-right"/></svg>
+                        </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+"""
+
+(ROOT / 'about_us.html').write_text(public_page(
+    'About Us — Since 2004 in Port Harcourt | Infonet Computers',
+    'Infonet Computers LTD has sold and repaired laptops, phones and more in Port Harcourt since 2004: '
+    'a 30-day warranty on every repair, free diagnostics, and shops in Garrison and at Choba Junction.',
+    '/about_us', 'about', ABOUT_BODY,
+    schema=({**webpage('/about_us', 'About us', BUSINESS), '@type': 'AboutPage'},
+            breadcrumbs([('Home', '/'), ('About us', None)]))),
+    encoding='utf-8')
+print('✅ about_us.html written')
