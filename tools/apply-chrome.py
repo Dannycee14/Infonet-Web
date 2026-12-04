@@ -2596,3 +2596,243 @@ ABOUT_BODY = """    <!-- =======================================================
             breadcrumbs([('Home', '/'), ('About us', None)]))),
     encoding='utf-8')
 print('✅ about-us.html written')
+
+
+# ═════════════════════════════════════════════════════ company pages (footer "Company" column)
+# Asked for 2026-12-04, modelled on Microsoft's footer: Careers, About, Company news, Privacy,
+# Investors, Sustainability. About is /about-us (above). Every line below is either something
+# Daniel has confirmed (see claude/infonet-shops-and-services.md) or a description of what the
+# site's own code does (privacy). Nothing here may promise a policy, a figure or a practice he
+# hasn't confirmed: no hiring dates, no revenue, no recycling claims.
+
+def company_header(eyebrow: str, title: str, intro: str, note: str = '') -> str:
+    note_html = f'\n                <p class="mt-4 text-sm text-slate-500">{note}</p>' if note else ''
+    return f"""    <!-- ============================================================ page header -->
+    <section class="bg-slate-50 border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+            <p class="text-sm font-semibold uppercase tracking-[.14em] text-brand-600">{eyebrow}</p>
+            <h1 class="mt-2 text-3xl lg:text-5xl font-bold tracking-tight text-slate-900 text-balance">{title}</h1>
+            <p class="mt-5 text-lg text-slate-600">{intro}</p>{note_html}
+        </div>
+    </section>
+"""
+
+
+def company_section(heading: str, html: str, *, anchor: str = '') -> str:
+    aid = f' id="{anchor}"' if anchor else ''
+    return f"""            <section{aid} class="py-8 border-t border-slate-200 first:border-0 first:pt-0">
+                <h2 class="text-xl lg:text-2xl font-semibold tracking-tight text-slate-900">{heading}</h2>
+                <div class="mt-4 space-y-4 text-slate-700 leading-relaxed">
+{html}
+                </div>
+            </section>"""
+
+
+def company_body(header: str, sections: list) -> str:
+    return header + """
+    <div class="bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+""" + '\n'.join(sections) + """
+        </div>
+    </div>
+"""
+
+
+def p(text: str) -> str:
+    return f'                    <p>{text}</p>'
+
+
+def bullets(items) -> str:
+    li = '\n'.join(f'                        <li class="flex items-start gap-2.5"><svg class="w-5 h-5 mt-0.5 text-emerald-500 shrink-0"><use href="#i-check"/></svg><span>{t}</span></li>'
+                   for t in items)
+    return f'                    <ul class="space-y-3">\n{li}\n                    </ul>'
+
+
+def btn(href: str, label: str, primary: bool = True, external: bool = False) -> str:
+    ext = ' target="_blank" rel="noopener"' if external else ''
+    cls = ('bg-brand-600 text-white hover:bg-brand-700' if primary
+           else 'border border-slate-300 text-slate-900 hover:border-brand-600 hover:text-brand-600')
+    return (f'<a href="{href}"{ext} class="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition {cls}">'
+            f'{label} <svg class="w-4 h-4"><use href="#i-arrow-right"/></svg></a>')
+
+
+A = 'class="font-medium text-brand-600 hover:text-brand-700 underline underline-offset-2"'
+
+COMPANY_PAGES = []
+
+# ─────────────────────────────────────────────────────────────── /careers
+COMPANY_PAGES.append(('careers', 'Careers at Infonet — Port Harcourt | Infonet Computers',
+    'Work at Infonet Computers, a Port Harcourt phone and computer shop since 2004. See the kind of work we do '
+    'and send your CV to be considered for future roles.',
+    'Careers', company_body(company_header(
+        'Careers', 'Work on the bench that has served Port Harcourt since 2004',
+        'Infonet is a family-run business with two shops, in Garrison and at Choba Junction. We sell and repair '
+        'laptops, phones, tablets, PlayStations, inverters and UPS units, and most of the work is hands-on.'), [
+    company_section('Open roles', p('There are no roles posted here at the moment. When we hire, the roles go up on this page.')),
+    company_section('The work we do', bullets([
+        'Phone repair: screens, batteries, charging ports and water damage, at our Choba Junction shop',
+        'Laptop and desktop repair, including board-level work',
+        'Inverter and UPS repair, at both shops',
+        'Sales and customer care at the counter and on WhatsApp',
+        'Software and web development, including this website',
+    ])),
+    company_section('Send us your CV', p(
+        f'If you would like to be considered when a role opens, email your CV to '
+        f'<a href="mailto:info@infonet.ng?subject=CV%20%E2%80%94%20" {A}>info@infonet.ng</a>. Put the kind of work '
+        f'you are after in the subject line, and tell us which shop is closer to you.')),
+    ])))
+
+# ─────────────────────────────────────────────────────────────── /news
+NEWS = [  # (month, title, text, link, link label) — newest first. Only things that happened.
+    ('December 2026', 'New ASUS gaming laptops',
+     'Four brand-new ASUS gaming laptops are in: the ROG Strix G16, ROG Zephyrus G14, TUF Gaming F16 and '
+     'TUF Gaming A16, each with a 1-year warranty.',
+     '/products?category=laptops&amp;sub=Gaming%20Laptops', 'See the gaming laptops'),
+    ('November 2026', 'Grand Theft Auto VI on PS5',
+     'The GTA VI disc for PlayStation 5 is in stock at Choba Junction. Pick it up, or we deliver.',
+     '/games/gta-vi', 'See GTA VI'),
+    ('November 2026', 'PlayStation consoles, and PS4 to PS5 trade-ins',
+     'We now sell PS5 and PS4 consoles, controllers and games, and you can trade in your PS4 against a PS5.',
+     '/products?category=consoles', 'See the consoles'),
+    ('November 2026', 'Repair quotes and swaps on WhatsApp',
+     'Pick your device and the fault, or the device you want to swap, and send it to us on WhatsApp. '
+     'Swaps work at both shops, for every device.',
+     '/repair', 'Get a repair quote'),
+    ('2004', 'Infonet opens on Aguma Street',
+     'Infonet Computers starts as a repair bench on Aguma Street in Garrison, Port Harcourt.',
+     '/about-us', 'Our story'),
+]
+
+
+def news_list() -> str:
+    items = '\n'.join(f"""                <li class="py-8 border-t border-slate-200 first:border-0 first:pt-0">
+                    <p class="text-sm font-semibold text-brand-600 tabular">{month}</p>
+                    <h2 class="mt-1 text-xl lg:text-2xl font-semibold tracking-tight text-slate-900">{title}</h2>
+                    <p class="mt-3 text-slate-700 leading-relaxed">{text}</p>
+                    <a href="{href}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700">{label} <svg class="w-4 h-4"><use href="#i-arrow-right"/></svg></a>
+                </li>""" for month, title, text, href, label in NEWS)
+    return f"""    <div class="bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <ul>
+{items}
+            </ul>
+        </div>
+    </div>
+"""
+
+
+COMPANY_PAGES.append(('news', 'Company News | Infonet Computers, Port Harcourt',
+    "What's new at Infonet Computers: new stock, new services and shop news from Garrison and Choba Junction, Port Harcourt.",
+    'Company news', company_header('Company news', "What's new at Infonet",
+        'New stock, new services and news from our two shops.') + news_list()))
+
+# ─────────────────────────────────────────────────────────────── /privacy
+# Describes what the code does: analytics.js + api/hit.mjs (counter), script.js (cart in
+# localStorage), checkout.html + api/order.mjs (order email via Resend), forms.js (WhatsApp only).
+# If any of those change, change this page. Not legal advice; Daniel to have it reviewed.
+PRIVACY_UPDATED = '4 December 2026'
+COMPANY_PAGES.append(('privacy', 'Privacy at Infonet | Infonet Computers',
+    'How Infonet Computers handles your information on infonet.ng: what the site records, what happens '
+    'to your order details, who we share them with, and your rights.',
+    'Privacy', company_body(company_header(
+        'Privacy at Infonet', 'Your information, plainly',
+        'This page explains what infonet.ng records when you use it, what happens to the details you give us '
+        'when you order, and how to ask us to see, correct or delete them.',
+        note=f'Last updated {PRIVACY_UPDATED}.'), [
+    company_section('Who we are', p(
+        'Infonet Computers LTD, 6 Aguma St, Garrison, Port Harcourt 500101, Rivers State, with a second shop at '
+        'Shop 59, Everyday Supermarket Plaza, Choba Junction. For anything on this page, email '
+        f'<a href="mailto:info@infonet.ng" {A}>info@infonet.ng</a> or call 0905 646 7027.')),
+    company_section('When you browse the site', '\n'.join([
+        p('We count visits so we know which pages people use. Two things do this:'),
+        bullets([
+            'Vercel Web Analytics, from our web host, which counts page views without cookies.',
+            'Our own counter. It keeps a random ID in your browser, and records the page you are on, whether you are '
+            'on a phone, tablet or computer, the website that sent you here, and when you tap a WhatsApp button. '
+            'It does not record your name or your IP address. Daily figures are deleted after 400 days.',
+        ]),
+    ])), 
+    company_section('Your cart', p(
+        'Your cart is saved in your own browser, not on our server. Nothing in it reaches us until you place an order.')),
+    company_section('When you order', '\n'.join([
+        p('At checkout we ask for your name, phone number, and your delivery area and address if you want it delivered. '
+          'An email address and a note are optional.'),
+        bullets([
+            'When you press "Send order on WhatsApp", your order and those details go to us in a WhatsApp message that you send.',
+            'If you gave an email address, we email you a copy of the order and keep one in our own inbox as the record of it. '
+            'These emails are sent through Resend, our email provider.',
+        ]),
+        p('We use these details to prepare, deliver and follow up on your order, and for nothing else.'),
+    ])),
+    company_section('Repair quotes, swaps and WhatsApp', p(
+        'The repair quote and swap forms do not send anything to our server. They write a WhatsApp message for you, '
+        'and you choose whether to send it. Chats with us on WhatsApp are also covered by '
+        f'<a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener" {A}>WhatsApp\'s privacy policy</a>.')),
+    company_section('Who we share it with', '\n'.join([
+        p('Only the services that run the site and carry your messages:'),
+        bullets(['Vercel, which hosts infonet.ng and provides the page-view counts',
+                 'Upstash, which stores our visit counter',
+                 'Resend, which sends order emails',
+                 'WhatsApp, when you choose to message us']),
+        p('We do not sell your information.'),
+    ])),
+    company_section('Your rights', p(
+        'Under the Nigeria Data Protection Act 2023 you can ask us what information we hold about you, and ask us to '
+        f'correct or delete it. Email <a href="mailto:info@infonet.ng" {A}>info@infonet.ng</a>. If you are not happy '
+        'with our answer, you can complain to the Nigeria Data Protection Commission.')),
+    company_section('Changes to this page', p(
+        'If what the site records changes, we will update this page and the date at the top.')),
+    ])))
+
+# ─────────────────────────────────────────────────────────────── /investors
+COMPANY_PAGES.append(('investors', 'Investors | Infonet Computers, Port Harcourt',
+    'Infonet Computers LTD is a privately owned, family-run company in Port Harcourt, founded in 2004. '
+    'Partnership and investment enquiries go to the Managing Director.',
+    'Investors', company_body(company_header(
+        'Investors', 'Infonet is privately owned',
+        'Infonet Computers LTD is a family-run private company, founded in Port Harcourt in 2004. Its shares are '
+        'not publicly traded, and it does not publish financial results.'), [
+    company_section('At a glance', bullets([
+        'Founded in 2004 on Aguma Street, Garrison, Port Harcourt',
+        'Two shops: Garrison (laptops, and laptop, inverter and UPS repair) and Choba Junction (everything)',
+        'Sells laptops, phones, tablets, PlayStation consoles, desktops and accessories, brand new and UK-used',
+        'Repairs computers, phones, inverters and UPS units, with a 30-day warranty on every repair',
+        'Led by Engr. Desmond Obialor, CEO, and Daniel Obialor, Managing Director',
+    ])),
+    company_section('Partnerships and investment', '\n'.join([
+        p('For partnership, supply or investment enquiries, contact Daniel Obialor, Managing Director.'),
+        f'                    <div class="flex flex-wrap gap-3 pt-2">{btn("mailto:daniel@infonet.ng?subject=Investment%20enquiry", "Email daniel@infonet.ng")} {btn("/about-us", "About Infonet", primary=False)}</div>',
+    ])),
+    ])))
+
+# ─────────────────────────────────────────────────────────────── /sustainability
+COMPANY_PAGES.append(('sustainability', 'Sustainability — Repair, Reuse, Swap | Infonet Computers',
+    'At Infonet Computers in Port Harcourt we keep devices working longer: repairs with a 30-day warranty, '
+    'tested UK-used devices, trade-ins at both shops, and inverter and UPS repair.',
+    'Sustainability', company_body(company_header(
+        'Sustainability', 'Keep it working longer',
+        'The greenest device is the one you already own. Most of what we do is about making machines last.'), [
+    company_section('Repair before you replace', '\n'.join([
+        p('Diagnosis is free, you approve the price before we start, and every repair comes with a 30-day warranty, '
+          'so fixing a machine is a real alternative to buying a new one. Most repairs are done the same day.'),
+        f'                    <div class="pt-2">{btn("/repair", "Get a repair quote")}</div>',
+    ])),
+    company_section('A second life for good devices', '\n'.join([
+        p('Alongside brand-new stock we sell UK-used laptops, phones and PlayStations, and at Choba Junction you can test '
+          'a phone at the counter before you pay.'),
+        f'                    <div class="pt-2">{btn("/products", "Browse products", primary=False)}</div>',
+    ])),
+    company_section('Swap, don\'t bin', '\n'.join([
+        p('Trade in your old phone, tablet, laptop, desktop or PlayStation against a better one, at either shop.'),
+        f'                    <div class="pt-2">{btn("/swap", "Swap your device", primary=False)}</div>',
+    ])),
+    company_section('Power that lasts', p(
+        'We repair inverters and UPS units at both shops, so a fault does not have to mean a new unit.')),
+    ])))
+
+for slug, title, desc, crumb, body in COMPANY_PAGES:
+    (ROOT / f'{slug}.html').write_text(public_page(
+        title, desc, f'/{slug}', '', body, cta='',
+        schema=(webpage(f'/{slug}', crumb, BUSINESS), breadcrumbs([('Home', '/'), (crumb, None)]))),
+        encoding='utf-8')
+    print(f'✅ {slug}.html written')
