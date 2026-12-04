@@ -2,6 +2,104 @@
   "_readme": "Edited from infonet.ng/admin. Each product becomes /<section>/<slug>, plus one card per option on /products. Photos: <base>-640.webp and <base>-1080.webp (or .jpg). Plain text only; the renderer escapes it.",
   "products": [
     {
+      "slug": "legion-go-8apu1-83e1",
+      "section": "laptops",
+      "name": "Legion Go 8APU1 (83E1)",
+      "brand": "Lenovo",
+      "condition": "Direct UK",
+      "status": "in_stock",
+      "summary": "A handheld gaming PC with an 8.8\" 144Hz QHD+ screen and detachable controllers, powered by the Ryzen Z1 Extreme. It plays PC games anywhere and works as a full Windows PC when docked.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/legion-go-8apu1-83e1-mx9d08uy4c18",
+          "ext": "webp",
+          "alt": "Legion Go 8APU1 (83E1) — photo 1"
+        },
+        {
+          "base": "/assets/img/legion-go-8apu1-83e1-mx9d0bse55b3",
+          "ext": "webp",
+          "alt": "Legion Go 8APU1 (83E1) — photo 2"
+        },
+        {
+          "base": "/assets/img/legion-go-8apu1-83e1-mx9d0evm4c16",
+          "ext": "webp",
+          "alt": "Legion Go 8APU1 (83E1) — photo 3"
+        },
+        {
+          "base": "/assets/img/legion-go-8apu1-83e1-mx9d0hpd4ae3",
+          "ext": "webp",
+          "alt": "Legion Go 8APU1 (83E1) — photo 4"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "",
+          "price": 1000000
+        }
+      ],
+      "highlights": [
+        "AMD Ryzen Z1 Extreme (8-core, up to 5.1GHz)",
+        "AMD Radeon RDNA 3 graphics (Radeon 780M-class)",
+        "16GB LPDDR5x-7500 RAM",
+        "1TB PCIe Gen 4 SSD + microSD slot",
+        "8.8\" QHD+ 2560×1600 144Hz touchscreen",
+        "Detachable TrueStrike controllers",
+        "Windows 11"
+      ],
+      "specs": [
+        [
+          "Model",
+          "Legion Go 8APU1 (83E1)"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "AMD Ryzen Z1 Extreme, 8-core / 16-thread, up to 5.1GHz"
+        ],
+        [
+          "Memory",
+          "16GB LPDDR5x-7500 (soldered)"
+        ],
+        [
+          "Storage",
+          "1TB PCIe Gen 4 NVMe SSD + microSD slot"
+        ],
+        [
+          "Screen",
+          "8.8\" QHD+ 2560×1600, 144Hz IPS touchscreen"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Charging",
+          "65W USB-C fast charging, 49.2Wh battery"
+        ],
+        [
+          "Ports",
+          "2× USB4 Type-C, microSD card reader, 3.5mm audio jack"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Choba Junction",
+      "updated": "2026-12-04"
+    },
+    {
       "slug": "hp-elitebook-840-g7",
       "section": "laptops",
       "name": "Hp Elitebook 840 G7",
