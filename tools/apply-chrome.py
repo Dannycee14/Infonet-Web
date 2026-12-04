@@ -3136,3 +3136,514 @@ for path, active, title, desc, body, schema in [
     out.write_text(public_page(title, desc, path, '', body, cta='', header=privacy_header(active), schema=schema),
                    encoding='utf-8')
     print(f'✅ {out.relative_to(ROOT)} written')
+
+
+# ═════════════════════════════════════════ buying pages (/iphones, /playstation, …)
+# One page per search a buyer actually types: "iPhone Port Harcourt", "PS5 Port Harcourt",
+# "gaming laptop Port Harcourt", "laptop repair Port Harcourt", "phone repair Port Harcourt".
+# /products?category=… can't rank for any of them: every category view shares the one /products
+# canonical. (Daniel, 2026-12-04: item 9 of the sales list.)
+#
+# Nothing new is claimed here. Every fact is already confirmed somewhere else: phones.js and
+# data/stock.json for the range, SERVICES / REPAIR_DEVICES / TURNAROUND above for repairs, the
+# homepage for the counter checklist and the PS4 trade-in. Don't add a price, a policy or a model
+# to these pages that isn't confirmed there first.
+#
+# Phone and console cards are phones.js's own (price, cart and WhatsApp included), mounted over a
+# plain list of the models that crawlers and no-JS visitors read. The gaming-laptop cards come
+# from data/stock.json through the <!-- stock-cards --> block, which tools/stock.mjs fills on
+# every build and the admin on every save - so run `npm run build` after this script, as always.
+import html as _html
+from urllib.parse import quote as _quote
+
+
+def wa(text: str) -> str:
+    return 'https://wa.me/2349056467027?text=' + _quote(text)
+
+
+def catalogue_models(*keys):
+    """[(generation title, [model, …]), …] for the given phones.js lines, in file order."""
+    src = (ROOT / 'phones.js').read_text(encoding='utf-8')
+    src = src.split('// ------------------------------------------------------------ helpers')[0]
+    def unesc(s):
+        return re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m.group(1), 16)), s).replace("\\'", "'")
+    out = []
+    for key in keys:
+        start = src.find(f"key: '{key}'")
+        if start < 0:
+            sys.exit(f'✖ phones.js has no line {key!r}')
+        end = src.find("key: '", start + 1)
+        block = src[start:end if end > 0 else len(src)]
+        for m in re.finditer(r"\{ title: '((?:[^'\\]|\\.)*)'|^\s*\['((?:[^'\\]|\\.)*)'", block, re.M):
+            if m.group(1) is not None:
+                out.append((unesc(m.group(1)), []))
+            elif out:
+                out[-1][1].append(unesc(m.group(2)))
+    if not any(ms for _t, ms in out):
+        sys.exit(f'✖ no models read from phones.js for {keys}')
+    return out
+
+
+def section_head(eyebrow: str, title: str, sub: str = '') -> str:
+    sub_html = f'\n            <p class="mt-3 max-w-2xl text-slate-600">{sub}</p>' if sub else ''
+    return (f'            <span class="text-sm font-semibold uppercase tracking-[.14em] text-brand-600">{eyebrow}</span>\n'
+            f'            <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 text-balance">{title}</h2>{sub_html}')
+
+
+def ticks(items) -> str:
+    return f'<ul class="space-y-2.5">\n{tick_list(items)}\n                </ul>'
+
+
+def hero_ctas(primary, secondary) -> str:
+    (h1, l1, i1), (h2, l2, i2) = primary, secondary
+    def ext(h):
+        return ' target="_blank" rel="noopener"' if h.startswith('https://') else ''
+    return f"""
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="{h1}"{ext(h1)} class="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-[15px] font-semibold text-brand-900 shadow-lg shadow-brand-950/30 hover:bg-brand-50 transition">
+                        <svg class="w-4 h-4"><use href="#i-{i1}"/></svg> {l1}
+                    </a>
+                    <a href="{h2}"{ext(h2)} class="inline-flex items-center gap-2 rounded-xl border border-white/30 px-6 py-3.5 text-[15px] font-semibold text-white hover:bg-white/10 transition">
+                        <svg class="w-4 h-4"><use href="#i-{i2}"/></svg> {l2}
+                    </a>
+                </div>"""
+
+
+def info_cards(cards, head: str = '', tone: str = 'bg-white') -> str:
+    """cards: [(icon, title, inner html), …] - three across from lg, like the shop pages."""
+    items = '\n'.join(f"""                <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-card">
+                    <span class="flex items-center justify-center w-11 h-11 rounded-xl bg-brand-50 text-brand-600"><svg class="w-5 h-5"><use href="#i-{icon}"/></svg></span>
+                    <h3 class="mt-5 text-xl font-bold text-slate-900">{title}</h3>
+                    <div class="mt-3 space-y-3 text-sm text-slate-700 leading-relaxed">{inner}</div>
+                </div>""" for icon, title, inner in cards)
+    cols = 'lg:grid-cols-3' if len(cards) == 3 else 'lg:grid-cols-2'
+    head_html = f'\n{head}' if head else ''
+    return f"""    <section class="py-14 lg:py-20 {tone}">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">{head_html}
+            <div class="grid gap-6 {cols}{' mt-8' if head else ''}">
+{items}
+            </div>
+        </div>
+    </section>
+"""
+
+
+def model_fallback(keys) -> str:
+    cards = '\n'.join(f"""                    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+                        <h3 class="font-semibold text-slate-900">{_html.escape(t)}</h3>
+                        <p class="mt-2 text-sm text-slate-600">{_html.escape(', '.join(ms))}</p>
+                    </div>""" for t, ms in catalogue_models(*keys) if ms)
+    return f"""                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+{cards}
+                </div>"""
+
+
+def catalogue_section(eyebrow, title, sub, keys, more_href, more_label) -> str:
+    """phones.js cards for these lines; the plain list underneath is what crawlers read."""
+    return f"""    <section id="models" class="py-14 lg:py-20 bg-slate-50 border-y border-slate-200 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+{section_head(eyebrow, title, sub)}
+            <div class="mt-8" data-catalogue="{' '.join(keys)}">
+{model_fallback(keys)}
+            </div>
+            <a href="{more_href}" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700">{more_label} <svg class="w-4 h-4"><use href="#i-arrow-right"/></svg></a>
+        </div>
+    </section>
+"""
+
+
+def stock_section(eyebrow, title, sub, subcategory, more_href, more_label) -> str:
+    """Cards for one stock.json subcategory. Left empty here; tools/stock.mjs and the admin fill it."""
+    return f"""    <section id="models" class="py-14 lg:py-20 bg-slate-50 border-y border-slate-200 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+{section_head(eyebrow, title, sub)}
+            <div class="mt-8 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <!-- stock-cards:start sub="{subcategory}" -->
+                <!-- stock-cards:end -->
+            </div>
+            <a href="{more_href}" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700">{more_label} <svg class="w-4 h-4"><use href="#i-arrow-right"/></svg></a>
+        </div>
+    </section>
+"""
+
+
+def steps_section(title: str, items) -> str:
+    lis = '\n'.join(f"""                <li class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+                    <span class="flex items-center justify-center w-9 h-9 rounded-full bg-brand-600 text-sm font-bold text-white tabular">{i}</span>
+                    <h3 class="mt-4 font-semibold text-slate-900">{t}</h3>
+                    <p class="mt-1.5 text-sm text-slate-600">{d}</p>
+                </li>""" for i, (t, d) in enumerate(items, 1))
+    return f"""    <section class="py-14 lg:py-20 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+{section_head('How it works', title)}
+            <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+{lis}
+            </ol>
+        </div>
+    </section>
+"""
+
+
+def band(title: str, text: str, href: str, label: str) -> str:
+    return f"""    <section class="pb-14 lg:pb-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 rounded-2xl bg-brand-950 p-8 lg:p-10 text-white">
+                <div>
+                    <h2 class="text-2xl lg:text-3xl font-bold tracking-tight text-balance">{title}</h2>
+                    <p class="mt-3 max-w-2xl text-brand-100/90">{text}</p>
+                </div>
+                <a href="{href}" class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-[15px] font-semibold text-brand-900 hover:bg-brand-50 transition">{label} <svg class="w-4 h-4"><use href="#i-arrow-right"/></svg></a>
+            </div>
+        </div>
+    </section>
+"""
+
+
+def faq_section(qas) -> str:
+    items = '\n'.join(f"""                <details class="faq-item rounded-xl border border-slate-200 bg-white"{' open' if i == 0 else ''}>
+                    <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 font-semibold text-slate-900">
+                        {q}
+                        <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0"><use href="#i-chevron"/></svg>
+                    </summary>
+                    <p class="-mt-1 px-5 sm:px-6 pb-5 text-slate-600">{a}</p>
+                </details>""" for i, (q, a) in enumerate(qas))
+    return f"""    <section class="py-16 lg:py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-sm font-semibold uppercase tracking-[.14em] text-brand-600">FAQ</span>
+                <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Questions people ask us</h2>
+            </div>
+            <div class="space-y-3">
+{items}
+            </div>
+        </div>
+    </section>
+"""
+
+
+def faq_schema(qas) -> dict:
+    def plain(s):
+        return _html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s))).strip()
+    return {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}}
+        for q, a in qas]}
+
+
+def next_steps(cards) -> str:
+    return f"""    <section class="pb-16 lg:pb-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+{chr(10).join(cards)}
+            </div>
+        </div>
+    </section>
+"""
+
+
+def service_schema(path: str, name: str, desc: str, providers) -> dict:
+    return {'@context': 'https://schema.org', '@type': 'Service', '@id': f'{SITE}{path}#service',
+            'name': name, 'serviceType': name, 'url': f'{SITE}{path}', 'description': desc,
+            'provider': [{'@id': p} for p in providers],
+            'areaServed': {'@type': 'City', 'name': 'Port Harcourt'}}
+
+
+CATALOGUE_SCRIPT = """    <script src="/phones.js" defer></script>
+    <script>
+        // Swap the plain model list for phones.js's own cards: price, cart and WhatsApp included.
+        document.addEventListener('DOMContentLoaded', () => {
+            const P = window.InfonetPhones;
+            if (!P) return;
+            document.querySelectorAll('[data-catalogue]').forEach((box) => {
+                const lines = box.dataset.catalogue.split(' ');
+                const recs = P.records.filter((r) => lines.includes(r.line));
+                if (recs.length) box.innerHTML = '<div class="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">'
+                    + recs.map((r) => P.card(r)).join('') + '</div>';
+            });
+        });
+    </script>
+"""
+
+# The homepage's "Test it at the counter before you pay" list, word for word.
+COUNTER_CHECKS = ['Battery health, shown in settings', 'iCloud or Google account signed out',
+                  'IMEI checked, your SIM tested in it', 'Face ID or fingerprint, cameras, charging port']
+HOURS_TEXT = 'Mon–Wed and Fri 9 AM–6 PM, Thu 10 AM–6 PM, Sat 10 AM–5 PM. Closed on Sunday.'
+PAY_ANSWER = ('Cash, bank transfer or POS in the shop. Orders placed on this site are paid on collection: '
+              'nothing is charged online.')
+SWAP_ANSWER = (f'Yes. Swaps work at both of our shops, for any device. Tell us what you have and what you want '
+               f'on our <a href="/swap" {A}>swap page</a> and send it to us on WhatsApp.')
+PS4_SWAP = '/swap?have=Console&amp;model=PlayStation%204&amp;want=PlayStation%205%20Slim'
+SVC = {s[0]: s for s in SERVICES}
+REPAIR_PROMISE = [('cpu', 'Free diagnosis', 'Before any work starts'),
+                  ('check', 'You approve the price', 'Nothing is done without it'),
+                  ('shield', '30-day warranty', 'On every repair')]
+
+BUYING_PAGES = []   # (slug, title, description, nav key, body, schema, extra scripts)
+
+# ─────────────────────────────────────────────────────────────── /iphones
+IPHONE_FAQ = [
+    ('Where can I buy an iPhone in Port Harcourt?',
+     'At our Choba Junction shop: Shop 59, Everyday Supermarket Plaza, Choba Junction. Phones are sold at Choba '
+     'only; our Garrison shop on Aguma Street sells laptops.'),
+    ('How much is an iPhone at Infonet?',
+     'Prices follow the market and change often, so we quote today’s price on WhatsApp. Pick a model on this page '
+     'and tap “Get today’s price”, or call <a href="tel:+2349056467027" ' + A + '>0905 646 7027</a>.'),
+    ('Do you sell brand new iPhones, or only UK-used?',
+     'Both, and you choose the condition on each model. The iPhone 18 Pro, iPhone 18 Pro Max and iPhone Duo are '
+     'brand new only; the iPhone 14 and older are UK-used only.'),
+    ('Can I test the iPhone before I pay?',
+     'Yes. At the counter, check the battery health, that iCloud is signed out, the IMEI with your own SIM in it, '
+     'Face ID, the cameras and the charging port, before you pay.'),
+    ('Can I trade in my old phone?', SWAP_ANSWER),
+    ('How do I pay?', PAY_ANSWER),
+]
+iphones_body = page_hero(
+    'Choba Junction · Port Harcourt',
+    'iPhones in Port Harcourt, brand new and UK-used',
+    'From the iPhone 11 to the iPhone 18 Pro Max and Apple’s foldable iPhone Duo. Test the phone at the counter '
+    'before you pay, and trade in your old one against it.',
+    [('smartphone', 'New or UK-used', 'You pick the condition'), ('check', 'Test before you pay', 'At the counter'),
+     ('chat', 'Swap your old phone', 'Against a newer one'), ('store', 'Cash, transfer or POS', 'In the shop')],
+    hero_ctas((wa("Hello Infonet, I'd like today's iPhone prices."), 'Get today’s prices', 'whatsapp'),
+              ('#models', 'See every model', 'smartphone')),
+) + info_cards([
+    ('smartphone', 'New or UK-used',
+     '<p>Brand new iPhones come sealed in the box. UK-used iPhones are pre-owned, and you check yours over at the '
+     'counter before you pay.</p><p>The iPhone 18 Pro, 18 Pro Max and iPhone Duo are brand new only. '
+     'The iPhone 14 and older are UK-used only.</p>'),
+    ('check', 'Test it at the counter before you pay', ticks(COUNTER_CHECKS)),
+    ('chat', 'Swap your old phone',
+     f'<p>Trade in the phone you have against a newer one. Tell us its model, storage and condition on the '
+     f'<a href="/swap" {A}>swap page</a> and send it to us on WhatsApp.</p>'),
+]) + catalogue_section(
+    'Every model', 'iPhones we sell',
+    'Prices move with the market, so most models say “Get today’s price”: tap it and we reply on WhatsApp with '
+    'the price and whether it is in stock.',
+    ['iphone'], '/products?category=phones&amp;sub=iPhone', 'See iPhones in the full catalogue',
+) + faq_section(IPHONE_FAQ) + next_steps([
+    cta_card('/phone-repair', 'cpu', 'iPhone repair', 'Screens, batteries and charging ports, at Choba.'),
+    cta_card('/swap', 'chat', 'Swap your phone', 'Trade in what you have against something newer.'),
+    cta_card('/choba', 'pin', 'Visit the Choba shop', 'Address, opening hours and directions.'),
+])
+BUYING_PAGES.append((
+    'iphones', 'iPhones in Port Harcourt — New &amp; UK-Used | Infonet Computers',
+    'Buy an iPhone at Infonet Computers, Choba Junction, Port Harcourt: iPhone 11 to iPhone 18 Pro Max and the '
+    'foldable iPhone Duo, brand new or UK-used. Test it at the counter before you pay, or swap your old phone.',
+    'phones', iphones_body,
+    (webpage('/iphones', 'iPhones in Port Harcourt', CHOBA),
+     breadcrumbs([('Home', '/'), ('Phones', '/products?category=phones'), ('iPhones', None)]),
+     faq_schema(IPHONE_FAQ)),
+    CATALOGUE_SCRIPT))
+
+# ─────────────────────────────────────────────────────────────── /playstation
+PS_FAQ = [
+    ('Where can I buy a PS5 in Port Harcourt?',
+     'At our Choba Junction shop: Shop 59, Everyday Supermarket Plaza, Choba Junction. Consoles are sold at Choba only.'),
+    ('Do you sell the PS5 Digital Edition?',
+     'No. Our PS5 Slim and original PS5 are disc editions. The PS5 Pro comes without a disc drive, as Sony makes it; '
+     'Sony sells the drive separately.'),
+    ('Can I trade in my PS4 for a PS5?',
+     'Yes. Bring your PS4 to our Choba Junction shop. We check it at the counter, price it, and you pay only the '
+     'difference for a PS5 Slim or PS5 Pro.'),
+    ('Do you deliver?', 'Yes. Choose delivery when you check out, or pick your order up at Choba Junction.'),
+    ('How do I pay?', PAY_ANSWER),
+]
+playstation_body = page_hero(
+    'Choba Junction · Port Harcourt',
+    'PS5 and PS4 in Port Harcourt',
+    'PlayStation 5 Pro, Slim and the original, UK-used PS4s, controllers and PS5 games. Bring your PS4 and pay '
+    'only the difference for a PS5.',
+    [('store', 'PS5 and PS4', 'New and UK-used'), ('chat', 'Trade in your PS4', 'Pay only the difference'),
+     ('cart', 'Order online', 'Pay on collection'), ('pin', 'At Choba Junction', 'Pick up, or we deliver')],
+    hero_ctas((wa("Hello Infonet, I'd like today's PS5 prices."), 'Get today’s prices', 'whatsapp'),
+              (PS4_SWAP, 'Trade in your PS4', 'chat')),
+) + info_cards([
+    ('store', 'PlayStation 5',
+     '<p>The PS5 Pro, the PS5 Slim disc edition and the original PS5 disc edition. The Pro and the Slim come brand '
+     'new or UK-used; the original PS5 is UK-used.</p><p>The PS5 Pro has no disc drive: Sony sells the drive '
+     'separately.</p>'),
+    ('bolt', 'PlayStation 4', '<p>The PS4 Pro, the PS4 Slim and the original PS4, all UK-used.</p>'),
+    ('cart', 'Controllers and games',
+     f'<p>DualSense controllers for PS5 in white or Midnight Black, DualShock 4 controllers for PS4, and PS5 games, '
+     f'including <a href="/games/gta-vi" {A}>Grand Theft Auto VI</a> and Marvel’s Wolverine.</p>'),
+]) + band(
+    'Upgrade to PS5. Trade in your PS4.',
+    'Bring your PS4 to our Choba Junction shop. We check it at the counter, price it, and you pay only the '
+    'difference for a PS5 Slim or PS5 Pro.',
+    PS4_SWAP, 'Start a trade-in',
+) + catalogue_section(
+    'Every model', 'PlayStations, controllers and games',
+    'Anything with a price can go straight in your cart. The rest say “Get today’s price”: tap it and we reply on '
+    'WhatsApp.',
+    ['ps5', 'ps4', 'dualsense', 'ps5-games'], '/products?category=consoles', 'See consoles in the full catalogue',
+) + faq_section(PS_FAQ) + next_steps([
+    cta_card('/games/gta-vi', 'cart', 'Grand Theft Auto VI', 'The PS5 disc, with the trailers.'),
+    cta_card('/products?category=consoles', 'store', 'The full catalogue', 'Every console, controller and game.'),
+    cta_card('/choba', 'pin', 'Visit the Choba shop', 'Address, opening hours and directions.'),
+])
+BUYING_PAGES.append((
+    'playstation', 'PS5 &amp; PS4 in Port Harcourt — Buy, Trade In, Games | Infonet Computers',
+    'Buy a PlayStation 5 (Pro, Slim or the original) or a UK-used PS4 at Infonet Computers, Choba Junction, Port '
+    'Harcourt. Trade in your PS4 against a PS5, and get DualSense controllers and PS5 games like GTA VI.',
+    'products', playstation_body,
+    (webpage('/playstation', 'PS5 and PS4 in Port Harcourt', CHOBA),
+     breadcrumbs([('Home', '/'), ('Consoles', '/products?category=consoles'), ('PlayStation', None)]),
+     faq_schema(PS_FAQ)),
+    CATALOGUE_SCRIPT))
+
+# ─────────────────────────────────────────────────────────────── /gaming-laptops
+# The cards are data/stock.json's "Gaming Laptops". The copy describes the range as it is in
+# Dec 2026 (brand new ASUS, 1-year warranty) - change it if a used or non-ASUS one is added.
+GAMING_FAQ = [
+    ('Where can I buy a gaming laptop in Port Harcourt?',
+     'At either of our shops: 6 Aguma St, Garrison, or Shop 59, Everyday Supermarket Plaza, Choba Junction.'),
+    ('Are they brand new?',
+     'Yes. The ASUS gaming laptops on this page are brand new, with the original charger and a 1-year warranty.'),
+    ('Can I trade in my old laptop?', SWAP_ANSWER),
+    ('Do you repair gaming laptops?',
+     f'Yes. We repair laptops at both shops, with free diagnosis and a 30-day warranty. See '
+     f'<a href="/laptop-repair" {A}>laptop repair</a>.'),
+    ('How do I pay?', PAY_ANSWER),
+]
+gaming_body = page_hero(
+    'Garrison &amp; Choba Junction · Port Harcourt',
+    'Gaming laptops in Port Harcourt',
+    'Brand-new ASUS ROG and TUF Gaming laptops with NVIDIA RTX graphics, each with a 1-year warranty. The prices '
+    'are on this page. Pick yours up in Garrison or at Choba Junction.',
+    [('shield', '1-year warranty', 'On every one'), ('check', 'Brand new', 'With the original charger'),
+     ('pin', 'Two shops', 'Garrison or Choba Junction'), ('cart', 'Order online', 'Pay on collection')],
+    hero_ctas(('#models', 'See the laptops', 'laptop'),
+              (wa("Hello Infonet, I'm looking for a gaming laptop."), 'Ask on WhatsApp', 'whatsapp')),
+) + stock_section(
+    'In stock', 'Gaming laptops, with prices',
+    'Tap one for the full specs, the photos and how to order it.',
+    'Gaming Laptops', '/products?category=laptops&amp;sub=Gaming%20Laptops', 'See gaming laptops in the full catalogue',
+) + info_cards([
+    ('laptop', 'ROG Zephyrus', '<p>Thin and light: the one to carry to class or work and still game on in the evening.</p>'),
+    ('bolt', 'ROG Strix', '<p>The full-size flagship, built for the most performance.</p>'),
+    ('shield', 'TUF Gaming', '<p>Built tougher and priced lower: the most game for the money.</p>'),
+], head=section_head('Which one?', 'Three kinds of ASUS gaming laptop')) + faq_section(GAMING_FAQ) + next_steps([
+    cta_card('/products?category=laptops', 'laptop', 'Everyday laptops', 'Brand new and UK-used, with prices.'),
+    cta_card('/laptop-repair', 'cpu', 'Laptop repair', 'Free diagnosis and a 30-day warranty.'),
+    cta_card('/garrison', 'pin', 'Visit the Garrison shop', 'Our main shop, since 2004.'),
+])
+BUYING_PAGES.append((
+    'gaming-laptops', 'Gaming Laptops in Port Harcourt — ASUS ROG &amp; TUF | Infonet Computers',
+    'Brand-new ASUS gaming laptops in Port Harcourt: ROG Strix, ROG Zephyrus and TUF Gaming, with NVIDIA RTX '
+    'graphics and a 1-year warranty. See the prices and specs, and pick up in Garrison or at Choba Junction.',
+    'laptops', gaming_body,
+    (webpage('/gaming-laptops', 'Gaming laptops in Port Harcourt', BUSINESS),
+     breadcrumbs([('Home', '/'), ('Laptops', '/products?category=laptops'), ('Gaming laptops', None)]),
+     faq_schema(GAMING_FAQ)),
+    ''))
+
+# ─────────────────────────────────────────────────────────────── /laptop-repair
+LAPTOP_FAQ = [
+    ('How much does laptop repair cost?',
+     'It depends on the fault and the part. Diagnosis is free: we look at the laptop, tell you the price, and do '
+     'nothing until you approve it.'),
+    ('How long does a laptop repair take?',
+     'Most are done the same day. Board-level and BIOS repairs take longer, and you get a timeline with the quote.'),
+    ('Is there a warranty?', 'Yes, 30 days on every repair.'),
+    ('Where can I get my laptop repaired in Port Harcourt?',
+     'At either of our shops: 6 Aguma St, Garrison, or Shop 59, Everyday Supermarket Plaza, Choba Junction.'),
+    ('Can you recover files from a laptop that won’t start?',
+     'We recover data from failed and failing drives, and deleted or corrupted files. Bring the laptop in for a '
+     'free diagnosis and we tell you what can be recovered.'),
+]
+laptop_fixes = SVC['computer-repair'][4] + ['Slow or overheating laptops', 'Viruses and software problems',
+                                             'Lost files: data recovery', 'RAM and SSD upgrades']
+laptop_repair_body = page_hero(
+    'Garrison &amp; Choba Junction · Since 2004',
+    'Laptop repair in Port Harcourt',
+    'Screens, keyboards, batteries, charging and power faults, board-level work, data recovery and upgrades, at '
+    'both of our shops. Diagnosis is free, and nothing is done until you approve the price.',
+    REPAIR_PROMISE + [('bolt', 'Same day', 'Except board and BIOS work')],
+    hero_ctas(('/repair?device=Laptop', 'Get a repair quote', 'cpu'), ('tel:+2349056467027', 'Call 0905 646 7027', 'phone')),
+) + info_cards([
+    ('cpu', 'What we fix', ticks(laptop_fixes)),
+    ('clock', 'How long it takes',
+     '<p>Most laptop repairs are done the same day, counted from when we have the laptop and you have approved '
+     'the price.</p><p>Board-level and BIOS repairs take longer. For those, you get a timeline with the quote, '
+     'before we start.</p>'),
+    ('pin', 'Where',
+     f'<p><a href="/garrison" {A}>6 Aguma St, Garrison</a>, our main shop since 2004, or '
+     f'<a href="/choba" {A}>Shop 59, Everyday Supermarket Plaza, Choba Junction</a>. Both repair laptops.</p>'
+     f'<p>{HOURS_TEXT}</p>'),
+]) + steps_section('From fault to fixed', [
+    ('Tell us the fault', f'Pick it on the <a href="/repair?device=Laptop" {A}>repair quote page</a> and send it to us on WhatsApp.'),
+    ('Bring the laptop in', 'To Garrison or Choba Junction. Diagnosis is free.'),
+    ('Approve the price', 'We tell you what it costs. Nothing is done until you say yes.'),
+    ('Collect it', 'Most jobs the same day, with a 30-day warranty on the repair.'),
+]) + faq_section(LAPTOP_FAQ) + next_steps([
+    cta_card('/repair?device=Laptop', 'cpu', 'Get a repair quote', 'Pick the fault and send it on WhatsApp.'),
+    cta_card('/gaming-laptops', 'laptop', 'Gaming laptops', 'Brand-new ASUS ROG and TUF, with prices.'),
+    cta_card('/swap', 'chat', 'Swap your laptop', 'Trade in your old one against a better one.'),
+])
+LAPTOP_DESC = ('Laptop repair in Port Harcourt at 6 Aguma St, Garrison and Choba Junction: screens, keyboards, '
+               'batteries, charging and power faults, overheating, data recovery and upgrades. Free diagnosis, '
+               'same day for most jobs, 30-day warranty.')
+BUYING_PAGES.append((
+    'laptop-repair', 'Laptop Repair in Port Harcourt — Garrison &amp; Choba | Infonet Computers',
+    LAPTOP_DESC, 'services', laptop_repair_body,
+    (service_schema('/laptop-repair', 'Laptop repair', LAPTOP_DESC, [BUSINESS, CHOBA]),
+     webpage('/laptop-repair', 'Laptop repair in Port Harcourt', f'{SITE}/laptop-repair#service'),
+     breadcrumbs([('Home', '/'), ('Repairs', '/services'), ('Laptop repair', None)]),
+     faq_schema(LAPTOP_FAQ)),
+    ''))
+
+# ─────────────────────────────────────────────────────────────── /phone-repair
+PHONE_FAQ = [
+    ('How much does a phone screen replacement cost?',
+     'It depends on the phone and the screen. Diagnosis is free: we look at it, tell you the price, and do nothing '
+     'until you approve it.'),
+    ('How long does a phone repair take?',
+     'Screens, batteries, charging ports, speakers and cameras are usually done the same day. Board-level repairs '
+     'take longer, and you get a timeline with the quote.'),
+    ('Which phones do you repair?', 'iPhone, Samsung, Pixel, Redmi, Tecno, Infinix and most Android phones.'),
+    ('Where can I get my phone repaired in Port Harcourt?',
+     'At our Choba Junction shop: Shop 59, Everyday Supermarket Plaza. Our Garrison shop repairs laptops, inverters '
+     'and UPS units, not phones.'),
+    ('Is there a warranty?', 'Yes, 30 days on every repair, phone repairs included.'),
+]
+phone_repair_body = page_hero(
+    'Shop 59, Everyday Supermarket Plaza · Choba Junction',
+    'Phone repair in Port Harcourt',
+    'Cracked screens, tired batteries, charging ports, water damage, cameras and speakers, for iPhone, Samsung, '
+    'Pixel, Redmi, Tecno, Infinix and most Android phones. Most repairs are done the same day.',
+    REPAIR_PROMISE + [('bolt', 'Same day', 'Except board-level work')],
+    hero_ctas(('/repair?device=Phone', 'Get a repair quote', 'cpu'), ('tel:+2349056467027', 'Call 0905 646 7027', 'phone')),
+) + info_cards([
+    ('smartphone', 'What we fix', ticks(SVC['phone-repair'][4])),
+    ('clock', 'How long it takes',
+     '<p>Screens, batteries, charging ports, speakers and cameras are usually done the same day, counted from when '
+     'we have the phone and you have approved the price.</p><p>Board-level repairs take longer. For those, you get '
+     'a timeline with the quote, before we start.</p>'),
+    ('pin', 'Where',
+     f'<p>Phone repairs are at our <a href="/choba" {A}>Choba Junction shop</a>: Shop 59, Everyday Supermarket '
+     f'Plaza. Our Garrison shop repairs laptops, inverters and UPS units.</p><p>{HOURS_TEXT}</p>'),
+]) + steps_section('From cracked to fixed', [
+    ('Tell us the fault', f'Pick it on the <a href="/repair?device=Phone" {A}>repair quote page</a> and send it to us on WhatsApp.'),
+    ('Bring the phone in', 'To our Choba Junction shop. Diagnosis is free.'),
+    ('Approve the price', 'We tell you what it costs. Nothing is done until you say yes.'),
+    ('Collect it', 'Most jobs the same day, with a 30-day warranty on the repair.'),
+]) + faq_section(PHONE_FAQ) + next_steps([
+    cta_card('/repair?device=Phone', 'cpu', 'Get a repair quote', 'Pick the fault and send it on WhatsApp.'),
+    cta_card('/iphones', 'smartphone', 'Buy an iPhone', 'Brand new and UK-used, at Choba.'),
+    cta_card('/swap', 'chat', 'Swap your phone', 'Trade in your old phone against a newer one.'),
+])
+PHONE_DESC = ('Phone repair at Choba Junction, Port Harcourt: cracked screens, batteries, charging ports, water '
+              'damage, cameras and speakers, for iPhone, Samsung, Pixel, Redmi, Tecno and Infinix. Free diagnosis, '
+              'same day for most jobs, 30-day warranty.')
+BUYING_PAGES.append((
+    'phone-repair', 'Phone Repair in Port Harcourt — Choba Junction | Infonet Computers',
+    PHONE_DESC, 'services', phone_repair_body,
+    (service_schema('/phone-repair', 'Phone repair', PHONE_DESC, [CHOBA]),
+     webpage('/phone-repair', 'Phone repair in Port Harcourt', f'{SITE}/phone-repair#service'),
+     breadcrumbs([('Home', '/'), ('Repairs', '/services'), ('Phone repair', None)]),
+     faq_schema(PHONE_FAQ)),
+    ''))
+
+for slug, title, desc, active, body, schema, scripts in BUYING_PAGES:
+    (ROOT / f'{slug}.html').write_text(public_page(
+        title, desc, f'/{slug}', active, body, cta='', schema=schema, extra_scripts=scripts), encoding='utf-8')
+    print(f'✅ {slug}.html written')
