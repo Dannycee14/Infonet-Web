@@ -719,12 +719,12 @@ else:
 #     find itself and be replaced by the current version. This is what keeps products.html
 #     in step with the other four pages now that the one-shot migration above is skipped —
 #     without it, a footer or address change lands on every page except this one.
+#     No CTA band on /products (Daniel, 2026-12-04: "remove the need a machine today section").
 for _label, _pattern, _block in (
     ('sprite',       r'    <!-- =+ icon sprite.*?</svg>\n',            SPRITE),
     ('announcement', r'    <!-- =+ announcement -->.*?\n    </div>\n', ANNOUNCE),
     ('navigation',   r'    <!-- =+ navigation -->.*?</nav>\n',         nav('products')),
     ('hero',         r'    <!-- =+ hero -->.*?\n    </section>\n',     PRODUCTS_HERO),
-    ('CTA band',     r'    <!-- =+ CTA band -->.*?\n    </section>\n', CTA),
     ('footer',       r'    <!-- =+ footer -->.*?</footer>\n',          FOOTER),
 ):
     prod = sub1(_pattern, _block, prod, f'{_label} refresh')
@@ -1760,7 +1760,7 @@ swap_body = page_head(
     'Swap Your Phone, Tablet, Laptop or PlayStation | Infonet Computers, Port Harcourt',
     'Trade in your old phone, tablet, laptop, desktop or PlayStation and swap up at Infonet Computers — Choba Junction '
     'or Garrison, Port Harcourt. Send the details on WhatsApp and get an offer.',
-    '/swap', 'phones', swap_body,
+    '/swap', 'phones', swap_body, cta='',   # no "Need a machine today" band (Daniel, 2026-12-04)
     schema=(webpage('/swap', 'Swap / trade-in', BUSINESS),
             breadcrumbs([('Home', '/'), ('Swap / trade-in', None)])),
     extra_scripts='    <script src="/phones.js" defer></script>\n    <script src="/forms.js" defer></script>\n'),
@@ -2592,7 +2592,7 @@ ABOUT_BODY = """    <!-- =======================================================
     'About Us — Since 2004 in Port Harcourt | Infonet Computers',
     'Infonet Computers LTD has sold and repaired laptops, phones and more in Port Harcourt since 2004: '
     'a 30-day warranty on every repair, free diagnostics, and shops in Garrison and at Choba Junction.',
-    '/about-us', 'about', ABOUT_BODY,
+    '/about-us', 'about', ABOUT_BODY, cta='',   # no "Need a machine today" band (Daniel, 2026-12-04)
     schema=({**webpage('/about-us', 'About us', BUSINESS), '@type': 'AboutPage'},
             breadcrumbs([('Home', '/'), ('About us', None)]))),
     encoding='utf-8')
