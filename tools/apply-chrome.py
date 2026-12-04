@@ -1638,7 +1638,7 @@ repair_body = page_head(
     'Repair Quote — Phones, Laptops, Inverters | Infonet Computers, Port Harcourt',
     'Get a repair quote on WhatsApp for your phone, laptop, desktop, inverter or UPS. Free diagnosis, '
     'you approve the price first, 30-day warranty. Choba Junction and Garrison, Port Harcourt.',
-    '/repair', 'services', repair_body,
+    '/repair', 'services', repair_body, cta='',   # no "Need a machine today" band (Daniel, 2026-12-04)
     schema=(webpage('/repair', 'Repair quote', BUSINESS),
             breadcrumbs([('Home', '/'), ('Repairs', '/services'), ('Repair quote', None)])),
     extra_scripts='    <script src="/forms.js" defer></script>\n'), encoding='utf-8')
@@ -2136,7 +2136,7 @@ DUO_SCRIPT = """    <script src="/phones.js" defer></script>
     'iPhone Duo — Brand new, Port Harcourt | Infonet Computers',
     "Buy Apple's foldable iPhone Duo at Infonet Computers, Choba Junction, Port Harcourt: 256GB, 512GB or 1TB, "
     'brand new and sealed. 7.6-inch inner screen, two 48MP cameras, titanium frame. Get today\'s price on WhatsApp.',
-    '/phones/iphone-duo', 'phones', duo_body,
+    '/phones/iphone-duo', 'phones', duo_body, cta='',   # no "Need a machine today" band (Daniel, 2026-12-04)
     schema=(webpage('/phones/iphone-duo', 'iPhone Duo', CHOBA),
             breadcrumbs([('Home', '/'), ('Phones', '/products?category=phones'), ('iPhone Duo', None)])),
     extra_scripts=DUO_SCRIPT), encoding='utf-8')
