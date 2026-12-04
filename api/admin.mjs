@@ -19,7 +19,7 @@ import {
     googleReady, googleStart, googleFinish,
 } from './_lib/auth.mjs';
 import { githubReady, readFile, uploadBlob, commit } from './_lib/github.mjs';
-import { chromeFrom, productPage, pagePath, patchProducts, patchSitemap, cleanProduct, slugify } from './_lib/render.mjs';
+import { chromeFrom, productPage, pagePath, patchProducts, patchSitemap, patchStockCards, STOCK_CARD_PAGES, cleanProduct, slugify } from './_lib/render.mjs';
 
 const SESSION = 'infonet_admin', STEP = 'infonet_admin_step', GFLOW = 'infonet_admin_g';
 
@@ -300,6 +300,10 @@ async function stockSave(req, res, body) {
             ...stock.products.map((p) => ({ path: `${pagePath(p).slice(1)}.html`, content: productPage(p, chrome) })),
             ...blobs.map(([path, s]) => ({ path: path.slice(1), sha: s })),
         ];
+        // landing pages that list stock (gaming-laptops.html); one that can't be read is skipped, not fatal
+        const landing = await Promise.all(STOCK_CARD_PAGES.map((f) => readFile(f)
+            .then((html) => ({ path: f, content: patchStockCards(html, stock) }), () => null)));
+        files.push(...landing.filter(Boolean));
         // pages and photos that no product uses any more
         const used = new Set(stock.products.flatMap((p) => p.photos.flatMap((ph) => [640, 1080].map((w) => `${ph.base}-${w}.${ph.ext}`))));
         const gone = old ? old.photos.flatMap((ph) => [640, 1080].map((w) => `${ph.base}-${w}.${ph.ext}`)).filter((f) => !used.has(f)) : [];

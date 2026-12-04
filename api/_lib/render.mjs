@@ -408,6 +408,44 @@ export function patchSitemap(xml, stock, today) {
     return out.replace('</urlset>', `${block}</urlset>`);
 }
 
+/* ------------------------------------------- stock cards on the landing pages */
+// A landing page such as gaming-laptops.html carries an empty block
+//     <!-- stock-cards:start sub="Gaming Laptops" --> … <!-- stock-cards:end -->
+// and gets one card per product in that subcategory that isn't sold. tools/stock.mjs fills it on
+// every build and the admin on every save, so a price changed at /admin changes there too.
+// The classes are the /products card's, so Tailwind already keeps them. The facts sit under the
+// name, not on the photo: the stand-in illustrations carry their own label top-left.
+export const STOCK_CARD_PAGES = ['gaming-laptops.html'];
+
+function stockCard(p) {
+    const prices = p.options.map((o) => Number(o.price)).filter((n) => n > 0);
+    const low = prices.length ? Math.min(...prices) : 0;
+    const price = low ? `${prices.length > 1 ? 'from ' : ''}${naira(low)}` : 'Price on request';
+    const ph = p.photos[0];
+    const facts = [p.condition, p.warranty && `${p.warranty} warranty`].filter(Boolean).join(' · ');
+    return `                <article class="product-card group flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card has-card-link">
+                    <div class="product-image relative aspect-[4/3] overflow-hidden bg-slate-100">
+                        ${ph ? `<img src="${esc(photoSrc(ph, 640))}" loading="lazy" decoding="async" alt="${esc(ph.alt || p.name)}" class="w-full h-full object-cover">` : ''}
+                    </div>
+                    <div class="flex flex-1 flex-col p-5">
+                        <h3 class="font-bold leading-snug text-slate-900"><a href="${pagePath(p)}" class="card-link hover:text-brand-700">${esc(p.name)}</a></h3>
+                        <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-brand-700">${esc(facts)}</p>
+                        <p class="mt-1.5 text-sm text-slate-600">${esc(p.highlights.slice(0, 4).join(' · '))}</p>
+                        <p class="mt-4 text-lg font-bold text-slate-900 tabular">${price}</p>
+                        <span class="mt-auto pt-4 text-sm font-semibold text-brand-600">See full specs &amp; photos →</span>
+                    </div>
+                </article>`;
+}
+
+export function patchStockCards(html, stock) {
+    return html.replace(/<!-- stock-cards:start sub="([^"]+)" -->[\s\S]*?<!-- stock-cards:end -->/g, (_m, sub) => {
+        const items = stock.products.filter((p) => p.status !== 'sold' && p.subcategory === sub);
+        const body = items.length ? items.map(stockCard).join('\n')
+            : '                <p class="text-slate-600">None in stock right now. <a href="https://wa.me/2349056467027" class="font-semibold text-brand-600 hover:text-brand-700">Ask us on WhatsApp</a> what is coming in.</p>';
+        return `<!-- stock-cards:start sub="${sub}" -->\n${body}\n                <!-- stock-cards:end -->`;
+    });
+}
+
 /* --------------------------------------------------------------- validation */
 const str = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 
