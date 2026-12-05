@@ -3284,19 +3284,6 @@ def steps_section(title: str, items) -> str:
 """
 
 
-def band(title: str, text: str, href: str, label: str) -> str:
-    return f"""    <section class="pb-14 lg:pb-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 rounded-2xl bg-brand-950 p-8 lg:p-10 text-white">
-                <div>
-                    <h2 class="text-2xl lg:text-3xl font-bold tracking-tight text-balance">{title}</h2>
-                    <p class="mt-3 max-w-2xl text-brand-100/90">{text}</p>
-                </div>
-                <a href="{href}" class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-[15px] font-semibold text-brand-900 hover:bg-brand-50 transition">{label} <svg class="w-4 h-4"><use href="#i-arrow-right"/></svg></a>
-            </div>
-        </div>
-    </section>
-"""
 
 
 def faq_section(qas) -> str:
@@ -3435,6 +3422,12 @@ BUYING_PAGES.append((
     CATALOGUE_SCRIPT))
 
 # ─────────────────────────────────────────────────────────────── /playstation
+# The homepage's PS4 → PS5 trade-in block, photo included, lifted whole so the two can't drift.
+# Only its second button changes: on this page "See PS5 consoles" jumps to the cards below.
+PS_TRADE_IN = grab(r'(    <!-- =+ PS4 → PS5 -->.*?\n    </section>\n)').replace(
+    'href="/products?category=consoles&amp;sub=PS5"', 'href="#models"')
+if 'ps4-to-ps5-1280.webp' not in PS_TRADE_IN or 'href="#models"' not in PS_TRADE_IN:
+    sys.exit('✖ the PS4 → PS5 block in index.html changed shape')
 PS_FAQ = [
     ('Where can I buy a PS5 in Port Harcourt?',
      'At our Choba Junction shop: Shop 59, Everyday Supermarket Plaza, Choba Junction. Consoles are sold at Choba only.'),
@@ -3465,12 +3458,7 @@ playstation_body = page_hero(
     ('cart', 'Controllers and games',
      f'<p>DualSense controllers for PS5 in white or Midnight Black, DualShock 4 controllers for PS4, and PS5 games, '
      f'including <a href="/games/gta-vi" {A}>Grand Theft Auto VI</a> and Marvel’s Wolverine.</p>'),
-]) + band(
-    'Upgrade to PS5. Trade in your PS4.',
-    'Bring your PS4 to our Choba Junction shop. We check it at the counter, price it, and you pay only the '
-    'difference for a PS5 Slim or PS5 Pro.',
-    PS4_SWAP, 'Start a trade-in',
-) + catalogue_section(
+]) + PS_TRADE_IN + catalogue_section(
     'Every model', 'PlayStations, controllers and games',
     'Anything with a price can go straight in your cart. The rest say “Get today’s price”: tap it and we reply on '
     'WhatsApp.',
