@@ -125,7 +125,7 @@
                         prices: { New: { '128GB': 1370000, '256GB': 1450000 }, 'New · active': { '128GB': 1290000, '256GB': 1380000 } } }],
                     ['iPhone 16 Pro Max', '256/512/1T', '6.9', null, { conditions: ['New', 'New · active', 'UK-used'], rows: [{ label: 'SIM', values: ['SIM + eSIM', 'eSIM only'] }],
                         prices: {
-                            New: { '256GB SIM + eSIM': 1640000, '512GB SIM + eSIM': 2050000, '512GB eSIM only': 1630000, '1TB SIM + eSIM': 2150000 },
+                            New: { '256GB SIM + eSIM': 1640000, '512GB eSIM only': 1630000, '1TB SIM + eSIM': 2150000 },
                             'New · active': { '256GB SIM + eSIM': 1480000, '512GB SIM + eSIM': 1650000, '1TB SIM + eSIM': 1850000 } } }],
                     ['iPhone 16e', '128/256/512', '6.1', null, { year: 2025 }],
                 ] },
