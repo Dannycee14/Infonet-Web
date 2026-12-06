@@ -325,6 +325,7 @@
         },
         {
             // Brand new only (Daniel, 2026-12-04).
+            // Prices 2026-12-06: supplier list + ₦65,000, 24-hour pre-order. Cellular = the supplier's 4G/5G units.
             key: 'galaxy-tab', kind: 'tablet', brand: 'Samsung', sub: 'Galaxy Tab', prefix: 'Samsung ', conditions: ['New'], conn: CELL,
             gens: [
                 { title: 'Galaxy Tab S12 series', year: 2026, models: [
@@ -333,14 +334,17 @@
                 ] },
                 { title: 'Galaxy Tab S11 series', year: 2025, models: [
                     ['Galaxy Tab S11 Ultra', '256/512/1T', '14.6', 'Works with S\u00a0Pen'],
-                    ['Galaxy Tab S11', '128/256/512', '11', 'Works with S\u00a0Pen'],
+                    ['Galaxy Tab S11', '128/256/512', '11', 'Works with S\u00a0Pen · 12GB RAM · 24-hour pre-order', { prices: { New: {
+                        '128GB Wi-Fi': 1085000, '256GB Wi-Fi': 1255000, '128GB Wi-Fi + Cellular': 1135000 } } }],
                 ] },
                 { title: 'Galaxy Tab S10 series', year: 2024, models: [
                     ['Galaxy Tab S10 Ultra', '256/512/1T', '14.6', 'Works with S\u00a0Pen'],
                     ['Galaxy Tab S10+', '256/512', '12.4', 'Works with S\u00a0Pen'],
                     ['Galaxy Tab S10 FE+', '128/256', '13.1', 'Works with S\u00a0Pen', { year: 2025 }],
-                    ['Galaxy Tab S10 FE', '128/256', '10.9', 'Works with S\u00a0Pen', { year: 2025 }],
-                    ['Galaxy Tab S10 Lite', '128/256', '10.9', 'Works with S\u00a0Pen', { year: 2025 }],
+                    ['Galaxy Tab S10 FE', '128/256', '10.9', 'Works with S\u00a0Pen · 8GB RAM · 24-hour pre-order', { year: 2025, prices: { New: {
+                        '128GB Wi-Fi': 755000, '128GB Wi-Fi + Cellular': 870000 } } }],
+                    ['Galaxy Tab S10 Lite', '128/256', '10.9', 'Works with S\u00a0Pen · 6GB RAM (128GB), 8GB (256GB) · 24-hour pre-order', { year: 2025, prices: { New: {
+                        '128GB Wi-Fi': 515000, '256GB Wi-Fi': 680000, '128GB Wi-Fi + Cellular': 655000, '256GB Wi-Fi + Cellular': 685000 } } }],
                 ] },
                 { title: 'Galaxy Tab S9 series', year: 2023, models: [
                     ['Galaxy Tab S9 Ultra', '256/512/1T', '14.6', 'Works with S\u00a0Pen'],
@@ -355,8 +359,10 @@
                     ['Galaxy Tab S8', '128/256', '11', 'Works with S\u00a0Pen'],
                 ] },
                 { title: 'Galaxy Tab A', year: 2023, models: [
-                    ['Galaxy Tab A11+', '128/256', '11', null, { year: 2025 }],
-                    ['Galaxy Tab A11', '64/128', '8.7', null, { year: 2025 }],
+                    ['Galaxy Tab A11+', '128/256', '11', '6GB RAM (128GB), 8GB (256GB) · 24-hour pre-order', { year: 2025, prices: { New: {
+                        '256GB Wi-Fi': 515000, '128GB Wi-Fi + Cellular': 435000, '256GB Wi-Fi + Cellular': 595000 } } }],
+                    ['Galaxy Tab A11', '64/128', '8.7', '8GB RAM (128GB) · 24-hour pre-order', { year: 2025, prices: { New: {
+                        '128GB Wi-Fi': 375000, '128GB Wi-Fi + Cellular': 405000 } } }],
                     ['Galaxy Tab A9+', '64/128', '11'],
                     ['Galaxy Tab A9', '64/128', '8.7'],
                 ] },
@@ -378,6 +384,27 @@
                 ] },
                 { title: 'Redmi Pad', year: 2022, models: [
                     ['Redmi Pad', '64/128', '10.6'],
+                ] },
+            ],
+        },
+
+        // ------------------------------------------------------------ accessories
+        // Samsung tablet keyboards, 2026-12-06: in stock (not pre-order), supplier price + ₦20,000.
+        // Listed under Accessories → Keyboard; drawn on the tablet tile until there's a photo.
+        {
+            key: 'tab-keyboards', kind: 'accessory', brand: 'Samsung', sub: 'Keyboard', prefix: 'Samsung ', conditions: ['New'],
+            gens: [
+                { title: 'Galaxy Tab keyboards', year: 2025, models: [
+                    ['Book Cover Keyboard (Slim) for Galaxy Tab S11', '', null, 'Fits Galaxy Tab S11 and S11 5G · in stock', {
+                        tile: ['Book Cover', 'Keyboard', 'Tab S11'], prices: { New: { '': 270000 } },
+                        keywords: 'tab s11 tablet case cover book cover slim' }],
+                    ['Book Cover Keyboard AI (Slim) for Galaxy Tab S10 FE / S10 Lite / S9 FE', '', null,
+                        'Fits Galaxy Tab S10 Lite, S10 FE and S9 FE, Wi-Fi and 5G · in stock', {
+                        tile: ['Book Cover AI', 'Keyboard', 'S10 FE · S10 Lite · S9 FE'], prices: { New: { '': 300000 } },
+                        keywords: 'tab s10 fe s10 lite s9 fe tablet case cover book cover slim ai' }],
+                    ['Book Cover Keyboard (Slim) for Galaxy Tab S9+', '', null, 'Fits Galaxy Tab S9+ and S9+ 5G · in stock', { year: 2023,
+                        tile: ['Book Cover', 'Keyboard', 'Tab S9+'], prices: { New: { '': 190000 } },
+                        keywords: 'tab s9 plus s9+ tablet case cover book cover slim' }],
                 ] },
             ],
         },
@@ -471,11 +498,12 @@
     }
 
     // ------------------------------------------------------------ records
-    const CATEGORY = { phone: 'Phones', tablet: 'Tablets', console: 'Consoles' };
+    const CATEGORY = { phone: 'Phones', tablet: 'Tablets', console: 'Consoles', accessory: 'Accessories' };
     const KEYWORDS = {
         phone: 'phone smartphone',
         tablet: 'tablet tab pad',
         console: 'console playstation ps sony gaming games',
+        accessory: 'accessory accessories',
     };
     const records = [];
     LINES.forEach((line) => {
@@ -561,7 +589,7 @@
     // replaced the moment a real photo of real stock is added (`img`).
     function tile(p) {
         const t = p.tile;
-        if (p.kind === 'tablet') return tabletTile(t);
+        if (p.kind === 'tablet' || p.kind === 'accessory') return tabletTile(t);
         if (p.kind === 'console') return consoleTile(t);
         const frame = p.fold ? 'aspect-[10/11] h-[78%]' : 'aspect-[9/19] h-[84%]';
         return `
