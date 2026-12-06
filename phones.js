@@ -45,6 +45,21 @@
        { imgs: { 'New': box, 'Midnight Black': black } }
      `cover: true` crops the photo to fill the frame (key art) instead of fitting it.
 
+   Extra option rows (SIM type, colour…)
+     A model can add rows of its own after Storage / Connectivity:
+       { rows: [{ label: 'SIM', values: ['eSIM only', 'SIM + eSIM'] },
+                { label: 'Colour', values: ['Deep Blue', 'Silver', 'Cosmic Orange'] }] }
+     Price keys are the picked values joined by spaces, in row order:
+       '512GB eSIM only Deep Blue'. A key may leave a row out, and then it covers
+     every value of that row ('512GB eSIM only' = any colour). The most specific
+     key wins. So always name the SIM row in a price when SIMs cost different
+     amounts, and leave the colour out unless the colour changes the price.
+
+   Active vs non-active (Nigerian market)
+     'New' is sealed, never activated. 'New · active' is brand new but already
+     activated, and sells for less. Add it to a model's `conditions` and price it
+     under that key: { prices: { New: {...}, 'New · active': {...} } }.
+
    No storage
      Pass '' as storage (controllers, games) and the Storage row is left out.
      A price then goes under the edition/colour alone, or under '' if there is none:
@@ -69,33 +84,56 @@
     // brand: the word customers search for; sub: the filter chip on /products
     const LINES = [
         {
+            // Prices 2026-12-06: supplier list + ₦80,000. 'New' = sealed (non-active).
+            // The supplier's unlabelled 17/18-series units read as eSIM only (its 17 Pro line says E/S);
+            // its unlabelled 16 Pro Max units read as SIM + eSIM (it lists an "ESIM ONLY" one separately).
             key: 'iphone', brand: 'Apple', sub: 'iPhone', prefix: '', tab: 'iPhone',
             gens: [
                 // Brand new only (Daniel, 2026-12-03) — no UK-used iPhone 18 Pro, Pro Max or Duo.
                 { title: 'iPhone 18 Pro & Duo', year: 2026, models: [
-                    ['iPhone 18 Pro', '256/512/1T', '6.3', null, { img: '/assets/img/phones/iphone-18-pro.webp', conditions: ['New'] }],
-                    ['iPhone 18 Pro Max', '256/512/1T/2T', '6.9', null, { img: '/assets/img/phones/iphone-18-pro-max.webp', conditions: ['New'] }],
-                    ['iPhone Duo', '256/512/1T', null, 'Apple\'s first foldable', { fold: true, img: '/assets/img/phones/iphone-duo.webp', page: '/phones/iphone-duo', conditions: ['New'] }],
+                    ['iPhone 18 Pro', '256/512/1T', '6.3', null, { img: '/assets/img/phones/iphone-18-pro.webp', conditions: ['New', 'New · active'],
+                        prices: { New: { '256GB': 2140000, '512GB': 2440000 }, 'New · active': { '256GB': 2030000, '512GB': 2400000 } } }],
+                    ['iPhone 18 Pro Max', '256/512/1T/2T', '6.9', null, { img: '/assets/img/phones/iphone-18-pro-max.webp', conditions: ['New', 'New · active'],
+                        rows: [{ label: 'SIM', values: ['eSIM only', 'SIM + eSIM'] }],
+                        prices: {
+                            New: { '256GB eSIM only': 2330000, '256GB SIM + eSIM': 2290000, '512GB eSIM only': 2680000, '512GB SIM + eSIM': 2580000, '1TB eSIM only': 3380000 },
+                            'New · active': { '256GB eSIM only': 2290000, '512GB eSIM only': 2580000, '1TB eSIM only': 3280000 } } }],
+                    ['iPhone Duo', '256/512/1T', null, 'Apple\'s first foldable', { fold: true, img: '/assets/img/phones/iphone-duo.webp', page: '/phones/iphone-duo', conditions: ['New'],
+                        prices: { New: { '256GB': 3530000, '512GB': 4030000 } } }],
                 ] },
                 { title: 'iPhone 17 series', year: 2025, models: [
-                    ['iPhone 17', '256/512', '6.3'],
-                    ['iPhone Air', '256/512/1T', '6.5', 'Ultra-thin'],
-                    ['iPhone 17 Pro', '256/512/1T', '6.3'],
-                    ['iPhone 17 Pro Max', '256/512/1T/2T', '6.9'],
+                    ['iPhone 17', '256/512', '6.3', null, { conditions: ['New', 'New · active', 'UK-used'], rows: [{ label: 'SIM', values: ['eSIM only', 'SIM + eSIM'] }],
+                        prices: { New: { '256GB eSIM only': 1380000 }, 'New · active': { '256GB eSIM only': 1290000, '256GB SIM + eSIM': 1270000 } } }],
+                    ['iPhone Air', '256/512/1T', '6.5', 'Ultra-thin · eSIM only', { conditions: ['New', 'New · active', 'UK-used'],
+                        prices: { New: { '256GB': 1330000, '512GB': 1430000 }, 'New · active': { '256GB': 1230000, '512GB': 1330000 } } }],
+                    ['iPhone 17 Pro', '256/512/1T', '6.3', null, { conditions: ['New', 'New · active', 'UK-used'], rows: [{ label: 'SIM', values: ['eSIM only', 'SIM + eSIM'] }, { label: 'Colour', values: ['Deep Blue', 'Silver', 'Cosmic Orange'] }],
+                        prices: {
+                            New: { '256GB eSIM only': 1840000, '512GB eSIM only Deep Blue': 2080000, '512GB eSIM only Silver': 2140000 },
+                            'New · active': { '256GB eSIM only': 1750000, '256GB SIM + eSIM': 1710000, '512GB eSIM only': 1840000 } } }],
+                    ['iPhone 17 Pro Max', '256/512/1T/2T', '6.9', null, { conditions: ['New', 'New · active', 'UK-used'], rows: [{ label: 'SIM', values: ['eSIM only', 'SIM + eSIM'] }, { label: 'Colour', values: ['Deep Blue', 'Silver', 'Cosmic Orange'] }],
+                        prices: {
+                            New: { '256GB eSIM only Deep Blue': 1930000, '256GB eSIM only Silver': 1980000, '512GB eSIM only': 2430000, '1TB eSIM only Cosmic Orange': 2580000 },
+                            'New · active': { '256GB eSIM only': 1900000, '256GB SIM + eSIM': 1880000, '512GB eSIM only': 2050000, '512GB SIM + eSIM': 2030000 } } }],
                     ['iPhone 17e', '256/512', '6.1', null, { year: 2026 }],
                 ] },
                 { title: 'iPhone 16 series', year: 2024, models: [
-                    ['iPhone 16', '128/256/512', '6.1'],
-                    ['iPhone 16 Plus', '128/256/512', '6.7'],
-                    ['iPhone 16 Pro', '128/256/512/1T', '6.3'],
-                    ['iPhone 16 Pro Max', '256/512/1T', '6.9'],
+                    ['iPhone 16', '128/256/512', '6.1', null, { conditions: ['New', 'New · active', 'UK-used'],
+                        prices: { New: { '128GB': 1120000, '512GB': 1230000 }, 'New · active': { '128GB': 1060000 } } }],
+                    ['iPhone 16 Plus', '128/256/512', '6.7', null, { conditions: ['New', 'New · active', 'UK-used'],
+                        prices: { New: { '128GB': 1220000, '256GB': 1340000 }, 'New · active': { '256GB': 1220000 } } }],
+                    ['iPhone 16 Pro', '128/256/512/1T', '6.3', null, { conditions: ['New', 'New · active', 'UK-used'],
+                        prices: { New: { '128GB': 1370000, '256GB': 1450000 }, 'New · active': { '128GB': 1290000, '256GB': 1380000 } } }],
+                    ['iPhone 16 Pro Max', '256/512/1T', '6.9', null, { conditions: ['New', 'New · active', 'UK-used'], rows: [{ label: 'SIM', values: ['SIM + eSIM', 'eSIM only'] }],
+                        prices: {
+                            New: { '256GB SIM + eSIM': 1640000, '512GB SIM + eSIM': 2050000, '512GB eSIM only': 1630000, '1TB SIM + eSIM': 2150000 },
+                            'New · active': { '256GB SIM + eSIM': 1480000, '512GB SIM + eSIM': 1650000, '1TB SIM + eSIM': 1850000 } } }],
                     ['iPhone 16e', '128/256/512', '6.1', null, { year: 2025 }],
                 ] },
                 { title: 'iPhone 15 series', year: 2023, models: [
-                    ['iPhone 15', '128/256/512', '6.1', 'USB-C'],
+                    ['iPhone 15', '128/256/512', '6.1', 'USB-C', { prices: { New: { '128GB': 770000, '256GB': 800000 } } }],
                     ['iPhone 15 Plus', '128/256/512', '6.7', 'USB-C'],
-                    ['iPhone 15 Pro', '128/256/512/1T', '6.1', 'USB-C'],
-                    ['iPhone 15 Pro Max', '256/512/1T', '6.7', 'USB-C'],
+                    ['iPhone 15 Pro', '128/256/512/1T', '6.1', 'USB-C', { prices: { New: { '128GB': 960000, '256GB': 1020000 } } }],
+                    ['iPhone 15 Pro Max', '256/512/1T', '6.7', 'USB-C', { prices: { New: { '256GB': 1140000, '512GB': 1210000, '1TB': 1250000 } } }],
                 ] },
                 { title: 'iPhone 14 series', year: 2022, models: [
                     ['iPhone 14', '128/256/512', '6.1'],
@@ -294,6 +332,7 @@
         // Galaxy Tab here was sold in a cellular version; Redmi Pads vary by model.
         {
             // Brand new only, except the iPad 10th gen: new and UK-used (Daniel, 2026-12-04).
+            // iPad (A16) prices 2026-12-06: supplier + ₦80,000; the supplier's "white" is Apple's Silver.
             key: 'ipad', kind: 'tablet', brand: 'Apple', sub: 'iPad', prefix: '', conditions: ['New'], conn: CELL,
             gens: [
                 { title: 'iPad Pro', year: 2025, models: [
@@ -314,7 +353,9 @@
                     ['iPad Air 5 (M1)', '64/256', '10.9', null, { year: 2022 }],
                 ] },
                 { title: 'iPad', year: 2025, models: [
-                    ['iPad (A16)', '128/256/512', '11'],
+                    ['iPad (A16)', '128/256/512', '11', 'Also called iPad 11', { rows: [{ label: 'Colour', values: ['Blue', 'Silver', 'Pink', 'Yellow'] }],
+                        keywords: 'ipad 11 11th gen',
+                        prices: { New: { '128GB Wi-Fi Blue': 720000, '128GB Wi-Fi Silver': 730000, '128GB Wi-Fi Pink': 740000, '256GB Wi-Fi': 860000 } } }],
                     ['iPad 10th gen', '64/256', '10.9', null, { year: 2022, conditions: ['New', 'UK-used'] }],
                 ] },
                 { title: 'iPad mini', year: 2026, models: [
@@ -539,6 +580,7 @@
                     conditions,
                     conn: conn && conn.length > 1 ? conn : null,
                     connLabel: line.connLabel || 'Connectivity',
+                    rows: o.rows || [],
                     prices: o.prices || null,
                     img: o.img || '',
                     imgs: o.imgs || null,
@@ -547,7 +589,7 @@
                     page: o.page || '',
                     tile: t,
                     // what the search box also matches on: "samsung", "xiaomi", "apple"…
-                    keywords: `${line.brand} ${line.sub} ${gen.title} ${conditions.join(' ')} ${conn ? conn.join(' ') : ''} ${KEYWORDS[kind]} ${o.keywords || ''}`.toLowerCase(),
+                    keywords: `${line.brand} ${line.sub} ${gen.title} ${conditions.join(' ')} ${conn ? conn.join(' ') : ''} ${(o.rows || []).map((r) => r.values.join(' ')).join(' ')} ${KEYWORDS[kind]} ${o.keywords || ''}`.toLowerCase(),
                 };
                 records.push(rec);
                 line.count += 1;
@@ -556,16 +598,29 @@
         });
     });
 
-    const priceOf = (p, storage, condition, conn) => {
+    // Keys go from most to least specific: storage is always in the key; connectivity
+    // and each extra row may be left out (an earlier row is kept in before a later one).
+    const priceOf = (p, storage, condition, conn, extras = []) => {
         const row = p.prices && p.prices[condition];
-        const v = row && ((conn && row[`${storage} ${conn}`.trim()]) || row[storage]);
-        return Number.isFinite(+v) && +v > 0 ? +v : 0;
+        if (!row) return 0;
+        const dims = [conn, ...extras];
+        const n = dims.length;
+        const masks = [...Array(1 << n).keys()]
+            .sort((a, b) => popcount(b) - popcount(a) || b - a);
+        for (const m of masks) {
+            const parts = dims.filter((d, i) => d && (m & (1 << (n - 1 - i))));
+            if (parts.length !== dims.filter((d, i) => m & (1 << (n - 1 - i))).length) continue;
+            const v = row[[storage, ...parts].join(' ').trim()];
+            if (Number.isFinite(+v) && +v > 0) return +v;
+        }
+        return 0;
     };
+    const popcount = (m) => { let c = 0; for (; m; m >>= 1) c += m & 1; return c; };
 
-    const optionLabel = (storage, conn, condition) => [storage, conn, condition].filter(Boolean).join(', ');
+    const optionLabel = (storage, conn, condition, extras = []) => [storage, conn, ...extras, condition].filter(Boolean).join(', ');
 
-    function waLink(p, storage, condition, price, conn) {
-        const spec = optionLabel(storage, conn, condition);
+    function waLink(p, storage, condition, price, conn, extras = []) {
+        const spec = optionLabel(storage, conn, condition, extras);
         // "iPad Air 11-inch (M4), 128GB, Wi-Fi, New" — no brackets inside brackets
         const what = /\)$/.test(p.name) ? `${p.name}, ${spec}` : `${p.name} (${spec})`;
         const text = price
@@ -653,9 +708,9 @@
     }
 
     // What the cart and the order record call one chosen option set.
-    const cartId = (p, storage, conn, condition) => `${p.id}-${slug(optionLabel(storage, conn, condition))}`;
-    const cartName = (p, storage, conn, condition) => {
-        const spec = [storage, conn].filter(Boolean).join(', ');
+    const cartId = (p, storage, conn, condition, extras = []) => `${p.id}-${slug(optionLabel(storage, conn, condition, extras))}`;
+    const cartName = (p, storage, conn, condition, extras = []) => {
+        const spec = [storage, conn, ...extras].filter(Boolean).join(', ');
         return `${p.name}${spec ? ` ${spec}` : ''} (${condition})`;
     };
 
@@ -668,7 +723,8 @@
     // opts.bare: the buy box on a model's own page — no photo, no name (the page has both).
     function card(p, opts = {}) {
         const s0 = p.storage[0] || '', c0 = p.conditions[0], n0 = p.conn ? p.conn[0] : '';
-        const price = priceOf(p, s0, c0, n0);
+        const x0 = p.rows.map((r) => r.values[0]);
+        const price = priceOf(p, s0, c0, n0, x0);
         const uid = `${p.id}-${Math.random().toString(36).slice(2, 7)}`;
         const img0 = p.img ? imgFor(p, n0, c0) : '';
         const media = img0
@@ -687,6 +743,7 @@
                                 ${p.page && !opts.bare ? `<a href="${esc(p.page)}" class="mt-2 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-600 hover:gap-2.5 transition-all">See the highlights <svg class="w-4 h-4"><use href="#i-arrow-right"/></svg></a>` : ''}
                                 ${p.storage.length ? chips(`st-${uid}`, p.storage, 'Storage', 'st') : ''}
                                 ${p.conn ? chips(`cn-${uid}`, p.conn, p.connLabel, 'cn') : ''}
+                                ${p.rows.map((r, i) => chips(`x${i}-${uid}`, r.values, r.label, `x${i}`)).join('')}
                                 ${chips(`cd-${uid}`, p.conditions, 'Condition', 'cd')}
                                 <p class="mt-4 leading-tight">
                                     <span data-phone-price class="block text-lg font-bold text-slate-900 tabular">${price ? naira(price) : 'Price on request'}</span>
@@ -697,15 +754,15 @@
                                 </p>
                                 <div class="mt-auto pt-4 grid gap-2">
                                     <button type="button" data-add-to-cart${price ? '' : ' hidden'}
-                                            data-id="${cartId(p, s0, n0, c0)}"
-                                            data-name="${esc(cartName(p, s0, n0, c0))}"
+                                            data-id="${cartId(p, s0, n0, c0, x0)}"
+                                            data-name="${esc(cartName(p, s0, n0, c0, x0))}"
                                             data-desc="${esc(p.desc)}"
                                             data-price="${price}"
                                             data-img="${esc(img0 || '/assets/img/product-placeholder.svg')}"
                                             class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700">
                                         <svg class="w-4 h-4"><use href="#i-cart"/></svg> Add to cart
                                     </button>
-                                    <a data-phone-wa href="${waLink(p, s0, c0, price, n0)}" target="_blank" rel="noopener"
+                                    <a data-phone-wa href="${waLink(p, s0, c0, price, n0, x0)}" target="_blank" rel="noopener"
                                        class="w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${price ? 'border border-slate-300 text-slate-700 hover:border-slate-400' : 'bg-brand-600 text-white hover:bg-brand-700'}">
                                         <svg class="w-4 h-4 ${price ? 'text-whatsapp' : ''}"><use href="#i-whatsapp"/></svg>
                                         <span data-phone-wa-label>${price ? 'Ask about it' : 'Get today’s price'}</span>
@@ -733,15 +790,16 @@
         const storage = p.storage.length ? pick('st', p.storage) : '';
         const condition = pick('cd', p.conditions);
         const conn = p.conn ? pick('cn', p.conn) : '';
-        const price = priceOf(p, storage, condition, conn);
+        const extras = p.rows.map((r, i) => pick(`x${i}`, r.values));
+        const price = priceOf(p, storage, condition, conn, extras);
 
         art.querySelector('[data-phone-price]').textContent = price ? naira(price) : 'Price on request';
         art.querySelector('[data-phone-price-note]').hidden = !!price;
 
         const cart = art.querySelector('[data-add-to-cart]');
         cart.hidden = !price;
-        cart.dataset.id = cartId(p, storage, conn, condition);
-        cart.dataset.name = cartName(p, storage, conn, condition);
+        cart.dataset.id = cartId(p, storage, conn, condition, extras);
+        cart.dataset.name = cartName(p, storage, conn, condition, extras);
         cart.dataset.price = String(price);
 
         if (p.img) {
@@ -754,7 +812,7 @@
         // With a price on the card, "Add to cart" is the primary action and WhatsApp
         // steps down to the secondary style; without one, WhatsApp is the primary.
         const wa = art.querySelector('[data-phone-wa]');
-        wa.href = waLink(p, storage, condition, price, conn);
+        wa.href = waLink(p, storage, condition, price, conn, extras);
         wa.classList.remove(...WA_PRIMARY, ...WA_SECONDARY);
         wa.classList.add(...(price ? WA_SECONDARY : WA_PRIMARY));
         wa.querySelector('svg').classList.toggle('text-whatsapp', !!price);
