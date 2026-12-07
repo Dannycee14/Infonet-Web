@@ -916,7 +916,8 @@
         });
     }
 
-    window.InfonetPhones = { records, lines: LINES, card, showcase };
+    // priceOf / cartId / cartName / imgFor are also used by /pairs.js (cart suggestions).
+    window.InfonetPhones = { records, lines: LINES, card, showcase, priceOf, cartId, cartName, imgFor };
 
     const mount = () => showcase(document.getElementById('phoneShowcase'));
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);

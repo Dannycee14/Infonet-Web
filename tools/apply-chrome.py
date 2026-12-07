@@ -809,7 +809,7 @@ cart_body = page_head(
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-3 gap-8 items-start">
 
-                <div class="lg:col-span-2">
+                <div class="lg:col-span-2 min-w-0">  <!-- min-w-0: the suggestions row scrolls instead of widening the page -->
                     <!-- Skeleton rows. render() runs on DOMContentLoaded and replaces the
                          whole container, so these live only for the frame or two before
                          the cart has been read out of localStorage. -->
@@ -848,6 +848,15 @@ cart_body = page_head(
                             Browse products <svg class="w-4 h-4"><use href="#i-arrow-right"/></svg>
                         </a>
                     </div>
+
+                    <!-- Suggestions from /pairs.js, picked for what is in the cart. Filled by
+                         renderPairs() below; stays hidden when the cart is empty or nothing fits. -->
+                    <section id="cartPairs" hidden class="mt-10" aria-labelledby="cartPairsTitle">
+                        <h2 id="cartPairsTitle" class="text-lg font-bold text-slate-900">Pairs well with your order</h2>
+                        <p class="mt-1 text-sm text-slate-600">Picked for what is in your cart. Tap Add and it joins the list above.</p>
+                        <!-- Phones: one swipeable row, so the summary and checkout stay close. sm+: a grid. -->
+                        <div id="cartPairsGrid" class="mt-5 -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0"></div>
+                    </section>
                 </div>
 
                 <aside class="lg:sticky lg:top-28">
@@ -951,6 +960,33 @@ cart_script = """
             document.querySelectorAll('[data-cart-items]').forEach((el) => el.textContent = Cart.count(items));
         }
 
+        const pairs = document.getElementById('cartPairs');
+        const pairsGrid = document.getElementById('cartPairsGrid');
+        function renderPairs(items) {
+            const picks = window.InfonetPairs ? InfonetPairs.suggest(items, 4) : [];
+            pairs.hidden = picks.length === 0;
+            pairsGrid.innerHTML = picks.map((p) => `
+                <article class="flex w-40 shrink-0 snap-start flex-col rounded-2xl border border-slate-200 bg-white p-3 sm:w-auto sm:p-4 shadow-card">
+                    <div class="aspect-square rounded-xl bg-slate-100 overflow-hidden">
+                        <img src="${esc(p.img)}" alt="" loading="lazy" decoding="async"
+                             onerror="this.onerror=null;this.src='/assets/img/product-placeholder.svg'"
+                             class="w-full h-full object-contain p-2">
+                    </div>
+                    <p class="mt-3 text-xs font-medium text-brand-600 line-clamp-1">${esc(p.reason)}</p>
+                    <h3 class="mt-1 text-sm font-semibold leading-snug text-slate-900 line-clamp-2">${esc(p.name)}</h3>
+                    <p class="mt-1 text-sm font-bold text-slate-900 tabular">${Cart.naira(p.price)}</p>
+                    <div class="mt-auto pt-3">
+                        <button type="button" data-add-to-cart data-pair
+                                data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-desc="${esc(p.desc)}"
+                                data-price="${p.price}" data-img="${esc(p.img)}"
+                                aria-label="Add ${esc(p.name)} to cart"
+                                class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 transition hover:border-brand-600 hover:text-brand-600">
+                            <svg class="w-4 h-4"><use href="#i-cart"/></svg> Add
+                        </button>
+                    </div>
+                </article>`).join('');
+        }
+
         lines.addEventListener('click', (e) => {
             const b = e.target.closest('button[data-inc], button[data-dec], button[data-remove]');
             if (!b) return;
@@ -964,7 +1000,9 @@ cart_script = """
         });
 
         Cart.onChange(render);
+        Cart.onChange(renderPairs);
         render();
+        renderPairs(Cart.read());
     });
     </script>
 """
@@ -972,7 +1010,9 @@ cart_script = """
 (ROOT / 'cart.html').write_text(
     shell('Your cart | Infonet Computers',
           'Review the items you have selected before sending the order to Infonet Computers, Port Harcourt.',
-          '/cart', 'products', cart_body, cart_script), encoding='utf-8')
+          '/cart', 'products', cart_body,
+          '    <script src="/phones.js" defer></script>\n    <script src="/pairs.js" defer></script>\n' + cart_script),
+    encoding='utf-8')
 print('✅ cart.html written')
 
 
