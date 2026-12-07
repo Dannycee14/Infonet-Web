@@ -2736,8 +2736,9 @@ COMPANY_PAGES.append(('news', 'Company News | Infonet Computers, Port Harcourt',
 # and "What's new?", Print / Expand all / Collapse all, a sticky contents list on the left, and each
 # section as a heading + always-visible summary + "Learn more" that opens the detail, with
 # "Back to top". The behaviour lives in script.js ([data-doc]); the print rules in styles.css.
-PRIVACY_UPDATED = '4 December 2026'
-PRIVACY_CHANGES = [('4 December 2026', 'First version of this statement, with the Privacy dashboard, Privacy report and Privacy settings.')]
+PRIVACY_UPDATED = '7 December 2026'
+PRIVACY_CHANGES = [('7 December 2026', 'Added Easy Buy: the NIN, BVN and bank details we check at the counter.'),
+                   ('4 December 2026', 'First version of this statement, with the Privacy dashboard, Privacy report and Privacy settings.')]
 
 PRIVACY_SECTIONS = [  # (anchor, heading, summary, detail html)
     ('collect', 'Personal data we collect',
@@ -2759,6 +2760,9 @@ PRIVACY_SECTIONS = [  # (anchor, heading, summary, detail html)
           'and your delivery area and address if you want it delivered. An email address and a note are optional.'),
         p('<strong class="font-semibold text-slate-900">Repair quotes and swaps.</strong> These forms do not send anything to '
           'our server. They write a WhatsApp message for you, and you choose whether to send it.'),
+        p('<strong class="font-semibold text-slate-900">Easy Buy.</strong> The Easy Buy page does its sums in your browser and sends '
+          'nothing to our server. If you sign up at the shop, we take your NIN, BVN, photo and, if needed, a bank statement, to '
+          f'check who you are, decide your application and manage your weekly payments. We do not sell them. <a href="/easy-buy#terms" {A}>Easy Buy terms</a>.'),
      ])),
     ('use', 'How we use personal data',
      'We use your order details to prepare, deliver and follow up on your order, and visit counts to see which '
@@ -3047,6 +3051,7 @@ REPORT_ROWS = [  # (information, where it is kept, who can see it, how long, how
     ('Name, phone, delivery address and order', 'Our WhatsApp chat, when you send it', 'Infonet staff', 'As long as the chat is kept', _ASK),
     ('Email address and order copy (optional)', 'Our email inbox, sent through Resend', 'Infonet staff', 'Kept as the record of the order', _ASK),
     ('Repair quote and swap details', 'Our WhatsApp chat, when you send it', 'Infonet staff', 'As long as the chat is kept', _ASK),
+    ('Easy Buy: NIN, BVN, photo, bank statement and payments', 'Our shop records, taken at the counter', 'Infonet staff', 'For the plan, and as our records require after it ends', _ASK),
 ]
 
 
@@ -3136,3 +3141,265 @@ for path, active, title, desc, body, schema in [
     out.write_text(public_page(title, desc, path, '', body, cta='', header=privacy_header(active), schema=schema),
                    encoding='utf-8')
     print(f'✅ {out.relative_to(ROOT)} written')
+
+
+# ───────────────────────────────────────────────────────────────── easy-buy.html
+# Easy Buy (pay weekly), started Dec 2026. Terms confirmed by Daniel, 2026-12-07: minimum 40%
+# deposit; weekly payments only, 4/8/12/16/20 weeks; interest 20% of the BALANCE per 4 weeks;
+# one missed week and the device is locked remotely; Infonet owns it until the last payment;
+# paying off early cuts the interest; no refunds; swaps count toward the deposit; NIN + BVN
+# (+ bank statement) at the counter. iPhone 11 – iPhone 18 Pro Max and iPads, so Choba only
+# (phones are not sold at Garrison). The full text mirrors the official terms doc —
+# change both together. forms.js (#easyBuyForm) does the sums and writes the WhatsApp message.
+EB_PLANS = (4, 8, 12, 16, 20)
+EB_DEPOSITS = (40, 50, 60, 70)
+
+
+def eb_rule(icon: str, title: str, text: str) -> str:
+    return f"""                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+                    <span class="flex items-center justify-center w-10 h-10 rounded-lg bg-brand-50 text-brand-600"><svg class="w-5 h-5"><use href="#i-{icon}"/></svg></span>
+                    <h3 class="mt-4 font-bold text-slate-900">{title}</h3>
+                    <p class="mt-1.5 text-sm text-slate-600">{text}</p>
+                </div>"""
+
+
+def eb_term(n: int, title: str, html: str, open_: bool = False) -> str:
+    o = ' open' if open_ else ''
+    return f"""                <details class="faq-item rounded-xl border border-slate-200 bg-white"{o}>
+                    <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 font-semibold text-slate-900">
+                        {n}. {title}
+                        <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0"><use href="#i-chevron"/></svg>
+                    </summary>
+                    <div class="-mt-1 px-5 sm:px-6 pb-5 text-slate-600 space-y-3">
+{html}
+                    </div>
+                </details>"""
+
+
+def eb_p(text: str) -> str:
+    return f'                        <p>{text}</p>'
+
+
+def eb_ul(items) -> str:
+    lis = '\n'.join(f'                            <li>{i}</li>' for i in items)
+    return f'                        <ul class="list-disc pl-5 space-y-1.5">\n{lis}\n                        </ul>'
+
+
+EB_STEP = ('<span class="flex items-center justify-center w-7 h-7 rounded-lg bg-white border border-slate-200 '
+           'font-bold text-brand-600 tabular shrink-0">{n}</span>')
+
+EB_EXAMPLE_ROWS = '\n'.join(
+    f'                                <tr class="border-t border-slate-200"><td class="py-2 pr-4">{w} weeks</td>'
+    f'<td class="py-2 pr-4 tabular">{w // 4 * 20}%</td>'
+    f'<td class="py-2 pr-4 tabular text-right">₦{600000 * (1 + .2 * w / 4) / w:,.0f}</td>'
+    f'<td class="py-2 tabular text-right">₦{400000 + 600000 * (1 + .2 * w / 4):,.0f}</td></tr>'
+    for w in EB_PLANS)
+
+easybuy_body = page_head(
+    'Easy Buy · pay weekly',
+    'Take the iPhone home today. Pay for it weekly.',
+    'Pay at least 40% now and the rest every week, over 4 to 20 weeks. iPhone 11 up to iPhone 18 Pro Max, '
+    'and iPads. Bring your NIN and BVN to our Choba Junction shop.',
+) + f"""
+    <section class="py-12 lg:py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-8">
+            <div class="lg:col-span-3 min-w-0">  <!-- min-w-0: the plans table must scroll, not widen the page -->
+                <form id="easyBuyForm" class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card" novalidate>
+                    <h2 class="text-base font-bold text-slate-900">1. The device</h2>
+                    <div class="mt-3 grid sm:grid-cols-2 gap-5">
+                        <div class="sm:col-span-2">
+                            <label for="ebModel" class="{LABEL}">iPhone or iPad <span class="font-normal text-slate-500">(optional)</span></label>
+                            <input type="text" id="ebModel" list="ebModels" autocomplete="off" placeholder="e.g. iPhone 16 Pro Max, 256GB" class="{INPUT}">
+                            <datalist id="ebModels"></datalist>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="ebPrice" class="{LABEL}">Price (₦)</label>
+                            <input type="text" id="ebPrice" inputmode="numeric" autocomplete="off" required placeholder="e.g. 1,000,000" class="{INPUT} tabular">
+                            <p id="ebPriceError" class="hidden mt-1.5 text-sm text-rose-600">Enter the device price to work out your plan.</p>
+                            <p class="mt-1.5 text-xs text-slate-500">Use the price on our site, or ask us on WhatsApp for today's price.</p>
+                        </div>
+                    </div>
+
+                    <fieldset class="mt-6">
+                        <legend class="text-base font-bold text-slate-900">2. Your deposit</legend>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            {' '.join(pill('ebdep', str(d), f'{d}%', 'radio', d == 40) for d in EB_DEPOSITS)}
+                        </div>
+                        <p class="mt-2 text-xs text-slate-500">40% is the minimum. Swapping a phone? Its value counts toward the deposit.</p>
+                    </fieldset>
+
+                    <fieldset class="mt-6">
+                        <legend class="text-base font-bold text-slate-900">3. Your plan</legend>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            {' '.join(pill('ebweeks', str(w), f'{w} weeks', 'radio', w == 8) for w in EB_PLANS)}
+                        </div>
+                    </fieldset>
+
+                    <div id="ebResult" class="mt-6 rounded-xl bg-slate-50 border border-slate-200 p-4 sm:p-5" aria-live="polite">
+                        <p id="ebEmpty" class="text-sm text-slate-500">Enter a price to see your weekly payment.</p>
+                        <div id="ebFigures" hidden>
+                            <dl class="grid grid-cols-2 gap-x-4 gap-y-4">
+                                <div><dt class="text-xs uppercase tracking-[.12em] text-slate-500">Pay today</dt><dd id="ebDeposit" class="mt-1 text-xl font-bold text-slate-900 tabular"></dd></div>
+                                <div><dt class="text-xs uppercase tracking-[.12em] text-slate-500">Then every week</dt><dd id="ebWeekly" class="mt-1 text-xl font-bold text-brand-600 tabular"></dd></div>
+                                <div><dt class="text-xs uppercase tracking-[.12em] text-slate-500">Interest</dt><dd id="ebInterest" class="mt-1 font-semibold text-slate-900 tabular"></dd></div>
+                                <div><dt class="text-xs uppercase tracking-[.12em] text-slate-500">Total you pay</dt><dd id="ebTotal" class="mt-1 font-semibold text-slate-900 tabular"></dd></div>
+                            </dl>
+                            <div class="mt-5 overflow-x-auto">
+                                <table class="w-full text-sm">
+                                    <caption class="text-left text-xs uppercase tracking-[.12em] text-slate-500 pb-2">Every plan for this price</caption>
+                                    <thead><tr class="text-left text-slate-500 whitespace-nowrap"><th class="py-2 pr-3 pl-2 font-medium">Plan</th><th class="hidden sm:table-cell py-2 pr-3 font-medium">Interest</th><th class="py-2 pr-3 font-medium text-right">Weekly</th><th class="py-2 pr-2 font-medium text-right">Total</th></tr></thead>
+                                    <tbody id="ebPlans"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-xs text-slate-500">An estimate. We confirm your exact figures at the counter before you sign.</p>
+
+                    <div class="mt-6">
+                        <label for="ebName" class="{LABEL}">Your name <span class="font-normal text-slate-500">(optional)</span></label>
+                        <input type="text" id="ebName" autocomplete="name" class="{INPUT}">
+                    </div>
+
+                    <button type="submit" class="mt-8 w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 py-3.5 font-semibold text-white shadow-sm hover:brightness-95 transition">
+                        <svg class="w-5 h-5"><use href="#i-whatsapp"/></svg>
+                        Start my Easy Buy on WhatsApp
+                    </button>
+                    <p class="mt-3 text-sm text-slate-500">We reply to confirm the device is in stock and book your visit.</p>
+                </form>
+            </div>
+
+            <aside class="lg:col-span-2 space-y-6">
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+                    <h2 class="text-lg font-bold text-slate-900">How Easy Buy works</h2>
+                    <ol class="mt-5 space-y-4 text-sm">
+                        <li class="flex gap-3">{EB_STEP.format(n=1)}<span class="text-slate-600"><span class="font-semibold text-slate-900">Pick the device and plan.</span> This page works out the figures and writes the WhatsApp message.</span></li>
+                        <li class="flex gap-3">{EB_STEP.format(n=2)}<span class="text-slate-600"><span class="font-semibold text-slate-900">Come to Choba Junction.</span> We check your NIN and BVN and take your details at the counter.</span></li>
+                        <li class="flex gap-3">{EB_STEP.format(n=3)}<span class="text-slate-600"><span class="font-semibold text-slate-900">Pay the deposit, take it home.</span> You sign the Easy Buy agreement and leave with the device the same day.</span></li>
+                        <li class="flex gap-3">{EB_STEP.format(n=4)}<span class="text-slate-600"><span class="font-semibold text-slate-900">Pay every week.</span> By transfer to Infonet's account or at the shop, on the same day each week.</span></li>
+                    </ol>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 text-sm">
+                    <h2 class="text-lg font-bold text-slate-900">What to bring</h2>
+                    <ul class="mt-4 space-y-2.5 text-slate-600">
+                        <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-emerald-500 shrink-0"><use href="#i-check"/></svg>Your NIN</li>
+                        <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-emerald-500 shrink-0"><use href="#i-check"/></svg>Your BVN</li>
+                        <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-emerald-500 shrink-0"><use href="#i-check"/></svg>Your bank transaction history, if we ask for it</li>
+                        <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-emerald-500 shrink-0"><use href="#i-check"/></svg>The deposit, and your old phone if you are swapping</li>
+                    </ul>
+                    <p class="mt-5 text-slate-500">Easy Buy is done at <a href="/choba" class="font-semibold text-slate-900 hover:text-brand-600">Choba Junction</a>, Shop 59, Everyday Supermarket Plaza. You must be 18 or older.</p>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ======================================================= the rules -->
+    <section class="py-12 lg:py-16 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <span class="text-sm font-semibold uppercase tracking-[.14em] text-brand-600">The rules</span>
+                <h2 class="mt-2 text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">Six things to know before you sign.</h2>
+            </div>
+            <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+{eb_rule('badge', 'At least 40% down', 'Pay 40%, 50%, 70% or more. A bigger deposit leaves a smaller balance, so you pay less interest. A swapped phone counts toward it.')}
+{eb_rule('clock', 'Weekly payments only', 'Pick 4, 8, 12, 16 or 20 weeks — one to five months. There are no monthly plans.')}
+{eb_rule('percent', '20% per 4 weeks, on the balance', 'Interest is charged on what is left after your deposit: 20% for 4 weeks, 40% for 8, up to 100% for 20.')}
+{eb_rule('lock', 'Miss a week and it locks', 'If a weekly payment is missed, the device is locked remotely. Pay what is overdue and we unlock it, usually within 24 hours.')}
+{eb_rule('shield', 'Ours until the last payment', 'Infonet owns the device until it is fully paid. You cannot sell, pawn or swap it, or have it repaired elsewhere, until then.')}
+{eb_rule('bolt', 'Finish early, pay less', 'Pay off before your plan ends and you only pay interest for the 4-week blocks you used.')}
+            </div>
+            <p class="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900"><span class="font-semibold">No refunds.</span> The deposit, weekly payments and any traded-in phone are not refunded, including if you cancel, stop paying or return the device.</p>
+        </div>
+    </section>
+
+    <!-- ================================================= worked example -->
+    <section class="py-12 lg:py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-8 items-start">
+            <div class="lg:col-span-2">
+                <span class="text-sm font-semibold uppercase tracking-[.14em] text-brand-600">Example</span>
+                <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">A ₦1,000,000 iPhone with 40% down.</h2>
+                <p class="mt-3 text-slate-600">You pay ₦400,000 today, leaving a ₦600,000 balance. Interest is worked out on that balance, then split into equal weekly payments.</p>
+            </div>
+            <div class="lg:col-span-3 overflow-x-auto rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-card">
+                <table class="w-full text-sm">
+                    <thead><tr class="text-left text-slate-500"><th class="pb-2 pr-4 font-medium">Plan</th><th class="pb-2 pr-4 font-medium">Interest</th><th class="pb-2 pr-4 font-medium text-right">Weekly</th><th class="pb-2 font-medium text-right">Total incl. deposit</th></tr></thead>
+                    <tbody class="text-slate-700">
+{EB_EXAMPLE_ROWS}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================== full terms -->
+    <section id="terms" class="py-12 lg:py-16 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-sm font-semibold uppercase tracking-[.14em] text-brand-600">Terms and conditions</span>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Easy Buy terms in full</h2>
+            <p class="mt-3 text-slate-600">These are the terms you sign at the counter. Infonet Computers Ltd is "Infonet" below.</p>
+            <div class="mt-8 space-y-3">
+{eb_term(1, 'About Easy Buy', chr(10).join([
+    eb_p('Easy Buy lets you take home an iPhone or iPad today with a deposit of at least 40% and pay the balance in weekly instalments over 4 to 20 weeks.'),
+    eb_ul(['<strong class="font-semibold text-slate-900">Devices:</strong> iPhone 11 up to iPhone 18 Pro Max, and iPads, from Infonet\'s current stock.',
+           '<strong class="font-semibold text-slate-900">Swaps:</strong> you may trade in a phone as part of an Easy Buy. Infonet sets its value after inspecting it.',
+           '<strong class="font-semibold text-slate-900">Approval:</strong> every Easy Buy is approved at Infonet\'s discretion, and Infonet may decline without giving a reason.',
+           '<strong class="font-semibold text-slate-900">Agreement:</strong> these terms and the acceptance form you sign make up the full agreement.']),
+]), open_=True)}
+{eb_term(2, 'Who can apply and what to bring', chr(10).join([
+    eb_p('You must be 18 or older and apply in person. We take your details and photo at the counter.'),
+    eb_ul(['Your NIN (National Identification Number)', 'Your BVN (Bank Verification Number)',
+           'Your bank transaction history — we may ask for a recent statement before approving',
+           'An active phone number you can be reached on throughout the plan']),
+]))}
+{eb_term(3, 'Deposit', chr(10).join([
+    eb_p('The minimum deposit is 40% of the Easy Buy price, paid before the device is handed over. You may pay more; a bigger deposit means less interest.'),
+    eb_ul(['The value of a traded-in phone counts toward the deposit.',
+           'The balance is the price minus the deposit, including any trade-in value.',
+           'The deposit is not refundable (see section 8).']),
+]))}
+{eb_term(4, 'Payment plans and interest', chr(10).join([
+    eb_p('All payments are weekly; there are no monthly plans. You pick 4, 8, 12, 16 or 20 weeks, and interest is 20% of the balance for every 4 weeks: 20%, 40%, 60%, 80% or 100%.'),
+    eb_p('Weekly payment = balance × (1 + 20% × weeks ÷ 4) ÷ weeks.'),
+    eb_ul(['Each payment is due on the same weekday as the handover, every week, until the last payment.',
+           'Pay by bank transfer to Infonet Computers Ltd\'s official account, or at the shop. Payments to a staff member\'s personal account are not recognised.',
+           'Infonet confirms every payment. Keep proof of each transfer.']),
+]))}
+{eb_term(5, 'Ownership of the device', chr(10).join([
+    eb_p('Infonet owns the device until the final payment is received. Ownership passes to you only then.'),
+    eb_p('Until then you must not sell, pawn, swap, give away or borrow against the device; remove, reset, sign out of or bypass the Infonet lock; or have it opened or repaired anywhere other than Infonet.'),
+    eb_p('Loss, theft or damage does not cancel the plan: weekly payments continue as scheduled.'),
+]))}
+{eb_term(6, 'Missed payments and the remote lock', chr(10).join([
+    eb_p('Every Easy Buy device has an Infonet lock set up at handover, and you agree to it when you sign.'),
+    eb_ul(['A weekly payment not received by the end of its due day is missed, and Infonet locks the device remotely.',
+           'Once every overdue payment is made, Infonet unlocks it, usually within 24 hours.',
+           'If the account is still overdue 14 days after the lock, you are in default. You must return the device, and Infonet may recover it.',
+           'Removing, bypassing or tampering with the lock also counts as default.']),
+]))}
+{eb_term(7, 'Paying off early', chr(10).join([
+    eb_p('Finishing early cuts the interest. Interest is recalculated at the rate of the shortest plan that covers the time since handover, counting part of a 4-week block as a full block.'),
+    eb_p('Example: on a ₦600,000 balance, a customer on the 20-week plan (₦60,000 a week) who has made 6 payments and settles in week 7 owes the 8-week total of ₦840,000, not ₦1,200,000. They pay ₦480,000 to finish and save ₦360,000.'),
+    eb_p('Ask us for a settlement figure, pay it in full, and we remove the lock and confirm ownership in writing.'),
+]))}
+{eb_term(8, 'Refunds, warranty and data protection', chr(10).join([
+    eb_p('There are no refunds on Easy Buy. The deposit, every weekly payment and the value of any traded-in phone are non-refundable, including when you cancel, default or return the device.'),
+    eb_ul(['<strong class="font-semibold text-slate-900">Warranty:</strong> the same as a cash purchase of the same device. It does not cover physical or liquid damage, or damage from tampering with the lock.',
+           f'<strong class="font-semibold text-slate-900">Your data:</strong> we use your NIN, BVN, photo and statements only to verify you, decide your application and manage your plan. We keep them securely and never sell them. See <a href="/privacy" {A}>Privacy at Infonet</a>.',
+           '<strong class="font-semibold text-slate-900">Contact:</strong> tell us within 7 days if your phone number or address changes.',
+           '<strong class="font-semibold text-slate-900">Changes:</strong> Infonet may update these terms for new plans. A plan already signed keeps the terms it was signed under.',
+           '<strong class="font-semibold text-slate-900">Law:</strong> these terms are governed by the laws of the Federal Republic of Nigeria.']),
+]))}
+            </div>
+        </div>
+    </section>
+"""
+
+(ROOT / 'easy-buy.html').write_text(public_page(
+    'Easy Buy: iPhone and iPad on Weekly Payments | Infonet Computers, Port Harcourt',
+    'Take an iPhone or iPad home with 40% down and pay weekly over 4 to 20 weeks. iPhone 11 to iPhone 18 Pro Max. '
+    'Bring your NIN and BVN to Infonet Computers, Choba Junction, Port Harcourt.',
+    '/easy-buy', 'phones', easybuy_body, cta='',
+    schema=(webpage('/easy-buy', 'Easy Buy — pay weekly', BUSINESS),
+            breadcrumbs([('Home', '/'), ('Easy Buy', None)])),
+    extra_scripts='    <script src="/phones.js" defer></script>\n    <script src="/forms.js" defer></script>\n'),
+    encoding='utf-8')
+print('✅ easy-buy.html written')

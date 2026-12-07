@@ -1,4 +1,4 @@
-// forms.js — the /repair and /swap forms, and the "today" row on the shop pages.
+// forms.js — the /repair, /swap and /easy-buy forms, and the "today" row on the shop pages.
 // Each form writes a WhatsApp message and opens it; nothing is sent to our server.
 (function () {
     'use strict';
@@ -138,6 +138,92 @@
             if (val('swName')) lines.push(`Name: ${val('swName')}`);
             lines.push('', 'What can you offer for mine?');
             openWhatsApp('swap-form', lines.join('\n'));
+        });
+    }
+
+    /* -------------------------------------------------------------- easy buy */
+    // Interest is 20% of the BALANCE (price minus deposit) for every 4 weeks; payments are
+    // weekly. Same sums as the Easy Buy terms — change both together.
+    const eb = $('easyBuyForm');
+    if (eb) {
+        const PLANS = [4, 8, 12, 16, 20];
+        const naira = (n) => '₦' + Math.round(n).toLocaleString('en-NG');
+        const priceOf = () => Number(($('ebPrice').value || '').replace(/[^\d]/g, '')) || 0;
+        const plan = (price, pct, weeks) => {
+            const deposit = Math.round(price * pct / 100);
+            const balance = price - deposit;
+            const interest = balance * 0.2 * (weeks / 4);
+            const owed = balance + interest;
+            return { deposit, balance, interest, weekly: owed / weeks, total: deposit + owed };
+        };
+
+        const fill = () => {
+            const list = $('ebModels');
+            const recs = window.InfonetPhones?.records;
+            if (!list || !recs || list.options.length) return;
+            list.innerHTML = recs.filter((r) => /^(iPhone|iPad)/.test(r.name))
+                .map((r) => `<option value="${r.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">`).join('');
+        };
+        if (window.InfonetPhones) fill(); else window.addEventListener('load', fill);
+
+        // Deep link, e.g. from a product card: /easy-buy?device=iPhone%2016%20Pro%20Max&price=1450000
+        const q = new URLSearchParams(location.search);
+        if (q.get('device')) $('ebModel').value = q.get('device');
+        if (q.get('price')) $('ebPrice').value = Number(q.get('price').replace(/[^\d]/g, '')).toLocaleString('en-NG');
+
+        const render = () => {
+            const price = priceOf();
+            const pct = Number(checked(eb, 'ebdep')[0] || 40);
+            const weeks = Number(checked(eb, 'ebweeks')[0] || 8);
+            $('ebEmpty').hidden = price > 0;
+            $('ebFigures').hidden = !(price > 0);
+            if (!price) return;
+            const r = plan(price, pct, weeks);
+            $('ebDeposit').textContent = naira(r.deposit);
+            $('ebWeekly').innerHTML = `${naira(r.weekly)}<span class="block text-xs font-medium text-slate-500">for ${weeks} weeks</span>`;
+            $('ebInterest').innerHTML = `${naira(r.interest)}<span class="block text-xs font-medium text-slate-500">${weeks / 4 * 20}% of the balance</span>`;
+            $('ebTotal').textContent = naira(r.total);
+            $('ebPlans').innerHTML = PLANS.map((w) => {
+                const p = plan(price, pct, w);
+                const on = w === weeks;
+                return `<tr class="border-t border-slate-200 whitespace-nowrap ${on ? 'bg-brand-50 font-semibold text-brand-700' : 'text-slate-700'}">`
+                    + `<td class="py-2 pr-3 pl-2">${w} weeks</td><td class="hidden sm:table-cell py-2 pr-3 tabular">${w / 4 * 20}%</td>`
+                    + `<td class="py-2 pr-3 tabular text-right">${naira(p.weekly)}</td><td class="py-2 pr-2 tabular text-right">${naira(p.total)}</td></tr>`;
+            }).join('');
+        };
+
+        eb.addEventListener('input', (e) => {
+            if (e.target.id === 'ebPrice') {
+                // keep the thousands separators as they type
+                const n = priceOf();
+                e.target.value = n ? n.toLocaleString('en-NG') : '';
+                $('ebPriceError').classList.add('hidden');
+            }
+            render();
+        });
+        eb.addEventListener('change', render);
+        render();
+
+        eb.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const price = priceOf();
+            if (!price) { $('ebPriceError').classList.remove('hidden'); $('ebPrice').focus(); return; }
+            const pct = Number(checked(eb, 'ebdep')[0] || 40);
+            const weeks = Number(checked(eb, 'ebweeks')[0] || 8);
+            const r = plan(price, pct, weeks);
+            const lines = [
+                'Hello Infonet, I would like to start an Easy Buy.',
+                '',
+                `Device: ${val('ebModel') || 'Not decided yet'}`,
+                `Price: ${naira(price)}`,
+                `Deposit: ${pct}% (${naira(r.deposit)})`,
+                `Plan: ${weeks} weeks at ${naira(r.weekly)} a week`,
+                `Total: ${naira(r.total)}`,
+                'Shop: Choba Junction (Shop 59, Everyday Supermarket Plaza)',
+            ];
+            if (val('ebName')) lines.push(`Name: ${val('ebName')}`);
+            lines.push('', 'Is it in stock, and when can I come in?');
+            openWhatsApp('easy-buy-form', lines.join('\n'));
         });
     }
 
