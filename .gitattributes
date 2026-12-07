@@ -1,0 +1,3 @@
+# Keep LF in the working tree on Windows too: build.js and api/_lib/render.mjs match
+# blocks in index.html with \n, and a CRLF checkout makes the build fail.
+* text=auto eol=lf
