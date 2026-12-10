@@ -22,7 +22,8 @@ export default {
           900: '#152f6f',
           950: '#0d1c45',
         },
-        whatsapp: '#25d366',
+        // deep: for white text (5.0:1). The bright green is for icons only (2.0:1 with white).
+        whatsapp: { DEFAULT: '#25d366', deep: '#15803d' },
       },
       boxShadow: {
         card: '0 1px 2px rgba(16,24,40,.04), 0 4px 16px -4px rgba(16,24,40,.08)',
