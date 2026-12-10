@@ -509,3 +509,7 @@
     body:has(#doc) #doc details > summary { display: none; }
     body:has(#doc) #doc section { break-inside: avoid-page; }
 }
+
+/* Sideways card rows (#phones): scroll by swipe, trackpad or the arrow buttons, no bar. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
