@@ -173,14 +173,14 @@ export function productPage(p, chrome) {
     const first = opts[0];
     const firstName = first.label ? `${p.name} (${first.label} ${label})` : p.name;
 
-    const slides = p.photos.map((ph, i) => `                        <li class="snap-start shrink-0 w-full h-full" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">
+    const slides = p.photos.map((ph, i) => `                        <div class="snap-start shrink-0 w-full h-full" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">
                             <img src="${esc(photoSrc(ph, 640))}"
                                  srcset="${esc(photoSrc(ph, 640))} 640w, ${esc(photoSrc(ph, 1080))} 1080w"
                                  sizes="(min-width: 1024px) 600px, 100vw"
                                  alt="${esc(ph.alt || p.name)}" width="1080" height="1350" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"
                                  class="w-full h-full object-cover" draggable="false">
-                        </li>`).join('\n');
-    const dots = p.photos.map((_, i) => `                        <button type="button" data-carousel-dot="${i}" aria-label="Photo ${i + 1}" class="relative h-2 rounded-full bg-white/50 transition-all w-2 before:absolute before:-inset-3 before:content-[''] aria-[current=true]:w-5 aria-[current=true]:bg-white"></button>`).join('\n');
+                        </div>`).join('\n');
+    const dots = p.photos.map((_, i) => `                        <button type="button" data-carousel-dot="${i}" aria-label="Photo ${i + 1}" class="group grid h-6 min-w-6 place-items-center"><span class="block h-2 w-2 rounded-full bg-white/50 transition-all group-aria-[current=true]:w-5 group-aria-[current=true]:bg-white"></span></button>`).join('\n');
     const thumbs = p.photos.map((ph, i) => `                    <button type="button" data-carousel-dot="${i}" aria-label="Show photo ${i + 1}" class="shrink-0 w-16 h-20 rounded-lg overflow-hidden border-2 border-transparent aria-[current=true]:border-brand-600 transition">
                         <img src="${esc(photoSrc(ph, 640))}" alt="" width="64" height="80" loading="lazy" decoding="async" class="w-full h-full object-cover">
                     </button>`).join('\n');
@@ -239,10 +239,10 @@ ${opts.map((o, i) => `                            <label class="cursor-pointer">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 lg:gap-12">
             <div class="min-w-0" data-carousel aria-roledescription="carousel" aria-label="${esc(p.name)} photos">
                 <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
-                    <ul data-carousel-track tabindex="0"
+                    <div data-carousel-track tabindex="0"
                         class="flex aspect-[4/5] overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500">
 ${slides}
-                    </ul>
+                    </div>
                     <button type="button" data-carousel-prev aria-label="Previous photo"
                             class="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-11 h-11 rounded-full bg-white/90 text-slate-900 shadow-card hover:bg-white transition disabled:opacity-0">
                         <svg class="w-5 h-5 rotate-180"><use href="#i-arrow-right"/></svg>
@@ -251,7 +251,7 @@ ${slides}
                             class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-11 h-11 rounded-full bg-white/90 text-slate-900 shadow-card hover:bg-white transition disabled:opacity-0">
                         <svg class="w-5 h-5"><use href="#i-arrow-right"/></svg>
                     </button>
-                    <div class="absolute inset-x-0 bottom-3 flex justify-center gap-1.5 sm:hidden">
+                    <div class="absolute inset-x-0 bottom-1 flex justify-center sm:hidden">
 ${dots}
                     </div>
                     <span data-carousel-count class="absolute right-3 top-3 rounded-full bg-slate-900/70 px-2.5 py-1 text-xs font-semibold text-white tabular">1 / ${n}</span>
@@ -342,7 +342,10 @@ ${head({ title, desc: metaDesc, path: pagePath(p), image: p.photos[0] ? `${SITE}
 ${chrome.sprite}
 ${chrome.announce}
 ${nav(p.section)}
+    <main id="main">
+
 ${body}
+    </main>
 ${chrome.footer}
 ${FLOATING}
     <script src="/script.js${v(chrome.js)}" defer></script>
