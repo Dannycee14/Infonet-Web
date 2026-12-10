@@ -523,6 +523,40 @@ document.querySelectorAll('[data-variants]').forEach((box) => {
     vids.forEach((v) => io.observe(v));
 })();
 
+/* ------------------------------------------------------------ card carousels */
+// [data-carousel] holds a [data-carousel-track] (a scroll-snapping row) and prev/next buttons
+// inside [data-carousel-controls], which stays hidden until this runs. Each press moves one card;
+// the buttons dim at either end. Reduced motion jumps instead of gliding.
+(() => {
+    document.querySelectorAll('[data-carousel]').forEach((root) => {
+        const track = root.querySelector('[data-carousel-track]');
+        const controls = root.querySelector('[data-carousel-controls]');
+        const prev = root.querySelector('[data-carousel-prev]');
+        const next = root.querySelector('[data-carousel-next]');
+        if (!track || !controls || !prev || !next) return;
+        const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        const step = () => {
+            const card = track.firstElementChild;
+            const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+            return card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+        };
+        let raf = 0;
+        const update = () => {
+            raf = 0;
+            const max = track.scrollWidth - track.clientWidth;
+            controls.hidden = max <= 4;
+            prev.disabled = track.scrollLeft <= 4;
+            next.disabled = track.scrollLeft >= max - 4;
+        };
+        const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+        prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior }));
+        next.addEventListener('click', () => track.scrollBy({ left: step(), behavior }));
+        track.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue);
+        update();
+    });
+})();
+
 /* ---------------------------------------------------- full-screen video player */
 // [data-video-open] buttons (data-src, data-poster, data-title) open #videoPlayer: a black
 // overlay with the browser's own video controls and a Back button. It asks for real full

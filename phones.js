@@ -2,7 +2,7 @@
    Infonet — phone, tablet and games-console catalogue
    --------------------------------------------------------------------------
    ONE source for two surfaces:
-     · the homepage showcase   (index.html  → #phoneShowcase, phones and tablets only)
+     · the homepage cards      (index.html  → #phones "From ₦…" prices)
      · the Phones, Tablets and Consoles categories (products.html → merged into `products`)
 
    Hand-written, like the laptop records in products.html. Not generated, and
@@ -947,7 +947,27 @@
     // priceOf / cartId / cartName / imgFor are also used by /pairs.js (cart suggestions).
     window.InfonetPhones = { records, lines: LINES, card, showcase, priceOf, cartId, cartName, imgFor };
 
-    const mount = () => showcase(document.getElementById('phoneShowcase'));
+    // ------------------------------------------------------------ homepage cards
+    // Each [data-phone-from] on the #phones cards names its models ("iPhone 18 Pro|iPhone 18 Pro Max")
+    // or a whole line ("line:redmi"). The lowest price across every condition and option of those
+    // models becomes "From ₦…". No priced option → the HTML's own text stays.
+    function fromPrices(root) {
+        root.querySelectorAll('[data-phone-from]').forEach((el) => {
+            const want = el.dataset.phoneFrom;
+            const pick = want.startsWith('line:')
+                ? records.filter((r) => r.line === want.slice(5))
+                : records.filter((r) => want.split('|').includes(r.short));
+            const all = pick.flatMap((r) => Object.values(r.prices || {}).flatMap((row) => Object.values(row)))
+                .map(Number).filter((v) => Number.isFinite(v) && v > 0);
+            if (all.length) el.textContent = `From ${naira(Math.min(...all))}`;
+        });
+    }
+
+    const mount = () => {
+        showcase(document.getElementById('phoneShowcase'));
+        const cards = document.getElementById('phones');
+        if (cards) fromPrices(cards);
+    };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
     else mount();
 })();
