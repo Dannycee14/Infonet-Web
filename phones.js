@@ -65,6 +65,11 @@
      A price then goes under the edition/colour alone, or under '' if there is none:
        { prices: { New: { '': 150000 } } }
 
+   Condition notes (warranty terms…)
+     A line (or a model) can attach a line of text to a condition. It shows under
+     the price while that condition is picked:
+       { condNotes: { 'UK-used': '2-week warranty · keep the stickers on until it ends' } }
+
    Conditions
      Models from 2022 and earlier default to UK-used only — sealed stock of
      those has dried up. Override per model, or per line, with `conditions`.
@@ -77,6 +82,8 @@
     const SHOP = 'At our Choba Junction shop';
     const USED_ONLY_BEFORE = 2023;   // year < this → UK-used only
 
+    const UK_WARRANTY = '2-week warranty · keep the stickers on until it ends';
+
     const WIFI = ['Wi-Fi'];
     const CELL = ['Wi-Fi', 'Wi-Fi + Cellular'];
     const IMG = '/assets/img/consoles';
@@ -87,7 +94,12 @@
             // Prices 2026-12-06: supplier list + ₦80,000. 'New' = sealed (non-active).
             // The supplier's unlabelled 17/18-series units read as eSIM only (its 17 Pro line says E/S);
             // its unlabelled 16 Pro Max units read as SIM + eSIM (it lists an "ESIM ONLY" one separately).
+            // UK-used prices 2026-12-10: supplier list + ₦15,000 (XR → 15 Pro), + ₦25,000 (16 series),
+            // + ₦35,000 (17 series). The supplier's "CBS" units were left out (Daniel: "ignore the cbs").
+            // Its "open box" 17 Pro / Pro Max are their own condition, priced for any SIM and colour.
             key: 'iphone', brand: 'Apple', sub: 'iPhone', prefix: '', tab: 'iPhone',
+            // The supplier's terms for its UK-used units, passed on to the customer (Daniel, 2026-12-10).
+            condNotes: { 'UK-used': UK_WARRANTY, 'Open box': UK_WARRANTY },
             gens: [
                 // Brand new only (Daniel, 2026-12-03) — no UK-used iPhone 18 Pro, Pro Max or Duo.
                 { title: 'iPhone 18 Pro & Duo', year: 2026, models: [
@@ -103,24 +115,26 @@
                 ] },
                 { title: 'iPhone 17 series', year: 2025, models: [
                     ['iPhone 17', '256/512', '6.3', null, { conditions: ['New', 'New · active', 'UK-used'], rows: [{ label: 'SIM', values: ['eSIM only', 'SIM + eSIM'] }],
-                        prices: { New: { '256GB eSIM only': 1380000 }, 'New · active': { '256GB eSIM only': 1290000, '256GB SIM + eSIM': 1270000 } } }],
+                        prices: { New: { '256GB eSIM only': 1380000 }, 'New · active': { '256GB eSIM only': 1290000, '256GB SIM + eSIM': 1270000 }, 'UK-used': { '256GB eSIM only': 975000 } } }],
                     ['iPhone Air', '256/512/1T', '6.5', 'Ultra-thin · eSIM only', { conditions: ['New', 'New · active', 'UK-used'],
-                        prices: { New: { '256GB': 1330000, '512GB': 1430000 }, 'New · active': { '256GB': 1230000, '512GB': 1330000 } } }],
-                    ['iPhone 17 Pro', '256/512/1T', '6.3', null, { conditions: ['New', 'New · active', 'UK-used'], rows: [{ label: 'SIM', values: ['eSIM only', 'SIM + eSIM'] }, { label: 'Colour', values: ['Deep Blue', 'Silver', 'Cosmic Orange'] }],
+                        prices: { New: { '256GB': 1330000, '512GB': 1430000 }, 'New · active': { '256GB': 1230000, '512GB': 1330000 }, 'UK-used': { '256GB': 1085000 } } }],
+                    ['iPhone 17 Pro', '256/512/1T', '6.3', null, { conditions: ['New', 'New · active', 'Open box', 'UK-used'], rows: [{ label: 'SIM', values: ['eSIM only', 'SIM + eSIM'] }, { label: 'Colour', values: ['Deep Blue', 'Silver', 'Cosmic Orange'] }],
                         prices: {
                             New: { '256GB eSIM only': 1840000, '512GB eSIM only Deep Blue': 2080000, '512GB eSIM only Silver': 2140000 },
-                            'New · active': { '256GB eSIM only': 1750000, '256GB SIM + eSIM': 1710000, '512GB eSIM only': 1840000 } } }],
-                    ['iPhone 17 Pro Max', '256/512/1T/2T', '6.9', null, { conditions: ['New', 'New · active', 'UK-used'], rows: [{ label: 'SIM', values: ['eSIM only', 'SIM + eSIM'] }, { label: 'Colour', values: ['Deep Blue', 'Silver', 'Cosmic Orange'] }],
+                            'New · active': { '256GB eSIM only': 1750000, '256GB SIM + eSIM': 1710000, '512GB eSIM only': 1840000 },
+                            'Open box': { '256GB': 1485000 } } }],
+                    ['iPhone 17 Pro Max', '256/512/1T/2T', '6.9', null, { conditions: ['New', 'New · active', 'Open box', 'UK-used'], rows: [{ label: 'SIM', values: ['eSIM only', 'SIM + eSIM'] }, { label: 'Colour', values: ['Deep Blue', 'Silver', 'Cosmic Orange'] }],
                         prices: {
                             New: { '256GB eSIM only Deep Blue': 1930000, '256GB eSIM only Silver': 1980000, '512GB eSIM only': 2430000, '1TB eSIM only Cosmic Orange': 2580000 },
-                            'New · active': { '256GB eSIM only': 1900000, '256GB SIM + eSIM': 1880000, '512GB eSIM only': 2050000, '512GB SIM + eSIM': 2030000 } } }],
+                            'New · active': { '256GB eSIM only': 1900000, '256GB SIM + eSIM': 1880000, '512GB eSIM only': 2050000, '512GB SIM + eSIM': 2030000 },
+                            'Open box': { '256GB': 1585000 } } }],
                     ['iPhone 17e', '256/512', '6.1', null, { year: 2026 }],
                 ] },
                 { title: 'iPhone 16 series', year: 2024, models: [
                     ['iPhone 16', '128/256/512', '6.1', null, { conditions: ['New', 'New · active', 'UK-used'],
-                        prices: { New: { '128GB': 1120000, '512GB': 1230000 }, 'New · active': { '128GB': 1060000 } } }],
+                        prices: { New: { '128GB': 1120000, '512GB': 1230000 }, 'New · active': { '128GB': 1060000 }, 'UK-used': { '128GB': 825000, '256GB': 885000 } } }],
                     ['iPhone 16 Plus', '128/256/512', '6.7', null, { conditions: ['New', 'New · active', 'UK-used'],
-                        prices: { New: { '128GB': 1220000, '256GB': 1340000 }, 'New · active': { '256GB': 1220000 } } }],
+                        prices: { New: { '128GB': 1220000, '256GB': 1340000 }, 'New · active': { '256GB': 1220000 }, 'UK-used': { '128GB': 925000, '256GB': 1025000 } } }],
                     ['iPhone 16 Pro', '128/256/512/1T', '6.3', null, { conditions: ['New', 'New · active', 'UK-used'],
                         prices: { New: { '128GB': 1370000, '256GB': 1450000 }, 'New · active': { '128GB': 1290000, '256GB': 1380000 } } }],
                     ['iPhone 16 Pro Max', '256/512/1T', '6.9', null, { conditions: ['New', 'New · active', 'UK-used'], rows: [{ label: 'SIM', values: ['SIM + eSIM', 'eSIM only'] }],
@@ -130,33 +144,37 @@
                     ['iPhone 16e', '128/256/512', '6.1', null, { year: 2025 }],
                 ] },
                 { title: 'iPhone 15 series', year: 2023, models: [
-                    ['iPhone 15', '128/256/512', '6.1', 'USB-C', { prices: { New: { '128GB': 770000, '256GB': 800000 } } }],
+                    ['iPhone 15', '128/256/512', '6.1', 'USB-C', { prices: { New: { '128GB': 770000, '256GB': 800000 }, 'UK-used': { '128GB': 610000, '256GB': 695000 } } }],
                     ['iPhone 15 Plus', '128/256/512', '6.7', 'USB-C'],
-                    ['iPhone 15 Pro', '128/256/512/1T', '6.1', 'USB-C', { prices: { New: { '128GB': 960000, '256GB': 1020000 } } }],
+                    ['iPhone 15 Pro', '128/256/512/1T', '6.1', 'USB-C', { prices: { New: { '128GB': 960000, '256GB': 1020000 }, 'UK-used': { '128GB': 815000, '256GB': 875000 } } }],
                     ['iPhone 15 Pro Max', '256/512/1T', '6.7', 'USB-C', { prices: { New: { '256GB': 1140000, '512GB': 1210000, '1TB': 1250000 } } }],
                 ] },
                 { title: 'iPhone 14 series', year: 2022, models: [
-                    ['iPhone 14', '128/256/512', '6.1'],
+                    ['iPhone 14', '128/256/512', '6.1', null, { prices: { 'UK-used': { '128GB': 455000, '256GB': 525000 } } }],
                     ['iPhone 14 Plus', '128/256/512', '6.7'],
-                    ['iPhone 14 Pro', '128/256/512/1T', '6.1'],
-                    ['iPhone 14 Pro Max', '128/256/512/1T', '6.7'],
+                    ['iPhone 14 Pro', '128/256/512/1T', '6.1', null, { prices: { 'UK-used': { '128GB': 670000, '256GB': 715000 } } }],
+                    ['iPhone 14 Pro Max', '128/256/512/1T', '6.7', null, { prices: { 'UK-used': { '128GB': 765000, '256GB': 805000 } } }],
                 ] },
                 { title: 'iPhone 13 series', year: 2021, models: [
                     ['iPhone 13 mini', '128/256/512', '5.4'],
-                    ['iPhone 13', '128/256/512', '6.1'],
-                    ['iPhone 13 Pro', '128/256/512/1T', '6.1'],
-                    ['iPhone 13 Pro Max', '128/256/512/1T', '6.7'],
+                    ['iPhone 13', '128/256/512', '6.1', null, { prices: { 'UK-used': { '128GB': 385000, '256GB': 415000 } } }],
+                    ['iPhone 13 Pro', '128/256/512/1T', '6.1', null, { prices: { 'UK-used': { '128GB': 515000, '256GB': 545000 } } }],
+                    ['iPhone 13 Pro Max', '128/256/512/1T', '6.7', null, { prices: { 'UK-used': { '128GB': 575000 } } }],
                 ] },
                 { title: 'iPhone 12 series', year: 2020, models: [
                     ['iPhone 12 mini', '64/128/256', '5.4'],
-                    ['iPhone 12', '64/128/256', '6.1'],
-                    ['iPhone 12 Pro', '128/256/512', '6.1'],
-                    ['iPhone 12 Pro Max', '128/256/512', '6.7'],
+                    ['iPhone 12', '64/128/256', '6.1', null, { prices: { 'UK-used': { '64GB': 275000, '128GB': 315000, '256GB': 345000 } } }],
+                    ['iPhone 12 Pro', '128/256/512', '6.1', null, { prices: { 'UK-used': { '128GB': 375000, '256GB': 400000 } } }],
+                    ['iPhone 12 Pro Max', '128/256/512', '6.7', null, { prices: { 'UK-used': { '128GB': 465000, '256GB': 505000 } } }],
                 ] },
                 { title: 'iPhone 11 series', year: 2019, models: [
-                    ['iPhone 11', '64/128/256', '6.1'],
-                    ['iPhone 11 Pro', '64/256/512', '5.8'],
-                    ['iPhone 11 Pro Max', '64/256/512', '6.5'],
+                    ['iPhone 11', '64/128/256', '6.1', null, { prices: { 'UK-used': { '64GB': 250000, '128GB': 285000, '256GB': 305000 } } }],
+                    ['iPhone 11 Pro', '64/256/512', '5.8', null, { prices: { 'UK-used': { '64GB': 305000, '256GB': 345000 } } }],
+                    ['iPhone 11 Pro Max', '64/256/512', '6.5', null, { prices: { 'UK-used': { '64GB': 315000, '256GB': 365000 } } }],
+                ] },
+                // Added 2026-12-10 with the UK-used price list (Daniel: "add the XR").
+                { title: 'iPhone XR', year: 2018, models: [
+                    ['iPhone XR', '64/128/256', '6.1', null, { prices: { 'UK-used': { '64GB': 210000, '128GB': 245000 } } }],
                 ] },
             ],
         },
@@ -582,6 +600,7 @@
                     connLabel: line.connLabel || 'Connectivity',
                     rows: o.rows || [],
                     prices: o.prices || null,
+                    condNotes: o.condNotes || line.condNotes || null,
                     img: o.img || '',
                     imgs: o.imgs || null,
                     cover: !!o.cover,
@@ -749,6 +768,9 @@
                                     <span data-phone-price class="block text-lg font-bold text-slate-900 tabular">${price ? naira(price) : 'Price on request'}</span>
                                     <span data-phone-price-note class="block text-xs text-slate-500"${price ? ' hidden' : ''}>Moves with the market — we quote today's rate.</span>
                                 </p>
+                                ${p.condNotes ? `<p data-phone-cond-note class="mt-2 flex items-center gap-1.5 text-xs font-medium text-slate-600"${p.condNotes[c0] ? '' : ' hidden'}>
+                                    <svg class="w-3.5 h-3.5 text-brand-600 shrink-0"><use href="#i-shield"/></svg> <span>${esc(p.condNotes[c0] || '')}</span>
+                                </p>` : ''}
                                 <p class="mt-2 flex items-center gap-1.5 text-xs font-medium text-slate-600">
                                     <svg class="w-3.5 h-3.5 text-brand-600 shrink-0"><use href="#i-pin"/></svg> ${esc(SHOP)}
                                 </p>
@@ -795,6 +817,12 @@
 
         art.querySelector('[data-phone-price]').textContent = price ? naira(price) : 'Price on request';
         art.querySelector('[data-phone-price-note]').hidden = !!price;
+        const cn = art.querySelector('[data-phone-cond-note]');
+        if (cn) {
+            const t = (p.condNotes || {})[condition] || '';
+            cn.hidden = !t;
+            cn.querySelector('span').textContent = t;
+        }
 
         const cart = art.querySelector('[data-add-to-cart]');
         cart.hidden = !price;
