@@ -557,6 +557,30 @@ document.querySelectorAll('[data-variants]').forEach((box) => {
     });
 })();
 
+/* -------------------------------------------------- "From ₦…" from the stock list */
+// [data-stock-from="<brand>"] (the #laptops cards) gets the lowest option price among that
+// brand's laptops in /data/stock.json — the same file /admin edits — skipping sold ones.
+// No match, no network: the HTML's own text stays.
+(() => {
+    const slots = document.querySelectorAll('[data-stock-from]');
+    if (!slots.length || !window.fetch) return;
+    fetch('/data/stock.json', { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+            const products = (data && data.products) || [];
+            const naira = (n) => '₦' + Math.round(n).toLocaleString('en-NG');
+            slots.forEach((el) => {
+                const brand = el.dataset.stockFrom.toLowerCase();
+                const prices = products
+                    .filter((p) => p.section === 'laptops' && p.status !== 'sold' && String(p.brand).toLowerCase() === brand)
+                    .flatMap((p) => (p.options || []).map((o) => Number(o.price)))
+                    .filter((v) => Number.isFinite(v) && v > 0);
+                if (prices.length) el.textContent = `From ${naira(Math.min(...prices))}`;
+            });
+        })
+        .catch(() => {});
+})();
+
 /* ---------------------------------------------------- full-screen video player */
 // [data-video-open] buttons (data-src, data-poster, data-title) open #videoPlayer: a black
 // overlay with the browser's own video controls and a Back button. It asks for real full
