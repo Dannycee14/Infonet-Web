@@ -676,7 +676,7 @@
       "name": "HP EliteBook 820 G2",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 12.5-inch all-metal business laptop with a 5th Gen Intel Core processor. Pick your RAM (up to 16GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -757,7 +757,7 @@
       "name": "HP EliteBook 820 G3",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 12.5-inch all-metal business laptop with a 6th Gen Intel Core processor. Pick your RAM (up to 16GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -838,7 +838,7 @@
       "name": "HP EliteBook 830 G5",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 13.3-inch all-metal business laptop with a 8th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -924,7 +924,7 @@
       "name": "HP EliteBook 830 G6",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 13.3-inch all-metal business laptop with a 8th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -1010,7 +1010,7 @@
       "name": "HP EliteBook 840 G2",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch all-metal business laptop with a 5th Gen Intel Core processor. Pick your RAM (up to 16GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -1091,7 +1091,7 @@
       "name": "HP EliteBook 840 G3",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch all-metal business laptop with a 6th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -1176,7 +1176,7 @@
       "name": "HP EliteBook 840 G4",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch all-metal business laptop with a 7th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -1261,7 +1261,7 @@
       "name": "HP EliteBook 840 G5",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch all-metal business laptop with a 8th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -1347,7 +1347,7 @@
       "name": "HP EliteBook 840 G8",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch all-metal business laptop with a 11th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -1433,7 +1433,7 @@
       "name": "HP EliteBook 840 G9",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch all-metal business laptop with a 12th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -1519,7 +1519,7 @@
       "name": "HP EliteBook 840 G10",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch all-metal business laptop with a 13th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -1605,7 +1605,7 @@
       "name": "HP EliteBook x360 1030 G2",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 13.3-inch touchscreen that folds flat into a tablet, on a 7th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -1688,7 +1688,7 @@
       "name": "HP EliteBook x360 1030 G3",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 13.3-inch touchscreen that folds flat into a tablet, on a 8th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -1771,7 +1771,7 @@
       "name": "HP EliteBook x360 1030 G4",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 13.3-inch touchscreen that folds flat into a tablet, on a 8th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -1854,7 +1854,7 @@
       "name": "HP EliteBook x360 1030 G7",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 13.3-inch touchscreen that folds flat into a tablet, on a 10th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -1941,7 +1941,7 @@
       "name": "HP EliteBook x360 1030 G8",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 13.3-inch touchscreen that folds flat into a tablet, on a 11th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -2028,7 +2028,7 @@
       "name": "HP EliteBook x360 1040 G5",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch touchscreen that folds flat into a tablet, on a 8th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -2111,7 +2111,7 @@
       "name": "HP EliteBook x360 1040 G6",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch touchscreen that folds flat into a tablet, on a 8th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -2198,7 +2198,7 @@
       "name": "HP EliteBook x360 1040 G7",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch touchscreen that folds flat into a tablet, on a 10th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -2285,7 +2285,7 @@
       "name": "HP EliteBook x360 1040 G8",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch touchscreen that folds flat into a tablet, on a 11th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -2372,7 +2372,7 @@
       "name": "HP Elite x360 1040 G9",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch touchscreen that folds flat into a tablet, on a 12th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -2455,7 +2455,7 @@
       "name": "HP Elite x360 1040 G10",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch touchscreen that folds flat into a tablet, on a 13th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
       "subcategory": "Notebook Laptops",
       "photos": [
@@ -2538,7 +2538,7 @@
       "name": "HP Elite x360 1040 G11",
       "brand": "HP",
       "condition": "Direct UK",
-      "status": "draft",
+      "status": "in_stock",
       "summary": "A 14-inch touchscreen that folds flat into a tablet, on an Intel Core Ultra processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
       "subcategory": "Notebook Laptops",
       "photos": [

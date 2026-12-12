@@ -166,6 +166,9 @@ const photoSrc = (ph, w) => `${ph.base}-${w}.${ph.ext || 'webp'}`;
 export const pagePath = (p) => `/${p.section}/${p.slug}`;
 // 'draft' products are kept in stock.json but get no page, no /products card and no sitemap entry.
 export const isLive = (p) => p.status !== 'draft';
+// An option with price 0 is shown as "Ask for today's price": no cart button, WhatsApp asks for it.
+export const ASK = "Ask for today's price";
+const priceText = (n) => (Number(n) > 0 ? naira(n) : ASK);
 
 /* SSD upgrades. stock.storage_upgrades holds ONE price table for every laptop: what each tier
    adds over a 128GB SSD, e.g. { "256GB": 15000, "512GB": 35000, "1TB": 80000 } (null = not
@@ -212,7 +215,7 @@ export function productPage(p, chrome, table) {
     const optHtml = first.label ? `                <fieldset class="mt-7">
                     <legend class="text-xs uppercase tracking-wide text-slate-500">${esc(label)}</legend>
                     <div class="mt-2 flex flex-wrap gap-2">
-${opts.map((o, i) => `                            <label class="cursor-pointer"><input type="radio" name="${esc(p.slug)}-opt" value="${esc(o.label)}" data-price="${naira(o.price)}" data-amount="${Number(o.price)}" class="peer sr-only"${i === 0 ? ' checked' : ''}${sold ? ' disabled' : ''}><span class="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-brand-400 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500">${esc(o.label)}</span></label>`).join('\n')}
+${opts.map((o, i) => `                            <label class="cursor-pointer"><input type="radio" name="${esc(p.slug)}-opt" value="${esc(o.label)}" data-price="${priceText(o.price)}" data-amount="${Number(o.price) || 0}" class="peer sr-only"${i === 0 ? ' checked' : ''}${sold ? ' disabled' : ''}><span class="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-brand-400 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500">${esc(o.label)}</span></label>`).join('\n')}
                     </div>
                 </fieldset>
 ` : '';
@@ -226,7 +229,10 @@ ${ssd.map((o, i) => `                            <label class="cursor-pointer"><
     const highlights = p.highlights.map((h) => `                        <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-0.5 text-emerald-500 shrink-0"><use href="#i-check"/></svg>${esc(h)}</li>`).join('\n');
     const specRows = p.specs.map(([k, v]) => `                        <tr class="border-t border-slate-200 first:border-0"><th scope="row" class="py-3 pr-6 text-left font-medium text-slate-500 align-top w-40">${esc(k)}</th><td class="py-3 text-slate-900">${esc(v)}</td></tr>`).join('\n');
 
-    const waText = `Hello Infonet, I'm interested in the ${p.name} (${p.condition})${first.label ? `, ${first.label} ${label}` : ''}${firstSsd ? `, ${firstSsd.label} SSD` : ''} (${naira(first.price)}). Is it in stock?`;
+    const firstChoice = [first.label && `${first.label} ${label}`, firstSsd && `${firstSsd.label} SSD`].filter(Boolean).join(', ');
+    const waText = first.price > 0
+        ? `Hello Infonet, I'm interested in the ${p.name} (${p.condition})${firstChoice ? `, ${firstChoice}` : ''} (${naira(first.price)}). Is it in stock?`
+        : `Hello Infonet, what's today's price for the ${p.name} (${p.condition})${firstChoice ? `, ${firstChoice}` : ''}?`;
     const wa = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
     const waSimilar = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hello Infonet, I saw the ${p.name} on your site is sold. Do you have something similar?`)}`;
     // cart line: "Direct UK · 8GB RAM · Intel Core i5…" — script.js swaps the option part on change
@@ -244,9 +250,9 @@ ${ssd.map((o, i) => `                            <label class="cursor-pointer"><
                                 data-id="${esc(p.slug)}${first.label ? `-${esc(first.label.toLowerCase())}` : ''}"
                                 data-name="${esc(firstName)}"
                                 data-desc="${esc(firstDesc)}"
-                                data-price="${naira(first.price)}"
+                                data-price="${priceText(first.price)}"
                                 data-img="${esc(p.photos[0] ? photoSrc(p.photos[0], 640) : '')}"
-                                class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3.5 font-semibold text-white shadow-sm hover:bg-brand-700 transition">
+                                class="${first.price > 0 ? '' : 'hidden '}inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3.5 font-semibold text-white shadow-sm hover:bg-brand-700 transition">
                             <svg class="w-5 h-5"><use href="#i-cart"/></svg> Add to cart
                         </button>
                         <a data-variant-wa href="${esc(wa)}" target="_blank" rel="noopener"
@@ -308,7 +314,7 @@ ${highlights}
 ${optHtml}${ssdHtml}
                 <div class="mt-6">
                     <span class="block text-xs uppercase tracking-wide text-slate-500">Price</span>
-                    <span data-variant-price class="block text-4xl font-bold text-slate-900 tabular${sold ? ' line-through decoration-slate-400 text-slate-400' : ''}" aria-live="polite">${naira(first.price)}</span>
+                    <span data-variant-price class="block ${first.price > 0 ? 'text-4xl' : 'text-2xl'} font-bold text-slate-900 tabular${sold ? ' line-through decoration-slate-400 text-slate-400' : ''}" aria-live="polite">${priceText(first.price)}</span>
 ${buy}
                 </div>
 
@@ -345,7 +351,7 @@ ${specRows}
         name: p.name, brand: { '@type': 'Brand', name: p.brand || p.name.split(' ')[0] },
         description: p.summary, url,
         image: p.photos.map((ph) => `${SITE}${photoSrc(ph, 1080)}`),
-        offers: opts.flatMap((o) => (ssd.length ? ssd : [{ label: '', add: 0 }]).map((d) => ({
+        offers: opts.filter((o) => o.price > 0).flatMap((o) => (ssd.length ? ssd : [{ label: '', add: 0 }]).map((d) => ({
             '@type': 'Offer', name: [p.name, o.label && `${o.label} ${label}`, d.label && `${d.label} SSD`].filter(Boolean).join(', '),
             price: String(o.price + d.add), priceCurrency: 'NGN', availability: avail,
             itemCondition: used ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
@@ -360,8 +366,9 @@ ${specRows}
         ],
     }];
 
-    const lo = Math.min(...opts.map((o) => o.price));
-    const title = `${p.name} (${p.condition}) — ${opts.length > 1 || ssd.length ? 'from ' : ''}${naira(lo)} | Infonet Computers, Port Harcourt`;
+    const priced = opts.filter((o) => o.price > 0);
+    const lo = priced.length ? Math.min(...priced.map((o) => o.price)) : 0;
+    const title = `${p.name} (${p.condition}) — ${lo ? `${priced.length > 1 || ssd.length || priced.length < opts.length ? 'from ' : ''}${naira(lo)}` : ASK.toLowerCase()} | Infonet Computers, Port Harcourt`;
     const metaDesc = `${p.name}, ${p.condition}: ${p.highlights.join(', ')}. ${p.in_box} included, ${p.warranty} warranty. Test it at ${p.shops}, Port Harcourt.`;
     const v = (x) => (x ? `?v=${x}` : '');
 
@@ -401,8 +408,19 @@ export function productsRecords(stock) {
         const opts = p.options.length ? p.options : [{ label: '', price: 0 }];
         const ssd = storageOptions(p, stock.storage_upgrades);
         const ssdNote = ssd.length ? `${ssd[0].label} SSD (up to ${ssd[ssd.length - 1].label})` : '';
-        for (const o of opts) {
-            const label = p.option_label || 'Option';
+        const label = p.option_label || 'Option';
+        if (!opts.some((o) => o.price > 0)) {           // nothing priced yet: one card for the model, WhatsApp asks the price
+            const sizes = opts.map((o) => o.label).filter(Boolean);
+            rows.push({
+                name: p.name,
+                desc: `${p.condition}. ${[sizes.length && `${sizes.join(' / ')} ${label}`, ...p.highlights].filter(Boolean).join(', ')}`,
+                price: ASK,
+                img: p.photos[0] ? photoSrc(p.photos[0], 640) : '',
+                photo: true, url: pagePath(p), category: cap(p.section), subcategory: p.subcategory || cap(p.section),
+            });
+            continue;
+        }
+        for (const o of opts.filter((x) => x.price > 0)) {
             rows.push({
                 name: o.label ? `${p.name} (${o.label} ${label})` : p.name,
                 desc: `${p.condition}. ${[o.label && `${o.label} ${label}`, ssdNote, ...(ssd.length ? p.highlights.filter((h) => !/^\d+\s?(GB|TB) SSD$/i.test(h)) : p.highlights)].filter(Boolean).join(', ')}`,
@@ -465,7 +483,7 @@ export function cleanProduct(raw) {
         // a draft may hold options whose price isn't set yet (0); a live product keeps only priced ones
         options: (Array.isArray(raw.options) ? raw.options : []).slice(0, 6).map((o) => ({
             label: str(o.label, 30), price: Math.round(Number(String(o.price).replace(/[^\d.]/g, ''))) || 0,
-        })).filter((o) => o.price > 0 || (raw.status === 'draft' && o.label)),
+        })).filter((o) => o.price > 0 || o.label),      // a labelled option with no price shows "Ask for today's price"
         base_storage: STORAGE_TIERS.includes(raw.base_storage) ? raw.base_storage : '',
         ssd_upgrades: !!raw.ssd_upgrades && STORAGE_TIERS.includes(raw.base_storage),
         highlights: (Array.isArray(raw.highlights) ? raw.highlights : []).map((h) => str(h, 80)).filter(Boolean).slice(0, 12),
@@ -479,7 +497,7 @@ export function cleanProduct(raw) {
     if (!p.name) problems.push('a name');
     if (!p.slug) problems.push('a name we can make a web address from');
     if (p.status !== 'draft') {
-        if (!p.options.length) problems.push('at least one price');
+        if (!p.options.length) problems.push('at least one option or price');
         if (!p.photos.length) problems.push('at least one photo');
     }
     return { product: p, problems };

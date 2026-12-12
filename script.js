@@ -495,12 +495,18 @@ document.querySelectorAll('[data-variants]').forEach((box) => {
         if (!opt) return;
         const ssdPick = box.querySelector('input[type="radio"][data-add]:checked');
         const add = ssdPick ? Number(ssdPick.dataset.add) || 0 : 0;
-        const amount = Number(opt.dataset.amount || String(opt.dataset.price).replace(/[^\d]/g, '')) + add;
-        const price = naira(amount);
+        const base0 = Number(opt.dataset.amount || String(opt.dataset.price).replace(/[^\d]/g, '')) || 0;
+        const ask = !base0;                        // no price on this option yet: "Ask for today's price"
+        const price = ask ? "Ask for today's price" : naira(base0 + add);
         const ssd = ssdPick ? ssdPick.value : '';
         const choice = [opt.value && `${opt.value} ${lab}`, ssd && `${ssd} SSD`].filter(Boolean).join(', ');
-        if (priceEl) priceEl.textContent = price;
-        if (btn) {
+        if (priceEl) {
+            priceEl.textContent = price;
+            priceEl.classList.toggle('text-4xl', !ask);
+            priceEl.classList.toggle('text-2xl', ask);
+        }
+        if (btn) btn.classList.toggle('hidden', ask);
+        if (btn && !ask) {
             btn.dataset.price = price;
             btn.dataset.name = choice ? `${base} (${choice})` : base;
             // the base SSD keeps the plain id, so it matches the same machine added from /products
@@ -514,7 +520,9 @@ document.querySelectorAll('[data-variants]').forEach((box) => {
         }
         if (wa) {
             const cond = box.dataset.condition ? ` (${box.dataset.condition})` : '';
-            const text = `Hello Infonet, I'm interested in the ${base}${cond}${choice ? `, ${choice}` : ''} (${price}). Is it in stock?`;
+            const text = ask
+                ? `Hello Infonet, what's today's price for the ${base}${cond}${choice ? `, ${choice}` : ''}?`
+                : `Hello Infonet, I'm interested in the ${base}${cond}${choice ? `, ${choice}` : ''} (${price}). Is it in stock?`;
             wa.href = `https://wa.me/2349056467027?text=${encodeURIComponent(text)}`;
         }
     });
