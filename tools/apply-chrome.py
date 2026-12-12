@@ -2188,9 +2188,11 @@ print('✅ phones/iphone-duo.html written')
 # own page"). Laid out after Apple's buy page: the product left, the colour picker and the
 # WhatsApp ask right. Six colour shots cut from Daniel's screenshots of apple.com, in
 # assets/img/accessories. Facts from Apple's AirPods Max 2 page and comparison chart (Dec 2026);
-# the wording is ours. No price yet — "Price on request", same as the catalogue card in phones.js.
+# the wording is ours. ₦800,000 brand new (Daniel, 2026-12-12) — APM_PRICE here and `prices` on the
+# AirPods Max 2 entry in phones.js must change together.
 
 APM_IMG = '/assets/img/accessories/airpods-max-2-'
+APM_PRICE = 800000
 APM_COLOURS = [
     # slug, name, swatch top, swatch bottom
     ('purple', 'Purple', '#ddd7ea', '#b2a8c9'),
@@ -2213,8 +2215,8 @@ APM_FACTS = [
     ('In the box', 'AirPods Max 2, Smart Case, USB-C charge cable, documentation'),
 ]
 APM_WA = ('https://wa.me/2349056467027?text=' +
-          'Hello%20Infonet%2C%20I%27m%20interested%20in%20the%20AirPods%20Max%202%20in%20{c}.%20'
-          'What%27s%20today%27s%20price%2C%20and%20is%20it%20in%20stock%3F')
+          'Hello%20Infonet%2C%20I%27d%20like%20the%20AirPods%20Max%202%20in%20{c}%20at%20%E2%82%A6'
+          + f'{APM_PRICE:,}'.replace(',', '%2C') + '.%20Is%20it%20in%20stock%20at%20Choba%3F')
 
 
 def apm_swatches() -> str:
@@ -2257,7 +2259,7 @@ apm_body = f"""    <main id="main">
                 </div>
                 <div class="lg:col-span-5">
                     <p class="text-sm font-semibold uppercase tracking-[.14em] text-brand-600">New · brand new and sealed</p>
-                    <h1 class="mt-2 text-[2.25rem] sm:text-5xl font-bold tracking-tight text-slate-900">AirPods Max 2</h1>
+                    <h1 class="mt-2 text-[2.25rem] sm:text-5xl font-bold tracking-tight text-slate-900">AirPods Max 2 <sub class="ml-0.5 text-base sm:text-xl font-semibold tracking-normal text-slate-400">2026</sub></h1>
                     <p class="mt-3 text-base sm:text-lg text-slate-600">Apple's over-ear headphones, with stronger noise cancellation and up to 20 hours on a charge. At our Choba Junction shop.</p>
 
                     <div class="mt-8">
@@ -2268,11 +2270,17 @@ apm_body = f"""    <main id="main">
                     </div>
 
                     <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
-                        <p class="text-lg font-bold text-slate-900">Price on request</p>
-                        <p class="text-xs text-slate-500">Moves with the market — we quote today's rate. Ask which colours are in stock.</p>
+                        <p class="text-2xl font-bold text-slate-900 tabular">₦{APM_PRICE:,}</p>
+                        <p class="text-xs text-slate-500">Brand new and sealed · <span data-colour-name>Purple</span> · ask which colours are in stock today.</p>
+                        <button type="button" data-add-to-cart data-colour-cart
+                                data-id="airpods-max-2-new-purple" data-name="AirPods Max 2 (New, Purple)" data-desc="2026 · Over-ear · Smart Case in the box"
+                                data-price="{APM_PRICE}" data-img="{APM_IMG}purple.webp"
+                                class="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white hover:bg-brand-700">
+                            <svg class="w-4 h-4"><use href="#i-cart"/></svg> Add to cart
+                        </button>
                         <a href="{APM_WA.format(c='Purple')}" target="_blank" rel="noopener" data-colour-wa
-                           class="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white hover:bg-brand-700">
-                            <svg class="w-4 h-4"><use href="#i-whatsapp"/></svg> Get today’s price
+                           class="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 hover:border-brand-600 hover:text-brand-700">
+                            <svg class="w-4 h-4 text-whatsapp"><use href="#i-whatsapp"/></svg> Reserve on WhatsApp
                         </a>
                     </div>
                     <a href="/swap?have=Phone&amp;want=AirPods%20Max%202" class="mt-4 flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm hover:border-brand-300 transition">
@@ -2316,15 +2324,21 @@ apm_body = f"""    <main id="main">
 """
 
 APM_SCRIPT = """    <script>
-        // Colour buttons: script.js swaps the picture; this keeps the colour name and the WhatsApp
-        // message in step with the colour picked.
+        // Colour buttons: script.js swaps the picture; this keeps the colour name(s), the cart line
+        // (id, name, picture) and the WhatsApp message in step with the colour picked.
         document.addEventListener('DOMContentLoaded', () => {
-            const name = document.querySelector('[data-colour-name]');
+            const names = document.querySelectorAll('[data-colour-name]');
             const wa = document.querySelector('[data-colour-wa]');
+            const cart = document.querySelector('[data-colour-cart]');
             document.querySelectorAll('[data-swatches] [data-colour]').forEach((b) => b.addEventListener('click', () => {
                 const c = b.dataset.colour;
-                if (name) name.textContent = c;
-                if (wa) wa.href = wa.href.replace(/(AirPods%20Max%202%20in%20).*?(\\.%20)/, `$1${encodeURIComponent(c)}$2`);
+                names.forEach((n) => { n.textContent = c; });
+                if (wa) wa.href = wa.href.replace(/(AirPods%20Max%202%20in%20).*?(%20at%20)/, `$1${encodeURIComponent(c)}$2`);
+                if (cart) {
+                    cart.dataset.id = `airpods-max-2-new-${c.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-+$/, '')}`;
+                    cart.dataset.name = `AirPods Max 2 (New, ${c})`;
+                    cart.dataset.img = b.dataset.src;
+                }
             }));
         });
     </script>
@@ -2334,8 +2348,8 @@ APM_SCRIPT = """    <script>
 (ROOT / 'accessories' / 'airpods-max-2.html').write_text(public_page(
     'AirPods Max 2 — Brand new, Port Harcourt | Infonet Computers',
     'Buy Apple AirPods Max 2 at Infonet Computers, Choba Junction, Port Harcourt: brand new and sealed, in Purple, '
-    'Blue, Midnight, Starlight, Orange and Silver (RED). Stronger noise cancellation, up to 20 hours of battery. '
-    "Get today's price on WhatsApp.",
+    f'Blue, Midnight, Starlight, Orange and Silver (RED), ₦{APM_PRICE:,}. Stronger noise cancellation, up to 20 hours '
+    'of battery. Add to cart or reserve on WhatsApp.',
     '/accessories/airpods-max-2', 'products', apm_body, cta='',
     schema=(webpage('/accessories/airpods-max-2', 'AirPods Max 2', CHOBA),
             breadcrumbs([('Home', '/'), ('Accessories', '/products?category=accessories'), ('AirPods Max 2', None)])),
