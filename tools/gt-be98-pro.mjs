@@ -4,7 +4,8 @@
 // the chrome, carousel, price, cart button and Product schema, so it matches every stock page,
 // then adds the ROG showcase (hero + official video + stat rows) and the buying notes.
 // Not in data/stock.json on purpose: the admin's validator only knows laptops.
-// Edit price / status here, then `npm run build`.
+// Edit price / status here, then `npm run build`. The price also appears in two hand-written
+// places: the card line in products.html and the homepage Laptops-row card in index.html.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { chromeFrom, productPage } from '../api/_lib/render.mjs';
 
