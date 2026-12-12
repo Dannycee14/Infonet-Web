@@ -130,6 +130,9 @@
         .badge { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .02em; }
         .badge.in { background: rgba(52, 211, 153, .14); color: var(--good); }
         .badge.sold { background: rgba(160, 170, 200, .16); color: var(--muted); }
+        .badge.draft { background: rgba(251, 191, 36, .16); color: #f5b83d; }
+        .ssdrow { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 8px; align-items: end; }
+        @media (max-width: 560px) { .ssdrow { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 640px) { .item { grid-template-columns: 56px 1fr; } .item .acts { grid-column: 1 / -1; justify-content: flex-start; } .tabs button { padding: 0 11px; } .brand span:last-child { display: none; } }
 
         /* ------------------------------------------------------------ editor */

@@ -164,14 +164,39 @@ ${schema.map(jsonld).join('\n')}
 /* ------------------------------------------------------------ product page */
 const photoSrc = (ph, w) => `${ph.base}-${w}.${ph.ext || 'webp'}`;
 export const pagePath = (p) => `/${p.section}/${p.slug}`;
+// 'draft' products are kept in stock.json but get no page, no /products card and no sitemap entry.
+export const isLive = (p) => p.status !== 'draft';
 
-export function productPage(p, chrome) {
+/* SSD upgrades. stock.storage_upgrades holds ONE price table for every laptop: what each tier
+   adds over a 128GB SSD, e.g. { "256GB": 15000, "512GB": 35000, "1TB": 80000 } (null = not
+   priced yet). A product opts in with ssd_upgrades: true and says what it ships with in
+   base_storage; its picker offers base_storage and every priced tier above it, each tier
+   costing (table[tier] − table[base]). Unpriced tiers are left out, so nothing shows until
+   Daniel sets the prices. */
+export const STORAGE_TIERS = ['128GB', '256GB', '512GB', '1TB'];
+export function storageOptions(p, table) {
+    const i = STORAGE_TIERS.indexOf(p.base_storage);
+    if (!p.ssd_upgrades || i < 0) return [];
+    const t = { '128GB': 0, ...(table || {}) };
+    const at = (k) => (t[k] === null || t[k] === undefined || t[k] === '' ? null : Number(t[k]));
+    const base = at(STORAGE_TIERS[i]);
+    if (base === null || !Number.isFinite(base)) return [];
+    const out = STORAGE_TIERS.slice(i).map((label) => ({ label, add: at(label) === null ? null : at(label) - base }))
+        .filter((o) => o.add !== null && Number.isFinite(o.add) && o.add >= 0);
+    return out.length > 1 ? out : [];
+}
+
+export function productPage(p, chrome, table) {
     const n = p.photos.length;
     const sold = p.status === 'sold';
     const label = p.option_label || 'Option';
     const opts = p.options.length ? p.options : [{ label: '', price: 0 }];
     const first = opts[0];
-    const firstName = first.label ? `${p.name} (${first.label} ${label})` : p.name;
+    const ssd = storageOptions(p, table);
+    const firstSsd = ssd[0];
+    const firstName = first.label ? `${p.name} (${first.label} ${label}${firstSsd ? `, ${firstSsd.label} SSD` : ''})` : p.name;
+    // with an SSD picker, a fixed "256GB SSD" highlight would contradict the pick in the cart line
+    const descHl = ssd.length ? p.highlights.filter((h) => !/^\d+\s?(GB|TB) SSD$/i.test(h)) : p.highlights;
 
     const slides = p.photos.map((ph, i) => `                        <div class="snap-start shrink-0 w-full h-full" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">
                             <img src="${esc(photoSrc(ph, 640))}"
@@ -187,18 +212,25 @@ export function productPage(p, chrome) {
     const optHtml = first.label ? `                <fieldset class="mt-7">
                     <legend class="text-xs uppercase tracking-wide text-slate-500">${esc(label)}</legend>
                     <div class="mt-2 flex flex-wrap gap-2">
-${opts.map((o, i) => `                            <label class="cursor-pointer"><input type="radio" name="${esc(p.slug)}-opt" value="${esc(o.label)}" data-price="${naira(o.price)}" class="peer sr-only"${i === 0 ? ' checked' : ''}${sold ? ' disabled' : ''}><span class="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-brand-400 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500">${esc(o.label)}</span></label>`).join('\n')}
+${opts.map((o, i) => `                            <label class="cursor-pointer"><input type="radio" name="${esc(p.slug)}-opt" value="${esc(o.label)}" data-price="${naira(o.price)}" data-amount="${Number(o.price)}" class="peer sr-only"${i === 0 ? ' checked' : ''}${sold ? ' disabled' : ''}><span class="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-brand-400 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500">${esc(o.label)}</span></label>`).join('\n')}
+                    </div>
+                </fieldset>
+` : '';
+    const ssdHtml = ssd.length ? `                <fieldset class="mt-5">
+                    <legend class="text-xs uppercase tracking-wide text-slate-500">Storage (SSD)</legend>
+                    <div class="mt-2 flex flex-wrap gap-2">
+${ssd.map((o, i) => `                            <label class="cursor-pointer"><input type="radio" name="${esc(p.slug)}-ssd" value="${esc(o.label)}" data-add="${o.add}" class="peer sr-only"${i === 0 ? ' checked' : ''}${sold ? ' disabled' : ''}><span class="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-brand-400 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500">${esc(o.label)}</span></label>`).join('\n')}
                     </div>
                 </fieldset>
 ` : '';
     const highlights = p.highlights.map((h) => `                        <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-0.5 text-emerald-500 shrink-0"><use href="#i-check"/></svg>${esc(h)}</li>`).join('\n');
     const specRows = p.specs.map(([k, v]) => `                        <tr class="border-t border-slate-200 first:border-0"><th scope="row" class="py-3 pr-6 text-left font-medium text-slate-500 align-top w-40">${esc(k)}</th><td class="py-3 text-slate-900">${esc(v)}</td></tr>`).join('\n');
 
-    const waText = `Hello Infonet, I'm interested in the ${p.name} (${p.condition})${first.label ? `, ${first.label} ${label}` : ''} (${naira(first.price)}). Is it in stock?`;
+    const waText = `Hello Infonet, I'm interested in the ${p.name} (${p.condition})${first.label ? `, ${first.label} ${label}` : ''}${firstSsd ? `, ${firstSsd.label} SSD` : ''} (${naira(first.price)}). Is it in stock?`;
     const wa = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
     const waSimilar = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hello Infonet, I saw the ${p.name} on your site is sold. Do you have something similar?`)}`;
     // cart line: "Direct UK · 8GB RAM · Intel Core i5…" — script.js swaps the option part on change
-    const firstDesc = [p.condition, first.label && `${first.label} ${label}`, ...p.highlights].filter(Boolean).join(' · ');
+    const firstDesc = [p.condition, first.label && `${first.label} ${label}`, firstSsd && `${firstSsd.label} SSD`, ...descHl].filter(Boolean).join(' · ');
     const warrantyShort = String(p.warranty || '').replace(/ days$/, '-day');
 
     const buy = sold ? `                    <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
@@ -261,7 +293,7 @@ ${thumbs}
                 </div>
             </div>
 
-            <div class="min-w-0" data-variants data-condition="${esc(p.condition)}" data-option-label="${esc(label)}">
+            <div class="min-w-0" data-variants data-condition="${esc(p.condition)}" data-option-label="${esc(label)}" data-base-name="${esc(p.name)}" data-base-id="${esc(p.slug)}" data-highlights="${esc(descHl.join(' · '))}">
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">${esc(p.condition)}</span>
                     ${sold ? '<span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">Sold</span>' : '<span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">In stock</span>'}
@@ -273,7 +305,7 @@ ${thumbs}
 ${highlights}
                 </ul>
 
-${optHtml}
+${optHtml}${ssdHtml}
                 <div class="mt-6">
                     <span class="block text-xs uppercase tracking-wide text-slate-500">Price</span>
                     <span data-variant-price class="block text-4xl font-bold text-slate-900 tabular${sold ? ' line-through decoration-slate-400 text-slate-400' : ''}" aria-live="polite">${naira(first.price)}</span>
@@ -313,12 +345,12 @@ ${specRows}
         name: p.name, brand: { '@type': 'Brand', name: p.brand || p.name.split(' ')[0] },
         description: p.summary, url,
         image: p.photos.map((ph) => `${SITE}${photoSrc(ph, 1080)}`),
-        offers: opts.map((o) => ({
-            '@type': 'Offer', name: o.label ? `${p.name}, ${o.label} ${label}` : p.name,
-            price: String(o.price), priceCurrency: 'NGN', availability: avail,
+        offers: opts.flatMap((o) => (ssd.length ? ssd : [{ label: '', add: 0 }]).map((d) => ({
+            '@type': 'Offer', name: [p.name, o.label && `${o.label} ${label}`, d.label && `${d.label} SSD`].filter(Boolean).join(', '),
+            price: String(o.price + d.add), priceCurrency: 'NGN', availability: avail,
             itemCondition: used ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
             url, seller: { '@id': BUSINESS },
-        })),
+        }))),
     }, {
         '@context': 'https://schema.org', '@type': 'BreadcrumbList',
         itemListElement: [
@@ -329,7 +361,7 @@ ${specRows}
     }];
 
     const lo = Math.min(...opts.map((o) => o.price));
-    const title = `${p.name} (${p.condition}) — ${opts.length > 1 ? 'from ' : ''}${naira(lo)} | Infonet Computers, Port Harcourt`;
+    const title = `${p.name} (${p.condition}) — ${opts.length > 1 || ssd.length ? 'from ' : ''}${naira(lo)} | Infonet Computers, Port Harcourt`;
     const metaDesc = `${p.name}, ${p.condition}: ${p.highlights.join(', ')}. ${p.in_box} included, ${p.warranty} warranty. Test it at ${p.shops}, Port Harcourt.`;
     const v = (x) => (x ? `?v=${x}` : '');
 
@@ -365,13 +397,15 @@ const END = '// <stock:end>';
 export function productsRecords(stock) {
     const rows = [];
     for (const p of stock.products) {
-        if (p.status === 'sold') continue;              // the page stays up; the card goes
+        if (p.status !== 'in_stock') continue;          // sold: the page stays up, the card goes; draft: neither
         const opts = p.options.length ? p.options : [{ label: '', price: 0 }];
+        const ssd = storageOptions(p, stock.storage_upgrades);
+        const ssdNote = ssd.length ? `${ssd[0].label} SSD (up to ${ssd[ssd.length - 1].label})` : '';
         for (const o of opts) {
             const label = p.option_label || 'Option';
             rows.push({
                 name: o.label ? `${p.name} (${o.label} ${label})` : p.name,
-                desc: `${p.condition}. ${[o.label && `${o.label} ${label}`, ...p.highlights].filter(Boolean).join(', ')}`,
+                desc: `${p.condition}. ${[o.label && `${o.label} ${label}`, ssdNote, ...(ssd.length ? p.highlights.filter((h) => !/^\d+\s?(GB|TB) SSD$/i.test(h)) : p.highlights)].filter(Boolean).join(', ')}`,
                 price: naira(o.price),
                 img: p.photos[0] ? photoSrc(p.photos[0], 640) : '',
                 photo: true,
@@ -396,7 +430,7 @@ export function patchProducts(html, stock) {
 
 export function patchSitemap(xml, stock, today) {
     const re = /[ \t]*<!-- stock:start -->[\s\S]*?<!-- stock:end -->\n?/;
-    const entries = stock.products.map((p) => `  <url>
+    const entries = stock.products.filter(isLive).map((p) => `  <url>
     <loc>${SITE}${pagePath(p)}</loc>
     <lastmod>${esc(p.updated || today)}</lastmod>
     <changefreq>weekly</changefreq>
@@ -421,16 +455,19 @@ export function cleanProduct(raw) {
         name: str(raw.name, 90),
         brand: str(raw.brand, 40),
         condition: str(raw.condition, 40) || 'Direct UK',
-        status: raw.status === 'sold' ? 'sold' : 'in_stock',
+        status: ['sold', 'draft'].includes(raw.status) ? raw.status : 'in_stock',
         summary: str(raw.summary, 300),
         subcategory: str(raw.subcategory, 40) || 'Notebook Laptops',
         photos: (Array.isArray(raw.photos) ? raw.photos : []).slice(0, 12).map((ph) => ({
             base: str(ph.base, 120), ext: ph.ext === 'jpg' ? 'jpg' : 'webp', alt: str(ph.alt, 160),
         })).filter((ph) => /^\/assets\/img\/[a-z0-9-]+$/.test(ph.base)),
         option_label: str(raw.option_label, 20) || 'RAM',
+        // a draft may hold options whose price isn't set yet (0); a live product keeps only priced ones
         options: (Array.isArray(raw.options) ? raw.options : []).slice(0, 6).map((o) => ({
             label: str(o.label, 30), price: Math.round(Number(String(o.price).replace(/[^\d.]/g, ''))) || 0,
-        })).filter((o) => o.price > 0),
+        })).filter((o) => o.price > 0 || (raw.status === 'draft' && o.label)),
+        base_storage: STORAGE_TIERS.includes(raw.base_storage) ? raw.base_storage : '',
+        ssd_upgrades: !!raw.ssd_upgrades && STORAGE_TIERS.includes(raw.base_storage),
         highlights: (Array.isArray(raw.highlights) ? raw.highlights : []).map((h) => str(h, 80)).filter(Boolean).slice(0, 12),
         specs: (Array.isArray(raw.specs) ? raw.specs : []).map((r) => [str(r[0], 40), str(r[1], 200)]).filter((r) => r[0] && r[1]).slice(0, 30),
         in_box: str(raw.in_box, 120),
@@ -441,7 +478,27 @@ export function cleanProduct(raw) {
     const problems = [];
     if (!p.name) problems.push('a name');
     if (!p.slug) problems.push('a name we can make a web address from');
-    if (!p.options.length) problems.push('at least one price');
-    if (!p.photos.length) problems.push('at least one photo');
+    if (p.status !== 'draft') {
+        if (!p.options.length) problems.push('at least one price');
+        if (!p.photos.length) problems.push('at least one photo');
+    }
     return { product: p, problems };
+}
+
+/* SSD price table from the admin: what 256GB, 512GB and 1TB add over 128GB. Blank = not priced. */
+export function cleanStorageTable(raw) {
+    const out = {};
+    for (const k of STORAGE_TIERS.slice(1)) {
+        const v = raw?.[k];
+        const n = v === null || v === undefined || String(v).trim() === '' ? null : Math.round(Number(String(v).replace(/[^\d.]/g, '')));
+        out[k] = Number.isFinite(n) ? n : null;
+    }
+    // each tier must cost at least as much as the one below it, or the picker would go negative
+    let prev = 0;
+    for (const k of STORAGE_TIERS.slice(1)) {
+        if (out[k] === null) continue;
+        if (out[k] < prev) return { table: out, problem: `${k} can't cost less than the tier below it` };
+        prev = out[k];
+    }
+    return { table: out, problem: null };
 }

@@ -201,7 +201,9 @@
       "in_box": "Original charger",
       "warranty": "30 days",
       "shops": "Garrison or Choba Junction",
-      "updated": "2026-11-10"
+      "updated": "2026-11-10",
+      "base_storage": "256GB",
+      "ssd_upgrades": true
     },
     {
       "slug": "hp-elitebook-840-g6",
@@ -334,7 +336,9 @@
       "in_box": "Original charger",
       "warranty": "30 days",
       "shops": "Garrison or Choba Junction",
-      "updated": "2026-11-05"
+      "updated": "2026-11-05",
+      "base_storage": "256GB",
+      "ssd_upgrades": true
     },
     {
       "slug": "asus-rog-strix-g16-g615jpr",
@@ -665,6 +669,1956 @@
       "warranty": "1 year",
       "shops": "Garrison or Choba Junction",
       "updated": "2026-12-03"
+    },
+    {
+      "slug": "hp-elitebook-820-g2",
+      "section": "laptops",
+      "name": "HP EliteBook 820 G2",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 12.5-inch all-metal business laptop with a 5th Gen Intel Core processor. Pick your RAM (up to 16GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-820-g2-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook 820 G2 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 5th Gen",
+        "12.5-inch",
+        "Takes up to 16GB RAM"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook 820 G2"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 5th Gen"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB DDR3L, two slots (max 16GB)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "12.5-inch"
+        ],
+        [
+          "Operating system",
+          "Windows 10"
+        ],
+        [
+          "Released",
+          "2015"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-820-g3",
+      "section": "laptops",
+      "name": "HP EliteBook 820 G3",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 12.5-inch all-metal business laptop with a 6th Gen Intel Core processor. Pick your RAM (up to 16GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-820-g3-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook 820 G3 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 6th Gen",
+        "12.5-inch",
+        "Takes up to 16GB RAM"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook 820 G3"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 6th Gen"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB DDR4, two slots (max 16GB)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "12.5-inch"
+        ],
+        [
+          "Operating system",
+          "Windows 10"
+        ],
+        [
+          "Released",
+          "2016"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-830-g5",
+      "section": "laptops",
+      "name": "HP EliteBook 830 G5",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 13.3-inch all-metal business laptop with a 8th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-830-g5-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook 830 G5 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 8th Gen",
+        "13.3-inch",
+        "Takes up to 32GB RAM",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook 830 G5"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 8th Gen"
+        ],
+        [
+          "Memory",
+          "8GB, 16GB or 32GB DDR4, two slots (max 32GB)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "13.3-inch"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2018"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-830-g6",
+      "section": "laptops",
+      "name": "HP EliteBook 830 G6",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 13.3-inch all-metal business laptop with a 8th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-830-g6-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook 830 G6 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 8th Gen",
+        "13.3-inch",
+        "Takes up to 32GB RAM",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook 830 G6"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 8th Gen"
+        ],
+        [
+          "Memory",
+          "8GB, 16GB or 32GB DDR4, two slots (max 32GB)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "13.3-inch"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2019"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-840-g2",
+      "section": "laptops",
+      "name": "HP EliteBook 840 G2",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch all-metal business laptop with a 5th Gen Intel Core processor. Pick your RAM (up to 16GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-840-g2-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook 840 G2 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 5th Gen",
+        "14-inch",
+        "Takes up to 16GB RAM"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook 840 G2"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 5th Gen"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB DDR3L, two slots (max 16GB)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch"
+        ],
+        [
+          "Operating system",
+          "Windows 10"
+        ],
+        [
+          "Released",
+          "2015"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-840-g3",
+      "section": "laptops",
+      "name": "HP EliteBook 840 G3",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch all-metal business laptop with a 6th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-840-g3-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook 840 G3 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 6th Gen",
+        "14-inch",
+        "Takes up to 32GB RAM"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook 840 G3"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 6th Gen"
+        ],
+        [
+          "Memory",
+          "8GB, 16GB or 32GB DDR4, two slots (max 32GB)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch"
+        ],
+        [
+          "Operating system",
+          "Windows 10"
+        ],
+        [
+          "Released",
+          "2016"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-840-g4",
+      "section": "laptops",
+      "name": "HP EliteBook 840 G4",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch all-metal business laptop with a 7th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-840-g4-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook 840 G4 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 7th Gen",
+        "14-inch",
+        "Takes up to 32GB RAM"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook 840 G4"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 7th Gen"
+        ],
+        [
+          "Memory",
+          "8GB, 16GB or 32GB DDR4, two slots (max 32GB)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch"
+        ],
+        [
+          "Operating system",
+          "Windows 10"
+        ],
+        [
+          "Released",
+          "2017"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-840-g5",
+      "section": "laptops",
+      "name": "HP EliteBook 840 G5",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch all-metal business laptop with a 8th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-840-g5-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook 840 G5 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 8th Gen",
+        "14-inch",
+        "Takes up to 32GB RAM",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook 840 G5"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 8th Gen"
+        ],
+        [
+          "Memory",
+          "8GB, 16GB or 32GB DDR4, two slots (max 32GB)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2018"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-840-g8",
+      "section": "laptops",
+      "name": "HP EliteBook 840 G8",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch all-metal business laptop with a 11th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-840-g8-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook 840 G8 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 11th Gen",
+        "14-inch",
+        "Takes up to 32GB RAM",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook 840 G8"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 11th Gen"
+        ],
+        [
+          "Memory",
+          "8GB, 16GB or 32GB DDR4, two slots (max 32GB)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2021"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-840-g9",
+      "section": "laptops",
+      "name": "HP EliteBook 840 G9",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch all-metal business laptop with a 12th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-840-g9-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook 840 G9 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 12th Gen",
+        "14-inch 16:10",
+        "Takes up to 32GB RAM",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook 840 G9"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 12th Gen"
+        ],
+        [
+          "Memory",
+          "8GB, 16GB or 32GB DDR5, two slots (max 32GB)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch 16:10"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2022"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-840-g10",
+      "section": "laptops",
+      "name": "HP EliteBook 840 G10",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch all-metal business laptop with a 13th Gen Intel Core processor. Pick your RAM (up to 32GB) and SSD (up to 1TB); we fit the upgrade before you collect it.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-840-g10-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook 840 G10 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 13th Gen",
+        "14-inch 16:10",
+        "Takes up to 32GB RAM",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook 840 G10"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 13th Gen"
+        ],
+        [
+          "Memory",
+          "8GB, 16GB or 32GB DDR5, two slots (max 32GB)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch 16:10"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2023"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-x360-1030-g2",
+      "section": "laptops",
+      "name": "HP EliteBook x360 1030 G2",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 13.3-inch touchscreen that folds flat into a tablet, on a 7th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-x360-1030-g2-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook x360 1030 G2 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 7th Gen",
+        "13.3-inch touchscreen",
+        "360° hinge: laptop, tent or tablet",
+        "Backlit keyboard",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook x360 1030 G2"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 7th Gen"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB LPDDR3, soldered to the board (can't be upgraded later)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "13.3-inch touchscreen"
+        ],
+        [
+          "Operating system",
+          "Windows 10"
+        ],
+        [
+          "Released",
+          "2017"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-x360-1030-g3",
+      "section": "laptops",
+      "name": "HP EliteBook x360 1030 G3",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 13.3-inch touchscreen that folds flat into a tablet, on a 8th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-x360-1030-g3-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook x360 1030 G3 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 8th Gen",
+        "13.3-inch touchscreen",
+        "360° hinge: laptop, tent or tablet",
+        "Backlit keyboard",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook x360 1030 G3"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 8th Gen"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB LPDDR3, soldered to the board (can't be upgraded later)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "13.3-inch touchscreen"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2018"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-x360-1030-g4",
+      "section": "laptops",
+      "name": "HP EliteBook x360 1030 G4",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 13.3-inch touchscreen that folds flat into a tablet, on a 8th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-x360-1030-g4-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook x360 1030 G4 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 8th Gen",
+        "13.3-inch touchscreen",
+        "360° hinge: laptop, tent or tablet",
+        "Backlit keyboard",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook x360 1030 G4"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 8th Gen"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB LPDDR3, soldered to the board (can't be upgraded later)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "13.3-inch touchscreen"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2019"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-x360-1030-g7",
+      "section": "laptops",
+      "name": "HP EliteBook x360 1030 G7",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 13.3-inch touchscreen that folds flat into a tablet, on a 10th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-x360-1030-g7-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook x360 1030 G7 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 10th Gen",
+        "13.3-inch touchscreen",
+        "360° hinge: laptop, tent or tablet",
+        "Backlit keyboard",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook x360 1030 G7"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 10th Gen"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB or 32GB LPDDR4, soldered to the board (can't be upgraded later)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "13.3-inch touchscreen"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2020"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-x360-1030-g8",
+      "section": "laptops",
+      "name": "HP EliteBook x360 1030 G8",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 13.3-inch touchscreen that folds flat into a tablet, on a 11th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-x360-1030-g8-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook x360 1030 G8 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 11th Gen",
+        "13.3-inch touchscreen",
+        "360° hinge: laptop, tent or tablet",
+        "Backlit keyboard",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook x360 1030 G8"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 11th Gen"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB or 32GB LPDDR4, soldered to the board (can't be upgraded later)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "13.3-inch touchscreen"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2021"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-x360-1040-g5",
+      "section": "laptops",
+      "name": "HP EliteBook x360 1040 G5",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch touchscreen that folds flat into a tablet, on a 8th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-x360-1040-g5-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook x360 1040 G5 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 8th Gen",
+        "14-inch touchscreen",
+        "360° hinge: laptop, tent or tablet",
+        "Backlit keyboard",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook x360 1040 G5"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 8th Gen"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB LPDDR3, soldered to the board (can't be upgraded later)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch touchscreen"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2018"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-x360-1040-g6",
+      "section": "laptops",
+      "name": "HP EliteBook x360 1040 G6",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch touchscreen that folds flat into a tablet, on a 8th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-x360-1040-g6-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook x360 1040 G6 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 8th Gen",
+        "14-inch touchscreen",
+        "360° hinge: laptop, tent or tablet",
+        "Backlit keyboard",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook x360 1040 G6"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 8th Gen"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB or 32GB LPDDR3, soldered to the board (can't be upgraded later)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch touchscreen"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2019"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-x360-1040-g7",
+      "section": "laptops",
+      "name": "HP EliteBook x360 1040 G7",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch touchscreen that folds flat into a tablet, on a 10th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-x360-1040-g7-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook x360 1040 G7 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 10th Gen",
+        "14-inch touchscreen",
+        "360° hinge: laptop, tent or tablet",
+        "Backlit keyboard",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook x360 1040 G7"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 10th Gen"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB or 32GB LPDDR4, soldered to the board (can't be upgraded later)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch touchscreen"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2020"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elitebook-x360-1040-g8",
+      "section": "laptops",
+      "name": "HP EliteBook x360 1040 G8",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch touchscreen that folds flat into a tablet, on a 11th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elitebook-x360-1040-g8-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP EliteBook x360 1040 G8 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 0
+        },
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 11th Gen",
+        "14-inch touchscreen",
+        "360° hinge: laptop, tent or tablet",
+        "Backlit keyboard",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP EliteBook x360 1040 G8"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 11th Gen"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB or 32GB LPDDR4, soldered to the board (can't be upgraded later)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch touchscreen"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2021"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elite-x360-1040-g9",
+      "section": "laptops",
+      "name": "HP Elite x360 1040 G9",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch touchscreen that folds flat into a tablet, on a 12th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elite-x360-1040-g9-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP Elite x360 1040 G9 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 12th Gen",
+        "14-inch 16:10 touchscreen",
+        "360° hinge: laptop, tent or tablet",
+        "Backlit keyboard",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP Elite x360 1040 G9"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 12th Gen"
+        ],
+        [
+          "Memory",
+          "16GB or 32GB LPDDR5, soldered to the board (can't be upgraded later)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch 16:10 touchscreen"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2022"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elite-x360-1040-g10",
+      "section": "laptops",
+      "name": "HP Elite x360 1040 G10",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch touchscreen that folds flat into a tablet, on a 13th Gen Intel Core processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elite-x360-1040-g10-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP Elite x360 1040 G10 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core i5/i7, 13th Gen",
+        "14-inch 16:10 touchscreen",
+        "360° hinge: laptop, tent or tablet",
+        "Backlit keyboard",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP Elite x360 1040 G10"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5 or i7, 13th Gen"
+        ],
+        [
+          "Memory",
+          "16GB or 32GB LPDDR5, soldered to the board (can't be upgraded later)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch 16:10 touchscreen"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2023"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "hp-elite-x360-1040-g11",
+      "section": "laptops",
+      "name": "HP Elite x360 1040 G11",
+      "brand": "HP",
+      "condition": "Direct UK",
+      "status": "draft",
+      "summary": "A 14-inch touchscreen that folds flat into a tablet, on an Intel Core Ultra processor. The RAM is built into the board, so pick the size you need now; the SSD can be upgraded.",
+      "subcategory": "Notebook Laptops",
+      "photos": [
+        {
+          "base": "/assets/img/hp-elite-x360-1040-g11-1",
+          "ext": "webp",
+          "alt": "Illustration of the HP Elite x360 1040 G11 with its key specs — product photo coming soon"
+        }
+      ],
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "16GB",
+          "price": 0
+        },
+        {
+          "label": "32GB",
+          "price": 0
+        }
+      ],
+      "base_storage": "128GB",
+      "ssd_upgrades": true,
+      "highlights": [
+        "Intel Core Ultra 5/7 (Series 1)",
+        "14-inch 16:10 touchscreen",
+        "360° hinge: laptop, tent or tablet",
+        "Backlit keyboard",
+        "USB-C charging"
+      ],
+      "specs": [
+        [
+          "Model",
+          "HP Elite x360 1040 G11"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core Ultra 5 or 7 (Series 1)"
+        ],
+        [
+          "Memory",
+          "16GB or 32GB LPDDR5x, soldered to the board (can't be upgraded later)"
+        ],
+        [
+          "Storage",
+          "M.2 SSD: 128GB, 256GB, 512GB or 1TB"
+        ],
+        [
+          "Screen",
+          "14-inch 16:10 touchscreen"
+        ],
+        [
+          "Operating system",
+          "Windows 11"
+        ],
+        [
+          "Released",
+          "2024"
+        ],
+        [
+          "In the box",
+          "Original charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "in_box": "Original charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-12"
     }
-  ]
+  ],
+  "storage_upgrades": {
+    "256GB": null,
+    "512GB": null,
+    "1TB": null
+  }
 }

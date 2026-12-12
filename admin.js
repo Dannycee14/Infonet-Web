@@ -324,17 +324,17 @@
     /* -------------------------------------------------------------- sidebar */
     function renderSide() {
         const list = STOCK?.products || [];
-        const inStock = list.filter((p) => p.status !== 'sold').length;
+        const inStock = list.filter((p) => p.status === 'in_stock').length;
         const act = (STATS?.activity || []).slice(0, 4);
         $('#side').innerHTML = `
             <div class="sh"><h3>Stock <span class="count">${list.length}</span></h3>
                 <div><button class="iconbtn sm" id="sideAdd" aria-label="Add product">${I.plus}</button></div></div>
             <ul class="tasks">${list.slice(0, 6).map((p) => `
                 <li><button type="button" data-edit="${esc(p.slug)}">
-                    <span class="box${p.status === 'sold' ? '' : ' on'}">${p.status === 'sold' ? '' : I.check}</span>
-                    <span class="tt">${esc(p.name)}</span>${p.status === 'sold' ? '<span class="pill-s">Sold</span>' : ''}</button></li>`).join('') || '<li class="empty" style="padding:6px 2px">No products yet.</li>'}
+                    <span class="box${p.status === 'in_stock' ? ' on' : ''}">${p.status === 'in_stock' ? I.check : ''}</span>
+                    <span class="tt">${esc(p.name)}</span>${p.status === 'sold' ? '<span class="pill-s">Sold</span>' : p.status === 'draft' ? '<span class="pill-s">Hidden</span>' : ''}</button></li>`).join('') || '<li class="empty" style="padding:6px 2px">No products yet.</li>'}
             </ul>
-            <p class="mini">${inStock} in stock · ${list.length - inStock} sold</p>
+            <p class="mini">${inStock} in stock · ${list.filter((p) => p.status === 'sold').length} sold${list.some((p) => p.status === 'draft') ? ` · ${list.filter((p) => p.status === 'draft').length} hidden` : ''}</p>
             <div class="sh" style="margin-top:18px"><h3>Recent activity</h3></div>
             <ul class="acts">${act.map((a) => `<li><span class="ai">${a.kind === 'stock' ? I.laptop : I.shield}</span>
                 <span><span class="tt">${esc(a.what)}</span><span class="mini">${ago(a.at)}</span></span></li>`).join('') || '<li class="empty">Nothing yet.</li>'}</ul>
@@ -426,7 +426,7 @@
         const dev = s.devices.total, devT = (dev.mobile || 0) + (dev.tablet || 0) + (dev.desktop || 0);
         const mobPct = devT ? Math.round(((dev.mobile || 0) + (dev.tablet || 0)) / devT * 100) : 0;
         const conv = s.total.visitors ? Math.min(100, Math.round((s.total.whatsapp / s.total.visitors) * 100)) : 0;
-        const inStock = (STOCK?.products || []).filter((p) => p.status !== 'sold');
+        const inStock = (STOCK?.products || []).filter((p) => p.status === 'in_stock');
         main.innerHTML = `
             <div class="mh"><h2>Overview</h2>${newBtn()}</div>
             <div class="cards3">
@@ -502,19 +502,40 @@
     function renderStock() {
         const main = $('#main');
         if (!STOCK) { main.innerHTML = `<div class="mh"><h2>Stock</h2></div><div class="note"><b>Saving to the website isn't connected yet.</b> Add GITHUB_TOKEN in Vercel (see the Setup checklist).</div>`; return; }
+        const SSD = STOCK.storage_upgrades || {};
+        const drafts = STOCK.products.filter((p) => p.status === 'draft').length;
+        const badge = (p) => (p.status === 'draft' ? '<span class="badge draft">Hidden</span>' : p.status === 'sold' ? '<span class="badge sold">Sold</span>' : '<span class="badge in">In stock</span>');
+        const price = (o) => (Number(o.price) > 0 ? naira(o.price) : 'no price yet');
         main.innerHTML = `<div class="mh"><h2>Stock</h2>${newBtn()}</div>
-            <p class="mini" style="margin:-6px 0 14px">Each product gets its own page and appears on /products. Changes go live about a minute after you save.</p>
+            <p class="mini" style="margin:-6px 0 14px">Each product gets its own page and appears on /products. Changes go live about a minute after you save.${drafts ? ` <b>${drafts} hidden</b> product(s) aren't on the site yet: give them prices, then set Status to In stock.` : ''}</p>
+            <form class="card glass form" id="ssdForm" style="margin-bottom:14px" novalidate>
+                <div class="ch"><span>SSD upgrade prices</span><span class="mini">One table for every laptop with SSD upgrades switched on. What each size adds over 128GB. Leave blank to hide that size.</span></div>
+                <div class="ssdrow">${['256GB', '512GB', '1TB'].map((k) => `<label><span>${k}</span><input name="${k}" inputmode="numeric" placeholder="e.g. ${{ '256GB': '15000', '512GB': '35000', '1TB': '80000' }[k]}" value="${esc(SSD[k] ?? '')}"></label>`).join('')}
+                    <button type="submit" class="btn btn-ghost btn-sm" id="ssdSave">Save SSD prices</button></div>
+            </form>
             <div class="list">${STOCK.products.map((p) => `
                 <article class="item glass">
                     <img src="${esc(p.photos[0] ? `${p.photos[0].base}-640.${p.photos[0].ext}` : '')}" alt="">
-                    <div><div class="nm">${esc(p.name)} <span class="badge ${p.status === 'sold' ? 'sold' : 'in'}">${p.status === 'sold' ? 'Sold' : 'In stock'}</span></div>
-                        <div class="meta">${esc(p.condition)} · ${p.options.map((o) => `${esc(o.label)} ${naira(o.price)}`).join(' · ')}</div>
-                        <div class="meta">Updated ${esc(p.updated || '')} · <a href="/${p.section}/${p.slug}" target="_blank" rel="noopener">View page</a></div></div>
+                    <div><div class="nm">${esc(p.name)} ${badge(p)}</div>
+                        <div class="meta">${esc(p.condition)} · ${p.options.map((o) => `${esc(o.label)} ${price(o)}`).join(' · ')}${p.ssd_upgrades ? ` · SSD from ${esc(p.base_storage)}` : ''}</div>
+                        <div class="meta">Updated ${esc(p.updated || '')}${p.status === 'draft' ? ' · not on the site' : ` · <a href="/${p.section}/${p.slug}" target="_blank" rel="noopener">View page</a>`}</div></div>
                     <div class="acts">
                         <button class="btn btn-ghost btn-sm" data-edit="${esc(p.slug)}">Edit</button>
-                        <button class="btn btn-ghost btn-sm" data-sold="${esc(p.slug)}">${p.status === 'sold' ? 'Back in stock' : 'Mark sold'}</button>
+                        ${p.status === 'draft' ? '' : `<button class="btn btn-ghost btn-sm" data-sold="${esc(p.slug)}">${p.status === 'sold' ? 'Back in stock' : 'Mark sold'}</button>`}
                     </div>
                 </article>`).join('') || '<p class="empty">No products yet. Add your first one.</p>'}</div>`;
+        $('#ssdForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const f = e.currentTarget, b = $('#ssdSave');
+            const storage = Object.fromEntries(['256GB', '512GB', '1TB'].map((k) => [k, f[k].value]));
+            b.disabled = true;
+            const j = await api('stock-save', { storage });
+            b.disabled = false;
+            if (!j.ok) return toast(j.error, true);
+            const sk = await api('stock-get', {}); if (sk.ok) STOCK = sk.stock;
+            toast('SSD prices saved. Every laptop page updates in about a minute.');
+            renderStock();
+        });
         bindNew();
         $$('[data-edit]', main).forEach((b) => b.addEventListener('click', () => editProduct(b.dataset.edit)));
         $$('[data-sold]', main).forEach((b) => b.addEventListener('click', async () => {
@@ -537,7 +558,7 @@
         if (!STOCK) return toast('Saving to the website is not connected yet.', true);
         const p = old ? JSON.parse(JSON.stringify(old)) : {
             name: '', brand: '', section: 'laptops', condition: 'Direct UK', status: 'in_stock', summary: '', subcategory: 'Notebook Laptops',
-            photos: [], option_label: 'RAM', options: [{ label: '8GB', price: '' }], highlights: [],
+            photos: [], option_label: 'RAM', options: [{ label: '8GB', price: '' }], highlights: [], base_storage: '', ssd_upgrades: false,
             specs: SPEC_TEMPLATE.map((k) => [k, k === 'Warranty' ? '30 days' : k === 'In the box' ? 'Original charger' : k === 'Condition' ? 'Direct UK' : '']),
             in_box: 'Original charger', warranty: '30 days', shops: 'Garrison or Choba Junction',
         };
@@ -555,13 +576,18 @@
                         <label><span>Brand</span><input name="brand" maxlength="40" placeholder="HP" value="${esc(p.brand)}"></label>
                         <label><span>Condition</span><input name="condition" list="conds" maxlength="40" value="${esc(p.condition)}">
                             <datalist id="conds"><option>Direct UK</option><option>UK-used</option><option>Brand new</option><option>Refurbished</option></datalist></label>
-                        <label><span>Status</span><select name="status"><option value="in_stock"${p.status !== 'sold' ? ' selected' : ''}>In stock</option><option value="sold"${p.status === 'sold' ? ' selected' : ''}>Sold</option></select></label>
+                        <label><span>Status</span><select name="status"><option value="in_stock"${p.status === 'in_stock' ? ' selected' : ''}>In stock</option><option value="sold"${p.status === 'sold' ? ' selected' : ''}>Sold</option><option value="draft"${p.status === 'draft' ? ' selected' : ''}>Hidden (not on the site)</option></select></label>
                     </div>
                     <label style="display:block;margin-top:14px"><span>One-line summary</span><textarea name="summary" maxlength="300" placeholder="A slim, all-metal 14&quot; business laptop that…">${esc(p.summary)}</textarea></label>
                 </section>
                 <section class="card glass"><div class="ch"><span>Prices</span><label class="mini" style="display:flex;gap:8px;align-items:center">Options are for
                     <input name="option_label" value="${esc(p.option_label)}" maxlength="20" style="width:110px;min-height:36px;padding:6px 10px"></label></div>
-                    <div id="opts"></div><button type="button" class="btn btn-ghost btn-sm" id="addOpt">${I.plus} Add an option</button></section>
+                    <div id="opts"></div><button type="button" class="btn btn-ghost btn-sm" id="addOpt">${I.plus} Add an option</button>
+                    <p class="mini" style="margin-top:10px">Each price is for the machine with the SSD below. SSD upgrades add the amounts set once under Stock → SSD upgrade prices.</p>
+                    <div class="cols" style="margin-top:10px">
+                        <label><span>SSD it comes with</span><select name="base_storage"><option value="">Not listed</option>${['128GB', '256GB', '512GB', '1TB'].map((k) => `<option${p.base_storage === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label>
+                        <label style="display:flex;gap:10px;align-items:center;align-self:end;min-height:44px"><input type="checkbox" name="ssd_upgrades"${p.ssd_upgrades ? ' checked' : ''} style="width:18px;height:18px;min-height:0"> <span style="margin:0">Offer SSD upgrades</span></label>
+                    </div></section>
                 <section class="card glass"><div class="ch"><span>Key features</span><span class="mini">One per line — shown as ticks on the page</span></div>
                     <textarea name="highlights" placeholder="Intel Core i5, 8th Gen&#10;256GB SSD&#10;Backlit keyboard">${esc(p.highlights.join('\n'))}</textarea></section>
                 <section class="card glass"><div class="ch"><span>Full specs</span><span class="mini">Leave a row empty to hide it</span></div>
@@ -617,7 +643,7 @@
         /* options + specs */
         const drawOpts = () => {
             $('#opts').innerHTML = p.options.map((o, i) => `<div class="optrow"><input placeholder="e.g. 8GB" value="${esc(o.label)}" data-o="${i}:label" maxlength="30">
-                <input placeholder="Price, e.g. 375000" inputmode="numeric" value="${esc(o.price)}" data-o="${i}:price"><button type="button" class="x" data-ro="${i}" aria-label="Remove option">✕</button></div>`).join('');
+                <input placeholder="Price, e.g. 375000" inputmode="numeric" value="${esc(Number(o.price) > 0 ? o.price : '')}" data-o="${i}:price"><button type="button" class="x" data-ro="${i}" aria-label="Remove option">✕</button></div>`).join('');
             $$('[data-o]').forEach((el) => el.addEventListener('input', () => { const [i, k] = el.dataset.o.split(':'); p.options[i][k] = el.value; }));
             $$('[data-ro]').forEach((b) => b.addEventListener('click', () => { p.options.splice(Number(b.dataset.ro), 1); drawOpts(); }));
         };
@@ -639,6 +665,7 @@
             const out = {
                 ...p, name: f.name.value, brand: f.brand.value, condition: f.condition.value, status: f.status.value,
                 summary: f.summary.value, option_label: f.option_label.value, in_box: f.in_box.value, warranty: f.warranty.value, shops: f.shops.value,
+                base_storage: f.base_storage.value, ssd_upgrades: f.ssd_upgrades.checked,
                 highlights: f.highlights.value.split('\n').map((s) => s.trim()).filter(Boolean),
                 photos: p.photos.map(({ base, ext }, i) => ({ base, ext, alt: `${f.name.value} — photo ${i + 1}` })),
             };
@@ -647,7 +674,7 @@
             btn.disabled = false; btn.firstChild.textContent = old ? 'Save changes ' : 'Publish product ';
             if (!j.ok) return toast(j.error, true);
             const sk = await api('stock-get', {}); if (sk.ok) STOCK = sk.stock;
-            toast(`Saved. Live at infonet.ng${j.url} in about a minute.`);
+            toast(j.url ? `Saved. Live at infonet.ng${j.url} in about a minute.` : 'Saved. It stays hidden until you set Status to In stock.');
             renderSide(); go('stock');
         });
         $('#del')?.addEventListener('click', async () => {

@@ -477,31 +477,44 @@ document.querySelectorAll('[data-swatches]').forEach((group) => {
 });
 
 /* ---------------------------------------------------------- product variants */
-// [data-variants] holds radio inputs carrying data-price. Picking one updates the shown
-// price, the add-to-cart button (id, name, desc, price) and the WhatsApp message.
+// [data-variants] holds radio inputs carrying data-price (the RAM/option choice, its full price)
+// and, on laptops with SSD upgrades, a second group carrying data-add (what that SSD adds).
+// Picking either updates the shown price, the add-to-cart button (id, name, desc, price) and
+// the WhatsApp message.
 document.querySelectorAll('[data-variants]').forEach((box) => {
     const priceEl = box.querySelector('[data-variant-price]');
     const btn = box.querySelector('[data-add-to-cart]');
     const wa = box.querySelector('[data-variant-wa]');
-    const base = btn?.dataset.name.replace(/\s*\(.*\)$/, '') || '';
-    const baseId = btn?.dataset.id.replace(/-\d+gb$/, '') || '';
+    const base = box.dataset.baseName || btn?.dataset.name.replace(/\s*\(.*\)$/, '') || '';
+    const baseId = box.dataset.baseId || btn?.dataset.id.replace(/-\d+gb$/, '') || '';
+    const lab = box.dataset.optionLabel || 'RAM';
+    const naira = (n) => '₦' + Math.round(n).toLocaleString('en-NG');
     box.addEventListener('change', (e) => {
-        const r = e.target;
-        if (!r.matches('input[type="radio"][data-price]')) return;
-        const opt = r.value;                       // "16GB"
-        if (priceEl) priceEl.textContent = r.dataset.price;
+        if (!e.target.matches('input[type="radio"]')) return;
+        const opt = box.querySelector('input[type="radio"][data-price]:checked');
+        if (!opt) return;
+        const ssdPick = box.querySelector('input[type="radio"][data-add]:checked');
+        const add = ssdPick ? Number(ssdPick.dataset.add) || 0 : 0;
+        const amount = Number(opt.dataset.amount || String(opt.dataset.price).replace(/[^\d]/g, '')) + add;
+        const price = naira(amount);
+        const ssd = ssdPick ? ssdPick.value : '';
+        const choice = [opt.value && `${opt.value} ${lab}`, ssd && `${ssd} SSD`].filter(Boolean).join(', ');
+        if (priceEl) priceEl.textContent = price;
         if (btn) {
-            btn.dataset.price = r.dataset.price;
-            btn.dataset.name = `${base} (${opt} RAM)`;
-            btn.dataset.id = `${baseId}-${opt.toLowerCase()}`;
-            // "8GB RAM" → "16GB RAM" (the label after the option comes from data-option-label)
-            const lab = box.dataset.optionLabel || 'RAM';
-            btn.dataset.name = `${base} (${opt} ${lab})`;
-            btn.dataset.desc = btn.dataset.desc.replace(new RegExp(`[^·]*\\b${lab}\\b`), ` ${opt} ${lab} `).replace(/\s+·/g, ' ·').replace(/·\s+/g, '· ').trim();
+            btn.dataset.price = price;
+            btn.dataset.name = choice ? `${base} (${choice})` : base;
+            // the base SSD keeps the plain id, so it matches the same machine added from /products
+            btn.dataset.id = [baseId, opt.value.toLowerCase(), add ? ssd.toLowerCase() : ''].filter(Boolean).join('-');
+            if (box.dataset.highlights !== undefined) {
+                btn.dataset.desc = [box.dataset.condition, opt.value && `${opt.value} ${lab}`, ssd && `${ssd} SSD`, box.dataset.highlights]
+                    .filter(Boolean).join(' · ');
+            } else {
+                btn.dataset.desc = btn.dataset.desc.replace(new RegExp(`[^·]*\\b${lab}\\b`), ` ${opt.value} ${lab} `).replace(/\s+·/g, ' ·').replace(/·\s+/g, '· ').trim();
+            }
         }
         if (wa) {
             const cond = box.dataset.condition ? ` (${box.dataset.condition})` : '';
-            const text = `Hello Infonet, I'm interested in the ${base}${cond}, ${opt} ${box.dataset.optionLabel || 'RAM'} (${r.dataset.price}). Is it in stock?`;
+            const text = `Hello Infonet, I'm interested in the ${base}${cond}${choice ? `, ${choice}` : ''} (${price}). Is it in stock?`;
             wa.href = `https://wa.me/2349056467027?text=${encodeURIComponent(text)}`;
         }
     });
@@ -606,7 +619,7 @@ document.querySelectorAll('[data-variants]').forEach((box) => {
 
 /* -------------------------------------------------- "From ₦…" from the stock list */
 // [data-stock-from="<brand>"] (the #laptops cards) gets the lowest option price among that
-// brand's laptops in /data/stock.json — the same file /admin edits — skipping sold ones.
+// brand's laptops in /data/stock.json — the same file /admin edits — skipping sold and draft ones.
 // No match, no network: the HTML's own text stays.
 (() => {
     const slots = document.querySelectorAll('[data-stock-from]');
@@ -619,7 +632,7 @@ document.querySelectorAll('[data-variants]').forEach((box) => {
             slots.forEach((el) => {
                 const brand = el.dataset.stockFrom.toLowerCase();
                 const prices = products
-                    .filter((p) => p.section === 'laptops' && p.status !== 'sold' && String(p.brand).toLowerCase() === brand)
+                    .filter((p) => p.section === 'laptops' && p.status === 'in_stock' && String(p.brand).toLowerCase() === brand)
                     .flatMap((p) => (p.options || []).map((o) => Number(o.price)))
                     .filter((v) => Number.isFinite(v) && v > 0);
                 if (prices.length) el.textContent = `From ${naira(Math.min(...prices))}`;

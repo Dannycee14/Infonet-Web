@@ -19,7 +19,7 @@ import {
     googleReady, googleStart, googleFinish,
 } from './_lib/auth.mjs';
 import { githubReady, readFile, uploadBlob, commit } from './_lib/github.mjs';
-import { chromeFrom, productPage, pagePath, patchProducts, patchSitemap, cleanProduct, slugify } from './_lib/render.mjs';
+import { chromeFrom, productPage, pagePath, patchProducts, patchSitemap, cleanProduct, cleanStorageTable, isLive, slugify } from './_lib/render.mjs';
 
 const SESSION = 'infonet_admin', STEP = 'infonet_admin_step', GFLOW = 'infonet_admin_g';
 
@@ -268,7 +268,12 @@ async function stockSave(req, res, body) {
     if (!githubReady()) return fail(res, 503, 'GitHub is not connected yet (GITHUB_TOKEN).');
     const del = body.delete ? slugify(body.delete) : null;
     let product = null;
-    if (!del) {
+    let storage = null;                                  // the shared SSD upgrade price table
+    if (body.storage) {
+        const { table, problem } = cleanStorageTable(body.storage);
+        if (problem) return fail(res, 400, `SSD prices: ${problem}.`);
+        storage = table;
+    } else if (!del) {
         const { product: p, problems } = cleanProduct({ ...body.product, updated: lagosDay() });
         if (problems.length) return fail(res, 400, `Add ${problems.join(', ')}.`);
         product = p;
@@ -278,8 +283,12 @@ async function stockSave(req, res, body) {
     let label = '';
     const sha = await commit(() => `stock: ${label}`, async () => {
         const stock = JSON.parse(await readFile('data/stock.json'));
-        const old = stock.products.find((x) => x.slug === (del || body.originalSlug || product.slug));
-        if (del) {
+        const old = storage ? null : stock.products.find((x) => x.slug === (del || body.originalSlug || product.slug));
+        const wasLive = !!old && isLive(old);
+        if (storage) {
+            stock.storage_upgrades = storage;
+            label = 'SSD upgrade prices';
+        } else if (del) {
             if (!old) throw Object.assign(new Error('not-found'), { status: 404 });
             stock.products = stock.products.filter((x) => x !== old);
             label = `remove ${old.name}`;
@@ -297,18 +306,19 @@ async function stockSave(req, res, body) {
             { path: 'data/stock.json', content: `${JSON.stringify(stock, null, 2)}\n` },
             { path: 'products.html', content: patchProducts(products, stock) },
             { path: 'sitemap.xml', content: patchSitemap(sitemap, stock, lagosDay()) },
-            ...stock.products.map((p) => ({ path: `${pagePath(p).slice(1)}.html`, content: productPage(p, chrome) })),
+            ...stock.products.filter(isLive).map((p) => ({ path: `${pagePath(p).slice(1)}.html`, content: productPage(p, chrome, stock.storage_upgrades) })),
             ...blobs.map(([path, s]) => ({ path: path.slice(1), sha: s })),
         ];
         // pages and photos that no product uses any more
         const used = new Set(stock.products.flatMap((p) => p.photos.flatMap((ph) => [640, 1080].map((w) => `${ph.base}-${w}.${ph.ext}`))));
         const gone = old ? old.photos.flatMap((ph) => [640, 1080].map((w) => `${ph.base}-${w}.${ph.ext}`)).filter((f) => !used.has(f)) : [];
-        if (old && (del || pagePath(old) !== pagePath(product))) files.push({ path: `${pagePath(old).slice(1)}.html`, delete: true });
+        // the old page goes when the product is deleted, renamed or hidden as a draft (only if it had one)
+        if (wasLive && (del || pagePath(old) !== pagePath(product) || !isLive(product))) files.push({ path: `${pagePath(old).slice(1)}.html`, delete: true });
         files.push(...gone.map((f) => ({ path: f.slice(1), delete: true })));
         return files;
     });
     await log('stock', label.charAt(0).toUpperCase() + label.slice(1));
-    send(res, 200, { ok: true, commit: sha, url: product ? pagePath(product) : null });
+    send(res, 200, { ok: true, commit: sha, url: product && isLive(product) ? pagePath(product) : null });
 }
 
 /* ---------------------------------------------------------------- router */
