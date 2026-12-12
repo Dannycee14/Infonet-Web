@@ -8,6 +8,12 @@ const require = createRequire(import.meta.url);
 mkdirSync('assets', { recursive: true });
 mkdirSync('dist', { recursive: true });
 
+// 0. Hand-built product pages, generated before Tailwind so their classes aren't purged.
+{
+  const { buildGtBe98 } = await import('./tools/gt-be98-pro.mjs');
+  console.log(`✅ ${buildGtBe98()}`);
+}
+
 // 1. Tailwind: compiled and purged at build time, not by a 400KB compiler in the browser.
 //
 // Run the CLI's own entry file with this Node binary. The obvious version of this line is
