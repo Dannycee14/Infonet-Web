@@ -2183,6 +2183,166 @@ DUO_SCRIPT = """    <script src="/phones.js" defer></script>
 print('✅ phones/iphone-duo.html written')
 
 
+# ═════════════════════════════════════════════ accessory pages (/accessories/<slug>)
+# AirPods Max 2, 2026-12-12 (Daniel: "add this AirPods Max to those cards and it should have its
+# own page"). Laid out after Apple's buy page: the product left, the colour picker and the
+# WhatsApp ask right. Six colour shots cut from Daniel's screenshots of apple.com, in
+# assets/img/accessories. Facts from Apple's AirPods Max 2 page and comparison chart (Dec 2026);
+# the wording is ours. No price yet — "Price on request", same as the catalogue card in phones.js.
+
+APM_IMG = '/assets/img/accessories/airpods-max-2-'
+APM_COLOURS = [
+    # slug, name, swatch top, swatch bottom
+    ('purple', 'Purple', '#ddd7ea', '#b2a8c9'),
+    ('blue', 'Blue', '#5f7384', '#8ea6b6'),
+    ('midnight', 'Midnight', '#2a2f37', '#3c424b'),
+    ('starlight', 'Starlight', '#ebe4d9', '#cdc2b1'),
+    ('orange', 'Orange', '#f7c0a6', '#e39b80'),
+    ('silver-red', 'Silver (RED)', '#ececed', '#c8102e'),
+]
+APM_FACTS = [
+    ('Noise cancellation', 'Active Noise Cancellation, up to 1.5x stronger than the original AirPods Max'),
+    ('Listening modes', 'Adaptive Audio, Transparency and Conversation Awareness'),
+    ('Spatial audio', 'Personalized Spatial Audio with dynamic head tracking'),
+    ('Chip', 'Apple H2: Voice Isolation, “Hey Siri” and Siri interactions'),
+    ('Hearing', 'Loud Sound Reduction'),
+    ('Languages', 'Live Translation and Siri AI, with a supported iPhone'),
+    ('Battery', 'Up to 20 hours of listening on one charge, with noise cancellation on'),
+    ('USB-C', 'Charging, Lossless Audio and ultra-low-latency audio over the cable'),
+    ('Colours', 'Purple, Blue, Midnight, Starlight, Orange and Silver (RED)'),
+    ('In the box', 'AirPods Max 2, Smart Case, USB-C charge cable, documentation'),
+]
+APM_WA = ('https://wa.me/2349056467027?text=' +
+          'Hello%20Infonet%2C%20I%27m%20interested%20in%20the%20AirPods%20Max%202%20in%20{c}.%20'
+          'What%27s%20today%27s%20price%2C%20and%20is%20it%20in%20stock%3F')
+
+
+def apm_swatches() -> str:
+    tiles = []
+    for i, (k, name, top, bot) in enumerate(APM_COLOURS):
+        on = 'true' if i == 0 else 'false'
+        tiles.append(f"""                            <button type="button" aria-pressed="{on}" data-colour="{name}"
+                                    data-src="{APM_IMG}{k}.webp" data-alt="AirPods Max 2 in {name}, front and side"
+                                    class="flex flex-col items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-3 py-4 text-sm text-slate-800 transition hover:border-slate-400 aria-[pressed=true]:border-brand-600 aria-[pressed=true]:ring-1 aria-[pressed=true]:ring-brand-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                                <span class="block h-8 w-8 rounded-full ring-1 ring-black/10" style="background:linear-gradient({top} 50%, {bot} 50%)" aria-hidden="true"></span>
+                                {name}
+                            </button>""")
+    return '\n'.join(tiles)
+
+
+# The live pages open <main id="main"> after the nav (FOOTER, grabbed from index.html, closes it).
+apm_body = f"""    <main id="main">
+
+    <!-- ======================================================== product header -->
+    <section class="bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 lg:pt-10 lg:pb-16">
+            <nav aria-label="Breadcrumb" class="text-sm text-slate-500">
+                <ol class="flex flex-wrap items-center gap-1.5">
+                    <li><a href="/" class="hover:text-brand-600">Home</a></li>
+                    <li aria-hidden="true">/</li>
+                    <li><a href="/products?category=accessories" class="hover:text-brand-600">Accessories</a></li>
+                    <li aria-hidden="true">/</li>
+                    <li aria-current="page" class="text-slate-900 font-medium">AirPods Max 2</li>
+                </ol>
+            </nav>
+            <!-- One swatch scope over both columns: the colour buttons on the right swap the picture
+                 on the left (script.js), and the inline script below updates the colour name and the
+                 WhatsApp message. -->
+            <div class="mt-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-start" data-swatch-scope>
+                <div class="lg:col-span-7 min-w-0 lg:sticky lg:top-28">
+                    <div class="flex items-center justify-center rounded-3xl bg-white">
+                        <img src="{APM_IMG}purple.webp" alt="AirPods Max 2 in Purple, front and side" width="720" height="560"
+                             fetchpriority="high" decoding="async" data-swatch-img class="w-full max-w-[640px] h-auto">
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                    <p class="text-sm font-semibold uppercase tracking-[.14em] text-brand-600">New · brand new and sealed</p>
+                    <h1 class="mt-2 text-[2.25rem] sm:text-5xl font-bold tracking-tight text-slate-900">AirPods Max 2</h1>
+                    <p class="mt-3 text-base sm:text-lg text-slate-600">Apple's over-ear headphones, with stronger noise cancellation and up to 20 hours on a charge. At our Choba Junction shop.</p>
+
+                    <div class="mt-8">
+                        <p class="text-lg font-semibold text-slate-900">Colour <span class="font-normal text-slate-500">· <span data-colour-name>Purple</span></span></p>
+                        <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3" data-swatches role="group" aria-label="Colour">
+{apm_swatches()}
+                        </div>
+                    </div>
+
+                    <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+                        <p class="text-lg font-bold text-slate-900">Price on request</p>
+                        <p class="text-xs text-slate-500">Moves with the market — we quote today's rate. Ask which colours are in stock.</p>
+                        <a href="{APM_WA.format(c='Purple')}" target="_blank" rel="noopener" data-colour-wa
+                           class="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white hover:bg-brand-700">
+                            <svg class="w-4 h-4"><use href="#i-whatsapp"/></svg> Get today’s price
+                        </a>
+                    </div>
+                    <a href="/swap?have=Phone&amp;want=AirPods%20Max%202" class="mt-4 flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm hover:border-brand-300 transition">
+                        <svg class="w-5 h-5 text-brand-600 shrink-0"><use href="#i-chat"/></svg>
+                        <span><span class="font-semibold text-slate-900">Swap your old phone towards them.</span> <span class="text-slate-600">Tell us what you have and we'll make an offer.</span></span>
+                        <svg class="ml-auto w-4 h-4 text-slate-400 shrink-0"><use href="#i-arrow-right"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================== intro. Facts from Apple's page; the wording is ours. -->
+    <section class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200" aria-labelledby="apm-intro">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-base sm:text-xl font-semibold text-slate-900">Over-ear, in six colours</p>
+            <h2 id="apm-intro" class="mt-3 sm:mt-4 text-[2.5rem] leading-[1.05] sm:text-6xl font-bold tracking-tight text-slate-900 text-balance">Shut the noise out. Let the music in.</h2>
+            <p class="mt-6 sm:mt-8 text-lg sm:text-xl leading-relaxed text-slate-500 text-balance">
+                AirPods Max 2 block out <span class="text-slate-900">up to one and a half times as much noise as the first AirPods Max</span>.
+                Adaptive Audio balances what you hear as you move around, and Conversation Awareness turns things down when someone talks to you.
+                Plug in USB-C for <span class="text-slate-900">Lossless Audio</span>, and get <span class="text-slate-900">up to 20 hours</span> on one charge with noise cancellation on.
+            </p>
+        </div>
+        <!-- Close-ups strip: full width from sm up; on phones it keeps a readable size and scrolls sideways. -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 overflow-x-auto [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+            <img src="{APM_IMG}details.webp" alt="Close-ups of AirPods Max 2: a silver ear cushion with a red lining, a starlight headband, an orange ear cup, the purple digital crown and button, and the midnight Smart Case"
+                 width="1235" height="179" loading="lazy" decoding="async" class="w-full min-w-[46rem] sm:min-w-0 h-auto rounded-2xl">
+        </div>
+    </section>
+
+    <!-- ======================================================== key facts -->
+    <section class="py-12 lg:py-16 bg-white" aria-labelledby="apm-specs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="apm-specs" class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Key facts.</h2>
+            <dl class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-slate-200">
+{chr(10).join(f'                <div class="border-b border-slate-200 py-4"><dt class="text-sm font-semibold text-slate-900">{k}</dt><dd class="mt-1 text-sm text-slate-600">{v}</dd></div>' for k, v in APM_FACTS)}
+            </dl>
+            <p class="mt-4 text-xs text-slate-500">From Apple's published specifications. Colours in stock vary — ask us before you come.</p>
+        </div>
+    </section>
+"""
+
+APM_SCRIPT = """    <script>
+        // Colour buttons: script.js swaps the picture; this keeps the colour name and the WhatsApp
+        // message in step with the colour picked.
+        document.addEventListener('DOMContentLoaded', () => {
+            const name = document.querySelector('[data-colour-name]');
+            const wa = document.querySelector('[data-colour-wa]');
+            document.querySelectorAll('[data-swatches] [data-colour]').forEach((b) => b.addEventListener('click', () => {
+                const c = b.dataset.colour;
+                if (name) name.textContent = c;
+                if (wa) wa.href = wa.href.replace(/(AirPods%20Max%202%20in%20).*?(\\.%20)/, `$1${encodeURIComponent(c)}$2`);
+            }));
+        });
+    </script>
+"""
+
+(ROOT / 'accessories').mkdir(exist_ok=True)
+(ROOT / 'accessories' / 'airpods-max-2.html').write_text(public_page(
+    'AirPods Max 2 — Brand new, Port Harcourt | Infonet Computers',
+    'Buy Apple AirPods Max 2 at Infonet Computers, Choba Junction, Port Harcourt: brand new and sealed, in Purple, '
+    'Blue, Midnight, Starlight, Orange and Silver (RED). Stronger noise cancellation, up to 20 hours of battery. '
+    "Get today's price on WhatsApp.",
+    '/accessories/airpods-max-2', 'products', apm_body, cta='',
+    schema=(webpage('/accessories/airpods-max-2', 'AirPods Max 2', CHOBA),
+            breadcrumbs([('Home', '/'), ('Accessories', '/products?category=accessories'), ('AirPods Max 2', None)])),
+    extra_scripts=APM_SCRIPT), encoding='utf-8')
+print('✅ accessories/airpods-max-2.html written')
+
+
 # ═════════════════════════════════════════════════════ game pages (/games/<slug>)
 # GTA VI, laid out after its PlayStation Store page (Daniel's screenshots): key art across the
 # top, a buy panel overlapping it, the game's details beside it, then the trailers. The image
