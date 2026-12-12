@@ -468,6 +468,21 @@
             ],
         },
 
+        // Apple headphones, 2026-12-12 (Daniel): AirPods Max 2, brand new only, its own page at
+        // /accessories/airpods-max-2. Six colours; no price yet, so "Price on request".
+        // Image cut from Apple's store page (Daniel's screenshots).
+        {
+            key: 'audio', kind: 'accessory', brand: 'Apple', sub: 'Audio', prefix: '', conditions: ['New'],
+            gens: [
+                { title: 'AirPods', year: 2026, models: [
+                    ['AirPods Max 2', '', null, 'Over-ear · six colours · Smart Case in the box', {
+                        img: '/assets/img/accessories/airpods-max-2.webp', page: '/accessories/airpods-max-2',
+                        tile: ['AirPods', 'Max 2', 'Over-ear'],
+                        keywords: 'airpods max 2 headphones headset over-ear noise cancelling anc apple audio purple blue midnight starlight orange silver red' }],
+                ] },
+            ],
+        },
+
         // ------------------------------------------------------------ consoles
         // Added 2026-11-20. Sold at Choba. The storage figure is the console's own SSD/HDD.
         // The original PS5 and every PS4 fall under USED_ONLY_BEFORE, so they are UK-used only.
