@@ -469,7 +469,7 @@
         },
 
         // Apple headphones, 2026-12-12 (Daniel): AirPods Max 2, brand new only, its own page at
-        // /accessories/airpods-max-2. Six colours; no price yet, so "Price on request".
+        // /accessories/airpods-max-2. Six colours. ₦800,000 brand new (Daniel, 2026-12-12).
         // Image cut from Apple's store page (Daniel's screenshots).
         {
             key: 'audio', kind: 'accessory', brand: 'Apple', sub: 'Audio', prefix: '', conditions: ['New'],
@@ -477,7 +477,7 @@
                 { title: 'AirPods', year: 2026, models: [
                     ['AirPods Max 2', '', null, 'Over-ear · six colours · Smart Case in the box', {
                         img: '/assets/img/accessories/airpods-max-2.webp', page: '/accessories/airpods-max-2',
-                        tile: ['AirPods', 'Max 2', 'Over-ear'],
+                        tile: ['AirPods', 'Max 2', 'Over-ear'], prices: { New: { '': 800000 } },   // Daniel, 2026-12-12
                         keywords: 'airpods max 2 headphones headset over-ear noise cancelling anc apple audio purple blue midnight starlight orange silver red' }],
                 ] },
             ],
