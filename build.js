@@ -8,6 +8,12 @@ const require = createRequire(import.meta.url);
 mkdirSync('assets', { recursive: true });
 mkdirSync('dist', { recursive: true });
 
+// 0. Hand-built product pages, generated before Tailwind so their classes aren't purged.
+{
+  const { buildGtBe98 } = await import('./tools/gt-be98-pro.mjs');
+  console.log(`✅ ${buildGtBe98()}`);
+}
+
 // 1. Tailwind: compiled and purged at build time, not by a 400KB compiler in the browser.
 //
 // Run the CLI's own entry file with this Node binary. The obvious version of this line is
@@ -87,7 +93,7 @@ for (const name of ['speed-insights', 'analytics']) {
   const hash = (f) => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 10);
   const stamps = { '/assets/site.css': hash('assets/site.css'), '/script.js': hash('script.js') };
   const pages = readdirSync('.').filter((f) => f.endsWith('.html') && !f.startsWith('testing'));
-  for (const dir of ['laptops', 'phones', 'games', 'privacy']) {           // product pages live one folder down
+  for (const dir of ['laptops', 'phones', 'games', 'privacy', 'networking']) {           // product pages live one folder down
     try { pages.push(...readdirSync(dir).filter((f) => f.endsWith('.html')).map((f) => `${dir}/${f}`)); } catch {}
   }
   for (const page of pages) {
