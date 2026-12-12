@@ -523,6 +523,53 @@ document.querySelectorAll('[data-variants]').forEach((box) => {
     vids.forEach((v) => io.observe(v));
 })();
 
+/* ------------------------------------------------------- trust-strip count-up */
+// Every [data-count-to] inside a [data-count-group] starts at 0 and counts to its value, all
+// together, the first time the group is half in view (straight away if it already is on load).
+// One shared clock, ease-out, done in DURATION ms. Each number's final width is locked first so
+// the row doesn't shuffle while digits grow. Reduced motion or no IntersectionObserver: the
+// numbers just stay as written in the HTML.
+(() => {
+    const DURATION = 3500;
+    const groups = document.querySelectorAll('[data-count-group]');
+    if (!groups.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const format = (el, v) => {
+        const d = Number(el.dataset.countDecimals || 0);
+        return v.toLocaleString('en-NG', { minimumFractionDigits: d, maximumFractionDigits: d }) + (el.dataset.countSuffix || '');
+    };
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+    groups.forEach((group) => {
+        const nums = [...group.querySelectorAll('[data-count-to]')];
+        if (!nums.length) return;
+        nums.forEach((el) => {
+            el.style.minWidth = `${Math.ceil(el.getBoundingClientRect().width)}px`;
+            el.textContent = format(el, 0);
+        });
+        const run = () => {
+            const start = performance.now();
+            const tick = (now) => {
+                const t = Math.min(1, (now - start) / DURATION);
+                const k = ease(t);
+                nums.forEach((el) => {
+                    const to = Number(el.dataset.countTo);
+                    const d = Number(el.dataset.countDecimals || 0);
+                    const v = t === 1 ? to : Math.floor(to * k * 10 ** d) / 10 ** d;
+                    el.textContent = format(el, v);
+                });
+                if (t < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        };
+        const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) { io.disconnect(); run(); }
+        }, { threshold: 0.5 });
+        io.observe(group);
+    });
+})();
+
 /* ------------------------------------------------------------ card carousels */
 // [data-carousel] holds a [data-carousel-track] (a scroll-snapping row) and prev/next buttons
 // inside [data-carousel-controls], which stays hidden until this runs. Each press moves one card;
