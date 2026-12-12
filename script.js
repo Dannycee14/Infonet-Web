@@ -494,9 +494,10 @@ document.querySelectorAll('[data-variants]').forEach((box) => {
         const opt = box.querySelector('input[type="radio"][data-price]:checked');
         if (!opt) return;
         const ssdPick = box.querySelector('input[type="radio"][data-add]:checked');
+        const ssdUnpriced = !!ssdPick && ssdPick.dataset.add === '';   // SSD size not priced yet
         const add = ssdPick ? Number(ssdPick.dataset.add) || 0 : 0;
         const base0 = Number(opt.dataset.amount || String(opt.dataset.price).replace(/[^\d]/g, '')) || 0;
-        const ask = !base0;                        // no price on this option yet: "Ask for today's price"
+        const ask = !base0 || ssdUnpriced;         // RAM or SSD not priced yet: "Ask for today's price"
         const price = ask ? "Ask for today's price" : naira(base0 + add);
         const ssd = ssdPick ? ssdPick.value : '';
         const choice = [opt.value && `${opt.value} ${lab}`, ssd && `${ssd} SSD`].filter(Boolean).join(', ');

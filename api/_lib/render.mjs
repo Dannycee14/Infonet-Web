@@ -173,20 +173,22 @@ const priceText = (n) => (Number(n) > 0 ? naira(n) : ASK);
 /* SSD upgrades. stock.storage_upgrades holds ONE price table for every laptop: what each tier
    adds over a 128GB SSD, e.g. { "256GB": 15000, "512GB": 35000, "1TB": 80000 } (null = not
    priced yet). A product opts in with ssd_upgrades: true and says what it ships with in
-   base_storage; its picker offers base_storage and every priced tier above it, each tier
-   costing (table[tier] − table[base]). Unpriced tiers are left out, so nothing shows until
-   Daniel sets the prices. */
+   base_storage; its picker offers base_storage and every tier above it, each costing
+   (table[tier] − table[base]). A tier not priced yet is still offered and shows
+   "Ask for today's price" when picked (no cart button). */
 export const STORAGE_TIERS = ['128GB', '256GB', '512GB', '1TB'];
 export function storageOptions(p, table) {
+    // every tier from base_storage up is offered; add = null means "not priced yet" (ask for the price)
     const i = STORAGE_TIERS.indexOf(p.base_storage);
     if (!p.ssd_upgrades || i < 0) return [];
     const t = { '128GB': 0, ...(table || {}) };
-    const at = (k) => (t[k] === null || t[k] === undefined || t[k] === '' ? null : Number(t[k]));
+    const at = (k) => (t[k] === null || t[k] === undefined || t[k] === '' || !Number.isFinite(Number(t[k])) ? null : Number(t[k]));
     const base = at(STORAGE_TIERS[i]);
-    if (base === null || !Number.isFinite(base)) return [];
-    const out = STORAGE_TIERS.slice(i).map((label) => ({ label, add: at(label) === null ? null : at(label) - base }))
-        .filter((o) => o.add !== null && Number.isFinite(o.add) && o.add >= 0);
-    return out.length > 1 ? out : [];
+    return STORAGE_TIERS.slice(i).map((label, j) => {
+        if (j === 0) return { label, add: 0 };
+        const v = at(label);
+        return { label, add: v === null || base === null || v < base ? null : v - base };
+    });
 }
 
 export function productPage(p, chrome, table) {
@@ -222,7 +224,7 @@ ${opts.map((o, i) => `                            <label class="cursor-pointer">
     const ssdHtml = ssd.length ? `                <fieldset class="mt-5">
                     <legend class="text-xs uppercase tracking-wide text-slate-500">Storage (SSD)</legend>
                     <div class="mt-2 flex flex-wrap gap-2">
-${ssd.map((o, i) => `                            <label class="cursor-pointer"><input type="radio" name="${esc(p.slug)}-ssd" value="${esc(o.label)}" data-add="${o.add}" class="peer sr-only"${i === 0 ? ' checked' : ''}${sold ? ' disabled' : ''}><span class="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-brand-400 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500">${esc(o.label)}</span></label>`).join('\n')}
+${ssd.map((o, i) => `                            <label class="cursor-pointer"><input type="radio" name="${esc(p.slug)}-ssd" value="${esc(o.label)}" data-add="${o.add === null ? '' : o.add}" class="peer sr-only"${i === 0 ? ' checked' : ''}${sold ? ' disabled' : ''}><span class="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-brand-400 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500">${esc(o.label)}</span></label>`).join('\n')}
                     </div>
                 </fieldset>
 ` : '';
@@ -351,7 +353,7 @@ ${specRows}
         name: p.name, brand: { '@type': 'Brand', name: p.brand || p.name.split(' ')[0] },
         description: p.summary, url,
         image: p.photos.map((ph) => `${SITE}${photoSrc(ph, 1080)}`),
-        offers: opts.filter((o) => o.price > 0).flatMap((o) => (ssd.length ? ssd : [{ label: '', add: 0 }]).map((d) => ({
+        offers: opts.filter((o) => o.price > 0).flatMap((o) => (ssd.length ? ssd.filter((d) => d.add !== null) : [{ label: '', add: 0 }]).map((d) => ({
             '@type': 'Offer', name: [p.name, o.label && `${o.label} ${label}`, d.label && `${d.label} SSD`].filter(Boolean).join(', '),
             price: String(o.price + d.add), priceCurrency: 'NGN', availability: avail,
             itemCondition: used ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
