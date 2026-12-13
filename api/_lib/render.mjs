@@ -168,6 +168,9 @@ export const pagePath = (p) => `/${p.section}/${p.slug}`;
 export const isLive = (p) => p.status !== 'draft';
 // An option with price 0 is shown as "Ask for today's price": no cart button, WhatsApp asks for it.
 export const ASK = "Ask for today's price";
+// option_label "Configuration" means each option already names itself ("8GB RAM, 1TB SSD"),
+// so it's used alone instead of "<option> <label>" ("8GB RAM").
+export const optText = (v, label) => (/^config/i.test(label || '') ? v : `${v} ${label}`);
 const priceText = (n) => (Number(n) > 0 ? naira(n) : ASK);
 
 /* SSD upgrades. stock.storage_upgrades holds ONE price table for every laptop: what each tier
@@ -199,7 +202,7 @@ export function productPage(p, chrome, table) {
     const first = opts[0];
     const ssd = storageOptions(p, table);
     const firstSsd = ssd[0];
-    const firstName = first.label ? `${p.name} (${first.label} ${label}${firstSsd ? `, ${firstSsd.label} SSD` : ''})` : p.name;
+    const firstName = first.label ? `${p.name} (${optText(first.label, label)}${firstSsd ? `, ${firstSsd.label} SSD` : ''})` : p.name;
     // with an SSD picker, a fixed "256GB SSD" highlight would contradict the pick in the cart line
     const descHl = ssd.length ? p.highlights.filter((h) => !/^\d+\s?(GB|TB) SSD$/i.test(h)) : p.highlights;
 
@@ -231,14 +234,14 @@ ${ssd.map((o, i) => `                            <label class="cursor-pointer"><
     const highlights = p.highlights.map((h) => `                        <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-0.5 text-emerald-500 shrink-0"><use href="#i-check"/></svg>${esc(h)}</li>`).join('\n');
     const specRows = p.specs.map(([k, v]) => `                        <tr class="border-t border-slate-200 first:border-0"><th scope="row" class="py-3 pr-6 text-left font-medium text-slate-500 align-top w-40">${esc(k)}</th><td class="py-3 text-slate-900">${esc(v)}</td></tr>`).join('\n');
 
-    const firstChoice = [first.label && `${first.label} ${label}`, firstSsd && `${firstSsd.label} SSD`].filter(Boolean).join(', ');
+    const firstChoice = [first.label && `${optText(first.label, label)}`, firstSsd && `${firstSsd.label} SSD`].filter(Boolean).join(', ');
     const waText = first.price > 0
         ? `Hello Infonet, I'm interested in the ${p.name} (${p.condition})${firstChoice ? `, ${firstChoice}` : ''} (${naira(first.price)}). Is it in stock?`
         : `Hello Infonet, what's today's price for the ${p.name} (${p.condition})${firstChoice ? `, ${firstChoice}` : ''}?`;
     const wa = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
     const waSimilar = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hello Infonet, I saw the ${p.name} on your site is sold. Do you have something similar?`)}`;
     // cart line: "Direct UK · 8GB RAM · Intel Core i5…" — script.js swaps the option part on change
-    const firstDesc = [p.condition, first.label && `${first.label} ${label}`, firstSsd && `${firstSsd.label} SSD`, ...descHl].filter(Boolean).join(' · ');
+    const firstDesc = [p.condition, first.label && `${optText(first.label, label)}`, firstSsd && `${firstSsd.label} SSD`, ...descHl].filter(Boolean).join(' · ');
     const warrantyShort = String(p.warranty || '').replace(/ days$/, '-day');
 
     const buy = sold ? `                    <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
@@ -354,7 +357,7 @@ ${specRows}
         description: p.summary, url,
         image: p.photos.map((ph) => `${SITE}${photoSrc(ph, 1080)}`),
         offers: opts.filter((o) => o.price > 0).flatMap((o) => (ssd.length ? ssd.filter((d) => d.add !== null) : [{ label: '', add: 0 }]).map((d) => ({
-            '@type': 'Offer', name: [p.name, o.label && `${o.label} ${label}`, d.label && `${d.label} SSD`].filter(Boolean).join(', '),
+            '@type': 'Offer', name: [p.name, o.label && `${optText(o.label, label)}`, d.label && `${d.label} SSD`].filter(Boolean).join(', '),
             price: String(o.price + d.add), priceCurrency: 'NGN', availability: avail,
             itemCondition: used ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
             url, seller: { '@id': BUSINESS },
@@ -424,8 +427,8 @@ export function productsRecords(stock) {
         }
         for (const o of opts.filter((x) => x.price > 0)) {
             rows.push({
-                name: o.label ? `${p.name} (${o.label} ${label})` : p.name,
-                desc: `${p.condition}. ${[o.label && `${o.label} ${label}`, ssdNote, ...(ssd.length ? p.highlights.filter((h) => !/^\d+\s?(GB|TB) SSD$/i.test(h)) : p.highlights)].filter(Boolean).join(', ')}`,
+                name: o.label ? `${p.name} (${optText(o.label, label)})` : p.name,
+                desc: `${p.condition}. ${[o.label && `${optText(o.label, label)}`, ssdNote, ...(ssd.length ? p.highlights.filter((h) => !/^\d+\s?(GB|TB) SSD$/i.test(h)) : p.highlights)].filter(Boolean).join(', ')}`,
                 price: naira(o.price),
                 img: p.photos[0] ? photoSrc(p.photos[0], 640) : '',
                 photo: true,

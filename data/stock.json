@@ -2614,6 +2614,252 @@
       "warranty": "30 days",
       "shops": "Garrison or Choba Junction",
       "updated": "2026-12-12"
+    },
+    {
+      "slug": "macbook-air-2017",
+      "name": "MacBook Air 2017",
+      "summary": "Apple's classic 13-inch MacBook Air with an Intel Core i5. A light, dependable machine for school, browsing and office work.",
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 250000
+        }
+      ],
+      "highlights": [
+        "Intel Core i5 (dual-core)",
+        "128GB SSD",
+        "13.3-inch screen",
+        "MagSafe 2 charging",
+        "macOS Monterey"
+      ],
+      "specs": [
+        [
+          "Model",
+          "MacBook Air 13-inch, 2017"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i5, dual-core 1.8GHz"
+        ],
+        [
+          "Memory",
+          "8GB"
+        ],
+        [
+          "Storage",
+          "128GB SSD"
+        ],
+        [
+          "Screen",
+          "13.3-inch, 1440 × 900"
+        ],
+        [
+          "Ports",
+          "2 × USB-A, Thunderbolt 2, SD card slot, MagSafe 2"
+        ],
+        [
+          "Operating system",
+          "macOS Monterey (the last version it runs)"
+        ],
+        [
+          "In the box",
+          "Charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "section": "laptops",
+      "brand": "Apple",
+      "condition": "Direct UK",
+      "status": "in_stock",
+      "subcategory": "Notebook Laptops",
+      "base_storage": "",
+      "ssd_upgrades": false,
+      "in_box": "Charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-13",
+      "photos": [
+        {
+          "base": "/assets/img/macbook-air-2017-1",
+          "ext": "webp",
+          "alt": "Illustration of the MacBook Air 2017 with its key specs — product photo coming soon"
+        }
+      ]
+    },
+    {
+      "slug": "macbook-pro-2018-touch-bar",
+      "name": "MacBook Pro 2018 with Touch Bar",
+      "summary": "A 2018 MacBook Pro with Touch Bar and Touch ID on a Core i7. Pick the setup you need: more storage, or more memory.",
+      "option_label": "Configuration",
+      "options": [
+        {
+          "label": "8GB RAM, 1TB SSD",
+          "price": 600000
+        },
+        {
+          "label": "16GB RAM, 512GB SSD",
+          "price": 600000
+        }
+      ],
+      "highlights": [
+        "Intel Core i7",
+        "Touch Bar and Touch ID",
+        "Retina display",
+        "4 × Thunderbolt 3 (USB-C)",
+        "macOS Sequoia"
+      ],
+      "specs": [
+        [
+          "Model",
+          "MacBook Pro 13-inch, 2018, Four Thunderbolt 3 ports"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Processor",
+          "Intel Core i7, 8th Gen"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB"
+        ],
+        [
+          "Storage",
+          "1TB SSD (with 8GB) or 512GB SSD (with 16GB)"
+        ],
+        [
+          "Screen",
+          "13.3-inch Retina, 2560 × 1600, True Tone"
+        ],
+        [
+          "Ports",
+          "4 × Thunderbolt 3 (USB-C), headphone jack"
+        ],
+        [
+          "Operating system",
+          "macOS Sequoia (the last version it runs)"
+        ],
+        [
+          "In the box",
+          "Charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "section": "laptops",
+      "brand": "Apple",
+      "condition": "Direct UK",
+      "status": "in_stock",
+      "subcategory": "Notebook Laptops",
+      "base_storage": "",
+      "ssd_upgrades": false,
+      "in_box": "Charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-13",
+      "photos": [
+        {
+          "base": "/assets/img/macbook-pro-2018-touch-bar-1",
+          "ext": "webp",
+          "alt": "Illustration of the MacBook Pro 2018 with Touch Bar with its key specs — product photo coming soon"
+        }
+      ]
+    },
+    {
+      "slug": "macbook-air-m1-2020",
+      "name": "MacBook Air M1 2020",
+      "summary": "The M1 MacBook Air: Apple Silicon, all-day battery and no fan, so it's silent. Still runs the latest macOS.",
+      "option_label": "RAM",
+      "options": [
+        {
+          "label": "8GB",
+          "price": 650000
+        },
+        {
+          "label": "16GB",
+          "price": 900000
+        }
+      ],
+      "highlights": [
+        "Apple M1 chip",
+        "256GB SSD",
+        "13.3-inch Retina display",
+        "Touch ID",
+        "Fanless and silent",
+        "Latest macOS"
+      ],
+      "specs": [
+        [
+          "Model",
+          "MacBook Air 13-inch, M1, 2020"
+        ],
+        [
+          "Condition",
+          "Direct UK"
+        ],
+        [
+          "Chip",
+          "Apple M1 (8-core CPU)"
+        ],
+        [
+          "Memory",
+          "8GB or 16GB unified memory"
+        ],
+        [
+          "Storage",
+          "256GB SSD"
+        ],
+        [
+          "Screen",
+          "13.3-inch Retina, 2560 × 1600, True Tone"
+        ],
+        [
+          "Ports",
+          "2 × Thunderbolt / USB 4 (USB-C), headphone jack"
+        ],
+        [
+          "Operating system",
+          "Latest macOS"
+        ],
+        [
+          "In the box",
+          "Charger"
+        ],
+        [
+          "Warranty",
+          "30 days"
+        ]
+      ],
+      "section": "laptops",
+      "brand": "Apple",
+      "condition": "Direct UK",
+      "status": "in_stock",
+      "subcategory": "Notebook Laptops",
+      "base_storage": "",
+      "ssd_upgrades": false,
+      "in_box": "Charger",
+      "warranty": "30 days",
+      "shops": "Garrison or Choba Junction",
+      "updated": "2026-12-13",
+      "photos": [
+        {
+          "base": "/assets/img/macbook-air-m1-2020-1",
+          "ext": "webp",
+          "alt": "Illustration of the MacBook Air M1 2020 with its key specs — product photo coming soon"
+        }
+      ]
     }
   ],
   "storage_upgrades": {

@@ -489,6 +489,7 @@ document.querySelectorAll('[data-variants]').forEach((box) => {
     const baseId = box.dataset.baseId || btn?.dataset.id.replace(/-\d+gb$/, '') || '';
     const lab = box.dataset.optionLabel || 'RAM';
     const naira = (n) => '₦' + Math.round(n).toLocaleString('en-NG');
+    const optText = (v) => (/^config/i.test(lab) ? v : `${v} ${lab}`);   // "Configuration" options name themselves
     box.addEventListener('change', (e) => {
         if (!e.target.matches('input[type="radio"]')) return;
         const opt = box.querySelector('input[type="radio"][data-price]:checked');
@@ -500,7 +501,7 @@ document.querySelectorAll('[data-variants]').forEach((box) => {
         const ask = !base0 || ssdUnpriced;         // RAM or SSD not priced yet: "Ask for today's price"
         const price = ask ? "Ask for today's price" : naira(base0 + add);
         const ssd = ssdPick ? ssdPick.value : '';
-        const choice = [opt.value && `${opt.value} ${lab}`, ssd && `${ssd} SSD`].filter(Boolean).join(', ');
+        const choice = [opt.value && optText(opt.value), ssd && `${ssd} SSD`].filter(Boolean).join(', ');
         if (priceEl) {
             priceEl.textContent = price;
             priceEl.classList.toggle('text-4xl', !ask);
@@ -513,7 +514,7 @@ document.querySelectorAll('[data-variants]').forEach((box) => {
             // the base SSD keeps the plain id, so it matches the same machine added from /products
             btn.dataset.id = [baseId, opt.value.toLowerCase(), add ? ssd.toLowerCase() : ''].filter(Boolean).join('-');
             if (box.dataset.highlights !== undefined) {
-                btn.dataset.desc = [box.dataset.condition, opt.value && `${opt.value} ${lab}`, ssd && `${ssd} SSD`, box.dataset.highlights]
+                btn.dataset.desc = [box.dataset.condition, opt.value && optText(opt.value), ssd && `${ssd} SSD`, box.dataset.highlights]
                     .filter(Boolean).join(' · ');
             } else {
                 btn.dataset.desc = btn.dataset.desc.replace(new RegExp(`[^·]*\\b${lab}\\b`), ` ${opt.value} ${lab} `).replace(/\s+·/g, ' ·').replace(/·\s+/g, '· ').trim();
