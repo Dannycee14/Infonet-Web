@@ -120,8 +120,8 @@
                         prices: { New: { '256GB': 1330000, '512GB': 1430000 }, 'New · active': { '256GB': 1230000, '512GB': 1330000 }, 'UK-used': { '256GB': 1085000 } } }],
                     ['iPhone 17 Pro', '256/512/1T', '6.3', null, { conditions: ['New', 'New · active', 'Open box', 'UK-used'], rows: [{ label: 'SIM', values: ['eSIM only', 'SIM + eSIM'] }, { label: 'Colour', values: ['Deep Blue', 'Silver', 'Cosmic Orange'] }],
                         prices: {
-                            New: { '256GB eSIM only': 1840000, '512GB eSIM only Deep Blue': 2080000, '512GB eSIM only Silver': 2140000 },
-                            'New · active': { '256GB eSIM only': 1750000, '256GB SIM + eSIM': 1710000, '512GB eSIM only': 1840000 },
+                            New: { '256GB eSIM only': 1900000, '512GB eSIM only Deep Blue': 2080000, '512GB eSIM only Silver': 2140000 },
+                            'New · active': { '256GB eSIM only': 1850000, '256GB SIM + eSIM': 1710000, '512GB eSIM only': 1840000 },
                             'Open box': { '256GB': 1485000 } } }],
                     ['iPhone 17 Pro Max', '256/512/1T/2T', '6.9', null, { conditions: ['New', 'New · active', 'Open box', 'UK-used'], rows: [{ label: 'SIM', values: ['eSIM only', 'SIM + eSIM'] }, { label: 'Colour', values: ['Deep Blue', 'Silver', 'Cosmic Orange'] }],
                         prices: {
