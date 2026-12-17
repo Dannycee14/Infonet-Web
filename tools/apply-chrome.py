@@ -2188,11 +2188,11 @@ print('✅ phones/iphone-duo.html written')
 # own page"). Laid out after Apple's buy page: the product left, the colour picker and the
 # WhatsApp ask right. Six colour shots cut from Daniel's screenshots of apple.com, in
 # assets/img/accessories. Facts from Apple's AirPods Max 2 page and comparison chart (Dec 2026);
-# the wording is ours. ₦800,000 brand new (Daniel, 2026-12-12) — APM_PRICE here and `prices` on the
+# the wording is ours. ₦815,000 brand new (Daniel, 2026-12-12) — APM_PRICE here and `prices` on the
 # AirPods Max 2 entry in phones.js must change together.
 
 APM_IMG = '/assets/img/accessories/airpods-max-2-'
-APM_PRICE = 800000
+APM_PRICE = 815000
 APM_COLOURS = [
     # slug, name, swatch top, swatch bottom
     ('purple', 'Purple', '#ddd7ea', '#b2a8c9'),
@@ -2365,10 +2365,10 @@ print('✅ accessories/airpods-max-2.html written')
 # catalogue record in phones.js — change all three together.
 
 GTA_CART = dict(id='grand-theft-auto-vi-ps5-disc-new', name='Grand Theft Auto VI — PS5 disc (New)',
-                desc='2026 · Official disc, sealed', price='150000',
+                desc='2026 · Official disc, sealed', price='165000',
                 img='/assets/img/consoles/gta-vi-key-art-768.webp')
 GTA_WA = ('https://wa.me/2349056467027?text=Hello%20Infonet%2C%20I%27d%20like%20to%20reserve%20Grand%20Theft%20Auto%20VI'
-          '%20for%20PS5%20at%20%E2%82%A6150%2C000.%20Is%20it%20in%20stock%20at%20Choba%3F')
+          '%20for%20PS5%20at%20%E2%82%A6165%2C000.%20Is%20it%20in%20stock%20at%20Choba%3F')
 GTA_TRAILERS = [   # (file number, duration, spoken duration, what the thumbnail shows)
     (3, '1:21', '1 minute 21 seconds', 'Lucia and Jason in a red convertible'),
     (1, '2:42', '2 minutes 42 seconds', 'A man on a motorbike swinging at a low-flying plane'),
@@ -2499,8 +2499,8 @@ gta_body = f"""    <div class="bg-[#0d0c12] text-white">
                     </p>
 
                     <!-- Price in Pricedown too: tools/svg/gta-vi-price.svg, drawn by tools/render-heading.py
-                         ("₦150,000" — the naira sign is the font's N with two bars). Redraw it when the price changes. -->
-                    <p class="mt-7 text-white"><span class="sr-only">₦150,000</span>{GTA_PRICE_SVG}</p>
+                         ("₦165,000" — the naira sign is the font's N with two bars). Redraw it when the price changes. -->
+                    <p class="mt-7 text-white"><span class="sr-only">₦165,000</span>{GTA_PRICE_SVG}</p>
                     <p class="mt-1 text-sm text-white/60">The official PS5 disc, sealed.</p>
 
                     <div class="mt-6 grid gap-3">
@@ -2590,15 +2590,15 @@ GTA_PRODUCT = {
     'name': 'Grand Theft Auto VI — PS5 disc', 'brand': {'@type': 'Brand', 'name': 'Rockstar Games'},
     'image': f'{SITE}/assets/img/consoles/gta-vi-jason-lucia-1280.webp',
     'description': 'Grand Theft Auto VI for PlayStation 5, the official disc, sealed.',
-    'offers': {'@type': 'Offer', 'price': '150000', 'priceCurrency': 'NGN', 'availability': 'https://schema.org/InStock',
+    'offers': {'@type': 'Offer', 'price': '165000', 'priceCurrency': 'NGN', 'availability': 'https://schema.org/InStock',
                'itemCondition': 'https://schema.org/NewCondition', 'url': f'{SITE}/games/gta-vi', 'seller': {'@id': CHOBA}},
 }
 
 (ROOT / 'games').mkdir(exist_ok=True)
 (ROOT / 'games' / 'gta-vi.html').write_text(public_page(
-    'Grand Theft Auto VI for PS5 — ₦150,000, Port Harcourt | Infonet Computers',
+    'Grand Theft Auto VI for PS5 — ₦165,000, Port Harcourt | Infonet Computers',
     'Buy Grand Theft Auto VI for PS5 at Infonet Computers, Choba Junction, Port Harcourt: the official disc, sealed, '
-    '₦150,000. Pick it up or we deliver. Watch the trailers.',
+    '₦165,000. Pick it up or we deliver. Watch the trailers.',
     '/games/gta-vi', 'phones', gta_body, cta=GTA_TRADE_IN,
     schema=(GTA_PRODUCT, webpage('/games/gta-vi', 'Grand Theft Auto VI', CHOBA),
             breadcrumbs([('Home', '/'), ('PlayStation', '/products?category=consoles'), ('Grand Theft Auto VI', None)]))),

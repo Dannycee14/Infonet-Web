@@ -36,7 +36,7 @@
       "options": [
         {
           "label": "",
-          "price": 1000000
+          "price": 1015000
         }
       ],
       "highlights": [
@@ -97,7 +97,7 @@
       "in_box": "Original charger",
       "warranty": "30 days",
       "shops": "Choba Junction",
-      "updated": "2026-12-04"
+      "updated": "2026-12-17"
     },
     {
       "slug": "hp-elitebook-840-g7",
@@ -134,11 +134,11 @@
       "options": [
         {
           "label": "8GB",
-          "price": 460000
+          "price": 475000
         },
         {
           "label": "16gb",
-          "price": 500000
+          "price": 515000
         }
       ],
       "highlights": [
@@ -201,7 +201,7 @@
       "in_box": "Original charger",
       "warranty": "30 days",
       "shops": "Garrison or Choba Junction",
-      "updated": "2026-11-10",
+      "updated": "2026-12-17",
       "base_storage": "256GB",
       "ssd_upgrades": true
     },
@@ -260,11 +260,11 @@
       "options": [
         {
           "label": "8GB",
-          "price": 375000
+          "price": 390000
         },
         {
           "label": "16GB",
-          "price": 400000
+          "price": 415000
         }
       ],
       "highlights": [
@@ -336,7 +336,7 @@
       "in_box": "Original charger",
       "warranty": "30 days",
       "shops": "Garrison or Choba Junction",
-      "updated": "2026-11-05",
+      "updated": "2026-12-17",
       "base_storage": "256GB",
       "ssd_upgrades": true
     },
@@ -360,7 +360,7 @@
       "options": [
         {
           "label": "16GB",
-          "price": 4080000
+          "price": 4095000
         }
       ],
       "highlights": [
@@ -419,7 +419,7 @@
       "in_box": "Original charger",
       "warranty": "1 year",
       "shops": "Garrison or Choba Junction",
-      "updated": "2026-12-03"
+      "updated": "2026-12-17"
     },
     {
       "slug": "asus-rog-zephyrus-g14-gu405ar",
@@ -441,7 +441,7 @@
       "options": [
         {
           "label": "32GB",
-          "price": 5680000
+          "price": 5695000
         }
       ],
       "highlights": [
@@ -505,7 +505,7 @@
       "in_box": "Original charger",
       "warranty": "1 year",
       "shops": "Garrison or Choba Junction",
-      "updated": "2026-12-03"
+      "updated": "2026-12-17"
     },
     {
       "slug": "asus-tuf-gaming-f16-fx608jhi",
@@ -527,7 +527,7 @@
       "options": [
         {
           "label": "16GB",
-          "price": 3000000
+          "price": 3015000
         }
       ],
       "highlights": [
@@ -586,7 +586,7 @@
       "in_box": "Original charger",
       "warranty": "1 year",
       "shops": "Garrison or Choba Junction",
-      "updated": "2026-12-03"
+      "updated": "2026-12-17"
     },
     {
       "slug": "asus-tuf-gaming-a16-fa608pm",
@@ -608,7 +608,7 @@
       "options": [
         {
           "label": "16GB",
-          "price": 3180000
+          "price": 3195000
         }
       ],
       "highlights": [
@@ -668,7 +668,7 @@
       "in_box": "Original charger",
       "warranty": "1 year",
       "shops": "Garrison or Choba Junction",
-      "updated": "2026-12-03"
+      "updated": "2026-12-17"
     },
     {
       "slug": "hp-elitebook-820-g2",
@@ -2623,7 +2623,7 @@
       "options": [
         {
           "label": "8GB",
-          "price": 250000
+          "price": 265000
         }
       ],
       "highlights": [
@@ -2685,7 +2685,7 @@
       "in_box": "Charger",
       "warranty": "30 days",
       "shops": "Garrison or Choba Junction",
-      "updated": "2026-12-13",
+      "updated": "2026-12-17",
       "photos": [
         {
           "base": "/assets/img/macbook-air-2017-1",
@@ -2702,11 +2702,11 @@
       "options": [
         {
           "label": "8GB RAM, 1TB SSD",
-          "price": 600000
+          "price": 615000
         },
         {
           "label": "16GB RAM, 512GB SSD",
-          "price": 600000
+          "price": 615000
         }
       ],
       "highlights": [
@@ -2768,7 +2768,7 @@
       "in_box": "Charger",
       "warranty": "30 days",
       "shops": "Garrison or Choba Junction",
-      "updated": "2026-12-13",
+      "updated": "2026-12-17",
       "photos": [
         {
           "base": "/assets/img/macbook-pro-2018-touch-bar-1",
@@ -2785,11 +2785,11 @@
       "options": [
         {
           "label": "8GB",
-          "price": 650000
+          "price": 665000
         },
         {
           "label": "16GB",
-          "price": 900000
+          "price": 915000
         }
       ],
       "highlights": [
@@ -2852,7 +2852,7 @@
       "in_box": "Charger",
       "warranty": "30 days",
       "shops": "Garrison or Choba Junction",
-      "updated": "2026-12-13",
+      "updated": "2026-12-17",
       "photos": [
         {
           "base": "/assets/img/macbook-air-m1-2020-1",
