@@ -18,20 +18,20 @@
     // Accessories that live only in the static list on /products. Same names, prices
     // and photos as there — keep the two in step until that list moves to /admin.
     const LEGACY = [
-        ['earbuds', 'Oraimo FreePods 4', 'True Wireless Earbuds, ENC, 8hr Playtime, Bluetooth 5.2', 25000, 'https://ng.oraimo.com/cdn/shop/products/OEB-E104DC-1_600x.png'],
-        ['powerbank', 'Oraimo Power Bank 20000mAh', 'OPB-P204D, Fast Charging, Dual USB Output', 18000, 'https://ng.oraimo.com/cdn/shop/products/OPB-P204D-1_600x.png'],
-        ['charger', 'Oraimo USB Fast Charger', '2A Output, Dual USB Ports, Compact Design', 5500, 'https://ng.oraimo.com/cdn/shop/products/OCD-M53-1_600x.png'],
-        ['watch', 'Oraimo Watch 2 Pro', '1.75" HD Display, 120+ Sports Modes, Heart Rate Monitor', 32000, 'https://ng.oraimo.com/cdn/shop/products/OSW-32-1_600x.png'],
-        ['mouse', 'Logitech M185 Wireless Mouse', '2.4GHz Wireless, 12-month Battery Life, USB Nano Receiver', 7500, 'https://resource.logitech.com/w_800,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/m185/gallery/m185-grey-gallery-1.png'],
-        ['gamingmouse', 'Logitech G502 HERO', 'Wired Gaming Mouse, 16,000 DPI, RGB', 25000, 'https://resource.logitech.com/w_800,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/gaming-mice/g502-hero/gallery/g502-hero-gallery-1.png'],
-        ['keyboard', 'HP K150 Wired Keyboard', 'USB, Spill Resistant, Full Size', 5000, 'https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c06223447.png'],
-        ['btkeyboard', 'Logitech K380 Bluetooth Keyboard', 'Multi-Device, Compact, Wireless', 18000, 'https://resource.logitech.com/w_800,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/keyboards/k380/gallery/k380-gallery-1.png'],
-        ['webcam', 'Logitech C270 HD Webcam', '720p, Built-in Microphone, USB', 18000, 'https://resource.logitech.com/w_800,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/webcams/c270/gallery/c270-gallery-1.png'],
-        ['speakers', 'Logitech Z120 USB Speakers', 'Compact Stereo, USB Powered', 9000, 'https://resource.logitech.com/w_800,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/speakers/z120/gallery/z120-gallery-1.png'],
-        ['flash', 'SanDisk 128GB Flash Drive', 'USB 3.0, High Speed, Metal Casing', 8500, 'https://images.sandisk.com/is/image/sandiskprod/ultra-flair-usb3-0-hero'],
-        ['ssd', 'Transcend 1TB Portable SSD', 'USB 3.1 Gen 2, Shock Resistant', 55000, 'https://www.transcend-info.com/Images/Products/SSD/ESD350C/ESD350C-hero.png'],
-        ['ups', 'APC Back-UPS 650VA', 'Automatic Voltage Regulation, 4 Outlets', 60000, 'https://www.apc.com/resource/image/82516/portrait_ratio1x1/600/600/7d7d6b6f4b2e7e6c5e4e1e6c5e4e1e6c/UX650VA.png'],
-        ['gamingmonitor', 'Samsung Odyssey G5', '32" QHD Curved, 144Hz, HDMI, DisplayPort', 290000, 'https://images.samsung.com/is/image/samsung/p6pim/africa_en/ls32ag550emxmm/gallery/africa-en-g5-odyssey-462567-ls32ag550emxmm-537494383'],
+        ['earbuds', 'Oraimo FreePods 4', 'True Wireless Earbuds, ENC, 8hr Playtime, Bluetooth 5.2', 40000, 'https://ng.oraimo.com/cdn/shop/products/OEB-E104DC-1_600x.png'],
+        ['powerbank', 'Oraimo Power Bank 20000mAh', 'OPB-P204D, Fast Charging, Dual USB Output', 33000, 'https://ng.oraimo.com/cdn/shop/products/OPB-P204D-1_600x.png'],
+        ['charger', 'Oraimo USB Fast Charger', '2A Output, Dual USB Ports, Compact Design', 20500, 'https://ng.oraimo.com/cdn/shop/products/OCD-M53-1_600x.png'],
+        ['watch', 'Oraimo Watch 2 Pro', '1.75" HD Display, 120+ Sports Modes, Heart Rate Monitor', 47000, 'https://ng.oraimo.com/cdn/shop/products/OSW-32-1_600x.png'],
+        ['mouse', 'Logitech M185 Wireless Mouse', '2.4GHz Wireless, 12-month Battery Life, USB Nano Receiver', 22500, 'https://resource.logitech.com/w_800,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/m185/gallery/m185-grey-gallery-1.png'],
+        ['gamingmouse', 'Logitech G502 HERO', 'Wired Gaming Mouse, 16,000 DPI, RGB', 40000, 'https://resource.logitech.com/w_800,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/gaming-mice/g502-hero/gallery/g502-hero-gallery-1.png'],
+        ['keyboard', 'HP K150 Wired Keyboard', 'USB, Spill Resistant, Full Size', 20000, 'https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c06223447.png'],
+        ['btkeyboard', 'Logitech K380 Bluetooth Keyboard', 'Multi-Device, Compact, Wireless', 33000, 'https://resource.logitech.com/w_800,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/keyboards/k380/gallery/k380-gallery-1.png'],
+        ['webcam', 'Logitech C270 HD Webcam', '720p, Built-in Microphone, USB', 33000, 'https://resource.logitech.com/w_800,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/webcams/c270/gallery/c270-gallery-1.png'],
+        ['speakers', 'Logitech Z120 USB Speakers', 'Compact Stereo, USB Powered', 24000, 'https://resource.logitech.com/w_800,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/speakers/z120/gallery/z120-gallery-1.png'],
+        ['flash', 'SanDisk 128GB Flash Drive', 'USB 3.0, High Speed, Metal Casing', 23500, 'https://images.sandisk.com/is/image/sandiskprod/ultra-flair-usb3-0-hero'],
+        ['ssd', 'Transcend 1TB Portable SSD', 'USB 3.1 Gen 2, Shock Resistant', 70000, 'https://www.transcend-info.com/Images/Products/SSD/ESD350C/ESD350C-hero.png'],
+        ['ups', 'APC Back-UPS 650VA', 'Automatic Voltage Regulation, 4 Outlets', 75000, 'https://www.apc.com/resource/image/82516/portrait_ratio1x1/600/600/7d7d6b6f4b2e7e6c5e4e1e6c5e4e1e6c/UX650VA.png'],
+        ['gamingmonitor', 'Samsung Odyssey G5', '32" QHD Curved, 144Hz, HDMI, DisplayPort', 305000, 'https://images.samsung.com/is/image/samsung/p6pim/africa_en/ls32ag550emxmm/gallery/africa-en-g5-odyssey-462567-ls32ag550emxmm-537494383'],
     ].reduce((m, [key, name, desc, price, img]) => (m[key] = { id: legacyId(name), name, desc, price, img }, m), {});
 
     // Items priced in /phones.js, by record id (+ the option to price). Looked up live.

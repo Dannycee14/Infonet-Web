@@ -16,7 +16,7 @@ export const GT_BE98 = {
     brand: 'ASUS',
     condition: 'Brand new, sealed',
     status: 'in_stock',            // 'sold' greys out the price and swaps the buttons
-    price: 1350000,
+    price: 1365000,
     summary: 'ASUS\'s flagship quad-band WiFi 7 gaming router. Plug it into your MTN Fibre, Starlink or 5G router and it carries fast, stable WiFi to every room, with dual 10G ports for wired gear.',
     subcategory: 'Networking',
     photos: [1, 2, 3, 4].map((i) => ({

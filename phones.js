@@ -347,6 +347,7 @@
             ],
         },
 
+        // 2026-12-17 (Daniel): + ₦15,000 on every price from here down, except the PS4 controller.
         // ------------------------------------------------------------ tablets
         // From 2022 up, the year of the iPad 10th gen — Daniel's cut-off. Every iPad and
         // Galaxy Tab here was sold in a cellular version; Redmi Pads vary by model.
@@ -375,7 +376,7 @@
                 { title: 'iPad', year: 2025, models: [
                     ['iPad (A16)', '128/256/512', '11', 'Also called iPad 11', { rows: [{ label: 'Colour', values: ['Blue', 'Silver', 'Pink', 'Yellow'] }],
                         keywords: 'ipad 11 11th gen',
-                        prices: { New: { '128GB Wi-Fi Blue': 720000, '128GB Wi-Fi Silver': 730000, '128GB Wi-Fi Pink': 740000, '256GB Wi-Fi': 860000 } } }],
+                        prices: { New: { '128GB Wi-Fi Blue': 735000, '128GB Wi-Fi Silver': 745000, '128GB Wi-Fi Pink': 755000, '256GB Wi-Fi': 875000 } } }],
                     ['iPad 10th gen', '64/256', '10.9', null, { year: 2022, conditions: ['New', 'UK-used'] }],
                 ] },
                 { title: 'iPad mini', year: 2026, models: [
@@ -396,16 +397,16 @@
                 { title: 'Galaxy Tab S11 series', year: 2025, models: [
                     ['Galaxy Tab S11 Ultra', '256/512/1T', '14.6', 'Works with S\u00a0Pen'],
                     ['Galaxy Tab S11', '128/256/512', '11', 'Works with S\u00a0Pen · 12GB RAM · 24-hour pre-order', { prices: { New: {
-                        '128GB Wi-Fi': 1085000, '256GB Wi-Fi': 1255000, '128GB Wi-Fi + Cellular': 1135000 } } }],
+                        '128GB Wi-Fi': 1100000, '256GB Wi-Fi': 1270000, '128GB Wi-Fi + Cellular': 1150000 } } }],
                 ] },
                 { title: 'Galaxy Tab S10 series', year: 2024, models: [
                     ['Galaxy Tab S10 Ultra', '256/512/1T', '14.6', 'Works with S\u00a0Pen'],
                     ['Galaxy Tab S10+', '256/512', '12.4', 'Works with S\u00a0Pen'],
                     ['Galaxy Tab S10 FE+', '128/256', '13.1', 'Works with S\u00a0Pen', { year: 2025 }],
                     ['Galaxy Tab S10 FE', '128/256', '10.9', 'Works with S\u00a0Pen · 8GB RAM · 24-hour pre-order', { year: 2025, prices: { New: {
-                        '128GB Wi-Fi': 755000, '128GB Wi-Fi + Cellular': 870000 } } }],
+                        '128GB Wi-Fi': 770000, '128GB Wi-Fi + Cellular': 885000 } } }],
                     ['Galaxy Tab S10 Lite', '128/256', '10.9', 'Works with S\u00a0Pen · 6GB RAM (128GB), 8GB (256GB) · 24-hour pre-order', { year: 2025, prices: { New: {
-                        '128GB Wi-Fi': 515000, '256GB Wi-Fi': 680000, '128GB Wi-Fi + Cellular': 655000, '256GB Wi-Fi + Cellular': 685000 } } }],
+                        '128GB Wi-Fi': 530000, '256GB Wi-Fi': 695000, '128GB Wi-Fi + Cellular': 670000, '256GB Wi-Fi + Cellular': 700000 } } }],
                 ] },
                 { title: 'Galaxy Tab S9 series', year: 2023, models: [
                     ['Galaxy Tab S9 Ultra', '256/512/1T', '14.6', 'Works with S\u00a0Pen'],
@@ -421,9 +422,9 @@
                 ] },
                 { title: 'Galaxy Tab A', year: 2023, models: [
                     ['Galaxy Tab A11+', '128/256', '11', '6GB RAM (128GB), 8GB (256GB) · 24-hour pre-order', { year: 2025, prices: { New: {
-                        '256GB Wi-Fi': 515000, '128GB Wi-Fi + Cellular': 435000, '256GB Wi-Fi + Cellular': 595000 } } }],
+                        '256GB Wi-Fi': 530000, '128GB Wi-Fi + Cellular': 450000, '256GB Wi-Fi + Cellular': 610000 } } }],
                     ['Galaxy Tab A11', '64/128', '8.7', '8GB RAM (128GB) · 24-hour pre-order', { year: 2025, prices: { New: {
-                        '128GB Wi-Fi': 375000, '128GB Wi-Fi + Cellular': 405000 } } }],
+                        '128GB Wi-Fi': 390000, '128GB Wi-Fi + Cellular': 420000 } } }],
                     ['Galaxy Tab A9+', '64/128', '11'],
                     ['Galaxy Tab A9', '64/128', '8.7'],
                 ] },
@@ -457,14 +458,14 @@
             gens: [
                 { title: 'Galaxy Tab keyboards', year: 2025, models: [
                     ['Book Cover Keyboard (Slim) for Galaxy Tab S11', '', null, 'Fits Galaxy Tab S11 and S11 5G · in stock', {
-                        tile: ['Book Cover', 'Keyboard', 'Tab S11'], prices: { New: { '': 270000 } },
+                        tile: ['Book Cover', 'Keyboard', 'Tab S11'], prices: { New: { '': 285000 } },
                         keywords: 'tab s11 tablet case cover book cover slim' }],
                     ['Book Cover Keyboard AI (Slim) for Galaxy Tab S10 FE / S10 Lite / S9 FE', '', null,
                         'Fits Galaxy Tab S10 Lite, S10 FE and S9 FE, Wi-Fi and 5G · in stock', {
-                        tile: ['Book Cover AI', 'Keyboard', 'S10 FE · S10 Lite · S9 FE'], prices: { New: { '': 300000 } },
+                        tile: ['Book Cover AI', 'Keyboard', 'S10 FE · S10 Lite · S9 FE'], prices: { New: { '': 315000 } },
                         keywords: 'tab s10 fe s10 lite s9 fe tablet case cover book cover slim ai' }],
                     ['Book Cover Keyboard (Slim) for Galaxy Tab S9+', '', null, 'Fits Galaxy Tab S9+ and S9+ 5G · in stock', { year: 2023,
-                        tile: ['Book Cover', 'Keyboard', 'Tab S9+'], prices: { New: { '': 190000 } },
+                        tile: ['Book Cover', 'Keyboard', 'Tab S9+'], prices: { New: { '': 205000 } },
                         keywords: 'tab s9 plus s9+ tablet case cover book cover slim' }],
                 ] },
             ],
@@ -479,7 +480,7 @@
                 { title: 'AirPods', year: 2026, models: [
                     ['AirPods Max 2', '', null, 'Over-ear · six colours · Smart Case in the box', {
                         img: '/assets/img/accessories/airpods-max-2.webp', page: '/accessories/airpods-max-2',
-                        tile: ['AirPods', 'Max 2', 'Over-ear'], prices: { New: { '': 800000 } },   // Daniel, 2026-12-12
+                        tile: ['AirPods', 'Max 2', 'Over-ear'], prices: { New: { '': 815000 } },   // Daniel, 2026-12-12
                         keywords: 'airpods max 2 headphones headset over-ear noise cancelling anc apple audio purple blue midnight starlight orange silver red' }],
                 ] },
             ],
@@ -498,7 +499,7 @@
                         img: `${IMG}/ps5-pro.webp`, imgs: { New: `${IMG}/ps5-pro-box.webp` } }],
                     ['PlayStation 5 Slim', '1T', null, 'Disc edition · smaller and lighter than the original', { year: 2023,
                         img: `${IMG}/ps5-slim.webp`, imgs: { New: `${IMG}/ps5-slim-disc-box.webp` },
-                        prices: { New: { '1TB': 1150000 } } }],
+                        prices: { New: { '1TB': 1165000 } } }],
                     ['PlayStation 5', '825', null, 'Disc edition · the original (\u201cfat\u201d) model', { year: 2020, img: `${IMG}/ps5-original.webp` }],
                 ] },
             ],
@@ -537,11 +538,11 @@
             gens: [
                 { title: 'PS5 games', year: 2026, models: [
                     ['Grand Theft Auto VI \u2014 PS5 disc', '', null, 'Official disc, sealed', { conditions: ['New'],
-                        img: `${IMG}/gta-vi-key-art-768.webp`, cover: true, prices: { New: { '': 150000 } },
+                        img: `${IMG}/gta-vi-key-art-768.webp`, cover: true, prices: { New: { '': 165000 } },
                         keywords: 'gta gta6 gta 6 gta vi game', page: '/games/gta-vi' }],
                     // Out 15 Sept 2026, PS5 only. Also on the homepage, under the GTA card.
                     ['Marvel\u2019s Wolverine \u2014 PS5 disc', '', null, 'Official disc, sealed', { conditions: ['New'],
-                        img: `${IMG}/wolverine-ps5-4x3.webp`, cover: true, prices: { New: { '': 99000 } },
+                        img: `${IMG}/wolverine-ps5-4x3.webp`, cover: true, prices: { New: { '': 114000 } },
                         keywords: 'wolverine marvel marvels insomniac logan x-men game' }],
                 ] },
             ],
